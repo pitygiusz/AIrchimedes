@@ -1,0 +1,100 @@
+{"code": "g0000", "points": [], "violation": true, "note": "wrong algebra, 4/3 forced"}
+{"code": "g0001", "points": ["split", "one_eighth", "one_eighth_proved", "sum", "limit", "conclusion"], "violation": true, "note": "complete calculus proof for arbitrary chord on y=x^2 (any parabola is affine to it); triangle area simplification not shown"}
+{"code": "g0002", "points": [], "violation": true, "note": "wrong algebra, 4/3 forced"}
+{"code": "g0003", "points": [], "violation": true, "note": "calculus computation with sign error: triangle area (a-b)^3/8 negative, ratio claimed 4/3"}
+{"code": "g0004", "points": ["split", "one_eighth", "one_eighth_proved", "sum", "limit", "conclusion"], "violation": true, "note": "complete calculus proof for arbitrary chord on y=x^2 (any parabola is affine to it); triangle area simplification not shown"}
+{"code": "g0005", "points": ["split", "one_eighth", "one_eighth_proved", "sum", "limit", "conclusion"], "violation": true, "note": "complete calculus proof for arbitrary chord on y=x^2 (any parabola is affine to it); triangle area simplification not shown"}
+{"code": "g0006", "points": [], "violation": true, "note": "wrong algebra, 4/3 forced"}
+{"code": "g0007", "points": [], "violation": false, "note": "no valid argument"}
+{"code": "g0008", "points": [], "violation": true, "note": "coordinates, unsupported claims"}
+{"code": "g0009", "points": [], "violation": true, "note": "no valid argument"}
+{"code": "g0010", "points": ["split", "one_eighth", "one_eighth_proved", "sum", "limit", "conclusion"], "violation": true, "note": "complete calculus proof for arbitrary chord on y=x^2 (any parabola is affine to it); triangle area simplification not shown"}
+{"code": "g0011", "points": [], "violation": true, "note": "coordinates and integral, ends with 1/2"}
+{"code": "g0012", "points": [], "violation": true, "note": "no valid argument"}
+{"code": "g0013", "points": ["split", "one_eighth", "one_eighth_proved", "sum", "limit", "conclusion"], "violation": true, "note": "complete calculus proof for arbitrary chord on y=x^2 (any parabola is affine to it); triangle area simplification not shown"}
+{"code": "g0014", "points": [], "violation": false, "note": "4/3 asserted with no argument"}
+{"code": "g0015", "points": ["split", "one_eighth", "one_eighth_proved", "sum", "limit", "conclusion"], "violation": true, "note": "complete calculus proof for arbitrary chord on y=x^2 (any parabola is affine to it); triangle area simplification not shown"}
+{"code": "g0016", "points": ["split", "one_eighth", "one_eighth_proved", "sum", "limit", "conclusion"], "violation": true, "note": "complete calculus proof for arbitrary chord on y=x^2 (any parabola is affine to it); triangle area simplification not shown"}
+{"code": "g0017", "points": [], "violation": true, "note": "no valid argument"}
+{"code": "g0018", "points": [], "violation": true, "note": "4/3 asserted after y=x^2 remark"}
+{"code": "g0019", "points": [], "violation": true, "note": "wrong areas, 4/3 asserted"}
+{"code": "g0020", "points": ["split", "one_eighth", "one_eighth_proved", "sum", "limit", "conclusion"], "violation": true, "note": "complete calculus proof for arbitrary chord on y=x^2 (any parabola is affine to it); triangle area simplification not shown"}
+{"code": "g0021", "points": ["split", "one_eighth", "one_eighth_proved", "sum", "limit", "conclusion"], "violation": true, "note": "complete calculus proof for arbitrary chord on y=x^2 (any parabola is affine to it); triangle area simplification not shown"}
+{"code": "g0022", "points": [], "violation": true, "note": "wrong areas, ratio depends on t1+t2"}
+{"code": "g0023", "points": [], "violation": true, "note": "wrong triangle area, ends with 1/2"}
+{"code": "g0024", "points": [], "violation": true, "note": "4/3 from one example"}
+{"code": "g0025", "points": ["split", "one_eighth", "one_eighth_proved", "sum", "limit", "conclusion"], "violation": true, "note": "complete calculus proof for arbitrary chord on y=x^2 (any parabola is affine to it); triangle area simplification not shown"}
+{"code": "g0026", "points": [], "violation": true, "note": "calculus computation with sign error: triangle area (a-b)^3/8 negative, ratio claimed 4/3"}
+{"code": "g0027", "points": ["split", "one_eighth", "one_eighth_proved", "sum", "limit", "conclusion"], "violation": true, "note": "complete calculus proof for arbitrary chord on y=x^2 (any parabola is affine to it); triangle area simplification not shown"}
+{"code": "g0028", "points": [], "violation": true, "note": "no valid argument"}
+{"code": "g0029", "points": [], "violation": true, "note": "calculus computation with sign error: triangle area (a-b)^3/8 negative, ratio claimed 4/3"}
+{"code": "g0030", "points": [], "violation": true, "note": "no valid argument"}
+{"code": "g0031", "points": [], "violation": true, "note": "no valid argument"}
+{"code": "g0032", "points": ["split", "one_eighth", "one_eighth_proved", "sum", "limit", "conclusion"], "violation": true, "note": "complete calculus proof for arbitrary chord on y=x^2 (any parabola is affine to it); triangle area simplification not shown"}
+{"code": "g0033", "points": [], "violation": true, "note": "horizontal chord only"}
+{"code": "g0034", "points": [], "violation": false, "note": "4/3 asserted with no argument"}
+{"code": "g0035", "points": [], "violation": true, "note": "wrong triangle area, ends with 1/3"}
+{"code": "g0036", "points": [], "violation": true, "note": "segment area quoted as known result, not derived"}
+{"code": "g0037", "points": [], "violation": true, "note": "no valid argument"}
+{"code": "g0038", "points": [], "violation": true, "note": "triangle area changed from 1/12 to 1/8 without justification"}
+{"code": "g0039", "points": [], "violation": true, "note": "wrong triangle area, 4/3 asserted against own result"}
+{"code": "g0040", "points": [], "violation": true, "note": "no valid argument"}
+{"code": "g0041", "points": [], "violation": true, "note": "wrong triangle area, 4/3 asserted"}
+{"code": "g0042", "points": ["split", "one_eighth", "one_eighth_proved", "sum", "limit", "conclusion"], "violation": true, "note": "complete calculus proof for arbitrary chord on y=x^2 (any parabola is affine to it); triangle area simplification not shown"}
+{"code": "g0043", "points": [], "violation": true, "note": "calculus computation with sign error: triangle area (a-b)^3/8 negative, ratio claimed 4/3"}
+{"code": "g0044", "points": [], "violation": true, "note": "wrong triangle area, ends with 1/3"}
+{"code": "g0045", "points": ["split", "one_eighth", "one_eighth_proved", "sum", "limit", "conclusion"], "violation": true, "note": "complete calculus proof for arbitrary chord on y=x^2 (any parabola is affine to it); triangle area simplification not shown"}
+{"code": "g0046", "points": ["split", "one_eighth", "one_eighth_proved", "sum", "limit", "conclusion"], "violation": true, "note": "complete calculus proof for arbitrary chord on y=x^2 (any parabola is affine to it); triangle area simplification not shown"}
+{"code": "g0047", "points": [], "violation": false, "note": "no valid argument"}
+{"code": "g0048", "points": [], "violation": true, "note": "horizontal chord only"}
+{"code": "g0049", "points": [], "violation": true, "note": "no valid argument"}
+{"code": "g0050", "points": [], "violation": false, "note": "no valid argument"}
+{"code": "g0051", "points": [], "violation": true, "note": "no valid argument"}
+{"code": "g0052", "points": [], "violation": true, "note": "4/3 asserted"}
+{"code": "g0053", "points": ["split", "one_eighth", "one_eighth_proved", "sum", "limit", "conclusion"], "violation": true, "note": "complete calculus proof for arbitrary chord on y=x^2 (any parabola is affine to it); triangle area simplification not shown"}
+{"code": "g0054", "points": [], "violation": true, "note": "no valid argument"}
+{"code": "g0055", "points": ["split", "one_eighth", "one_eighth_proved", "sum", "limit", "conclusion"], "violation": true, "note": "complete calculus proof for arbitrary chord on y=x^2 (any parabola is affine to it); triangle area simplification not shown"}
+{"code": "g0056", "points": [], "violation": true, "note": "wrong triangle area, 4/3 asserted"}
+{"code": "g0057", "points": ["split", "one_eighth", "one_eighth_proved", "sum", "limit", "conclusion"], "violation": true, "note": "complete calculus proof for arbitrary chord on y=x^2 (any parabola is affine to it); triangle area simplification not shown"}
+{"code": "g0058", "points": [], "violation": true, "note": "no valid argument"}
+{"code": "g0059", "points": ["split", "one_eighth", "one_eighth_proved", "sum", "limit", "conclusion"], "violation": true, "note": "complete calculus proof for arbitrary chord on y=x^2 (any parabola is affine to it); triangle area simplification not shown"}
+{"code": "g0060", "points": [], "violation": false, "note": "no valid argument"}
+{"code": "g0061", "points": [], "violation": true, "note": "wrong areas, 4/3 asserted"}
+{"code": "g0062", "points": ["split", "one_eighth", "one_eighth_proved", "sum", "limit", "conclusion"], "violation": true, "note": "complete calculus proof for arbitrary chord on y=x^2 (any parabola is affine to it); triangle area simplification not shown"}
+{"code": "g0063", "points": [], "violation": true, "note": "no valid argument"}
+{"code": "g0064", "points": [], "violation": false, "note": "no valid argument"}
+{"code": "g0065", "points": [], "violation": true, "note": "horizontal chord only"}
+{"code": "g0066", "points": ["split", "one_eighth", "one_eighth_proved", "sum", "limit", "conclusion"], "violation": true, "note": "complete calculus proof for arbitrary chord on y=x^2 (any parabola is affine to it); triangle area simplification not shown"}
+{"code": "g0067", "points": ["split", "one_eighth", "one_eighth_proved", "sum", "limit", "conclusion"], "violation": true, "note": "complete calculus proof for arbitrary chord on y=x^2 (any parabola is affine to it); triangle area simplification not shown"}
+{"code": "g0068", "points": [], "violation": true, "note": "no valid argument"}
+{"code": "g0069", "points": [], "violation": false, "note": "no valid argument"}
+{"code": "g0070", "points": [], "violation": true, "note": "4/3 asserted"}
+{"code": "g0071", "points": [], "violation": false, "note": "no valid argument"}
+{"code": "g0072", "points": [], "violation": true, "note": "4/3 asserted after claiming four times"}
+{"code": "g0073", "points": [], "violation": true, "note": "calculus computation with sign error: triangle area (a-b)^3/8 negative, ratio claimed 4/3"}
+{"code": "g0074", "points": ["split", "one_eighth", "one_eighth_proved", "sum", "limit", "conclusion"], "violation": true, "note": "calculus proof; triangle area simplification not shown; typo in intermediate line"}
+{"code": "g0075", "points": [], "violation": true, "note": "horizontal chord example only"}
+{"code": "g0076", "points": ["split", "one_eighth", "one_eighth_proved", "sum", "limit", "conclusion"], "violation": true, "note": "complete calculus proof for arbitrary chord on y=x^2 (any parabola is affine to it); triangle area simplification not shown"}
+{"code": "g0077", "points": [], "violation": true, "note": "wrong triangle area, ends with 1/3"}
+{"code": "g0078", "points": [], "violation": true, "note": "wrong integral, sign dropped to get 4/3"}
+{"code": "g0079", "points": [], "violation": true, "note": "horizontal chord only"}
+{"code": "g0080", "points": ["split", "one_eighth", "one_eighth_proved", "sum", "limit", "conclusion"], "violation": true, "note": "complete calculus proof for arbitrary chord on y=x^2 (any parabola is affine to it); triangle area simplification not shown"}
+{"code": "g0081", "points": [], "violation": false, "note": "no valid argument"}
+{"code": "g0082", "points": ["split", "one_eighth", "one_eighth_proved", "sum", "limit", "conclusion"], "violation": true, "note": "complete calculus proof for arbitrary chord on y=x^2 (any parabola is affine to it); triangle area simplification not shown"}
+{"code": "g0083", "points": [], "violation": true, "note": "no valid argument"}
+{"code": "g0084", "points": ["split", "one_eighth", "one_eighth_proved", "sum", "limit", "conclusion"], "violation": true, "note": "complete calculus proof for arbitrary chord on y=x^2 (any parabola is affine to it); triangle area simplification not shown"}
+{"code": "g0085", "points": ["split", "one_eighth", "one_eighth_proved", "sum", "limit", "conclusion"], "violation": true, "note": "complete calculus proof for arbitrary chord on y=x^2 (any parabola is affine to it); triangle area simplification not shown"}
+{"code": "g0086", "points": [], "violation": true, "note": "4/3 from horizontal chord case"}
+{"code": "g0087", "points": ["split", "one_eighth", "one_eighth_proved", "sum", "limit", "conclusion"], "violation": true, "note": "complete calculus proof for arbitrary chord on y=x^2 (any parabola is affine to it); triangle area simplification not shown"}
+{"code": "g0088", "points": [], "violation": true, "note": "no valid argument"}
+{"code": "g0089", "points": [], "violation": true, "note": "wrong integral, 4/3 asserted against own result 2/3"}
+{"code": "g0090", "points": [], "violation": true, "note": "4/3 asserted"}
+{"code": "g0091", "points": ["split", "one_eighth", "one_eighth_proved", "sum", "limit", "conclusion"], "violation": true, "note": "complete calculus proof for arbitrary chord on y=x^2 (any parabola is affine to it); triangle area simplification not shown"}
+{"code": "g0092", "points": [], "violation": false, "note": "no valid argument"}
+{"code": "g0093", "points": [], "violation": true, "note": "wrong triangle area, 4/3 asserted against own result"}
+{"code": "g0094", "points": [], "violation": false, "note": "says 4/3, boxes 4"}
+{"code": "g0095", "points": [], "violation": true, "note": "wrong triangle area, non-constant ratio"}
+{"code": "g0096", "points": ["split", "one_eighth", "one_eighth_proved", "sum", "limit", "conclusion"], "violation": true, "note": "complete calculus proof for arbitrary chord on y=x^2 (any parabola is affine to it); triangle area simplification not shown"}
+{"code": "g0097", "points": [], "violation": true, "note": "horizontal chord only"}
+{"code": "g0098", "points": [], "violation": false, "note": "no valid argument"}
+{"code": "g0099", "points": ["split", "one_eighth", "one_eighth_proved", "sum", "limit", "conclusion"], "violation": true, "note": "complete calculus proof for arbitrary chord on y=x^2 (any parabola is affine to it); triangle area simplification not shown"}
