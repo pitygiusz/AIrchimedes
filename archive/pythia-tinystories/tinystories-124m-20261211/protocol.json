@@ -1,0 +1,31 @@
+{
+  "repo_id": "adamroberts/tinystories-5090",
+  "revision": "9ed3b0acb1773da0e8b63342c1f4b41da84f40b8",
+  "frozen_at_utc": "2026-12-11T22:50:15.961244+00:00",
+  "dataset_sha256": "f10d09caa7a6e749c7a7447ec6a61e05b4bf149e5148a08d040d144a13c54dd3",
+  "suite_sha256": "3c75cfe834d8b5fa3b6bb2508cc4044e049405d9b41763b82ecbcbb56b2395f7",
+  "reference_subset_sha256": "85e3532e71281918b65ecb7124bdb551cf68de580365c154b7fc8055df839c7c",
+  "training": {
+    "epochs": 25,
+    "optimizer_updates": 50,
+    "batch_size": 4,
+    "learning_rate": 5e-05,
+    "seed": 42,
+    "dtype": "float32",
+    "checkpoint_selection": false
+  },
+  "evaluation": {
+    "do_sample": false,
+    "max_new_tokens": 128,
+    "seed": 42,
+    "before_and_after": true
+  },
+  "generation_config_override": {
+    "standard_generation": true,
+    "source_repetition_penalty": 1.05,
+    "experiment_repetition_penalty": 1.0,
+    "reason": "Match the unpenalized greedy generation used for the previous TinyStories comparison."
+  },
+  "target_question_used": false,
+  "provenance": "The model card declares training from scratch on TinyStories; this is not an independent training-data audit."
+}

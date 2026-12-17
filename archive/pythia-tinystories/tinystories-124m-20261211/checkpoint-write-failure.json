@@ -1,0 +1,11 @@
+{
+  "stage": "memorization/model save_pretrained after 25 completed epochs",
+  "error": "safetensors serialization: No space left on device (os error 28)",
+  "training_completed": true,
+  "optimizer_updates": 50,
+  "control_exact_matches": "8/8 in both cache modes",
+  "saved_evidence": ["memorization/training.json", "memorization/probe-epoch-025.json", "memorization/comparison.json"],
+  "weights_file_persisted": false,
+  "note": "The failed save left configuration files but no model.safetensors. No historical run or user file was deleted.",
+  "recovery": "Repeat the identical seed and 50-update budget from the pinned base and evaluate in memory, without writing another full checkpoint. Compare epoch losses and control token IDs with the first attempt."
+}

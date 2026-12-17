@@ -1,0 +1,365 @@
+{
+  "version": "2.0",
+  "seed": 42,
+  "generator": "build_geometry_corpus.py",
+  "generator_sha256": "13fde4fe193884ab90a354185eefb567ed864426978a0415af8435278299f547",
+  "files": {
+    "train.jsonl": {
+      "records": 5000,
+      "sha256": "5e0d70d19f168d7abc83e7b90d00ed59046fa23ea82fb8c1d5e3584f6edec566",
+      "bytes": 5414696
+    },
+    "validation.jsonl": {
+      "records": 500,
+      "sha256": "fbc7b1546c4a203452bf85dfe84796ad4265aa066af1e10ab20961c1f44cc26b",
+      "bytes": 523907
+    },
+    "test.jsonl": {
+      "records": 500,
+      "sha256": "a7100e1e02eac58bfae9043c494407315320eefc66d7eec34c48e92f0d7ce7d9",
+      "bytes": 519313
+    }
+  },
+  "audit_sha256": "ccbb06c85d2eb067b0ba7a979880795462b08c9c75b2fe032501eb1a57780bfe",
+  "original_dataset_sha256": "f10d09caa7a6e749c7a7447ec6a61e05b4bf149e5148a08d040d144a13c54dd3",
+  "original_included_verbatim": false,
+  "model_input_fields": [
+    "prompt",
+    "completion"
+  ],
+  "metadata_not_for_model_prompt": [
+    "parameters",
+    "numeric_claims",
+    "source_ids",
+    "theorems",
+    "family_id",
+    "split",
+    "generation_seed"
+  ],
+  "source_catalog": {
+    "foundation-segments-02": {
+      "theorems": [
+        "Foundations: endpoints and interior points"
+      ],
+      "original_id": "foundation-segments-02"
+    },
+    "foundation-segments-03": {
+      "theorems": [
+        "Foundations: addition of lengths"
+      ],
+      "original_id": "foundation-segments-03"
+    },
+    "foundation-segments-04": {
+      "theorems": [
+        "Foundations: midpoint"
+      ],
+      "original_id": "foundation-segments-04"
+    },
+    "foundation-curves-02": {
+      "theorems": [
+        "Foundations: chord and arc"
+      ],
+      "original_id": "foundation-curves-02"
+    },
+    "foundation-triangles-01": {
+      "theorems": [
+        "Foundations: base and opposite vertex"
+      ],
+      "original_id": "foundation-triangles-01"
+    },
+    "foundation-triangles-02": {
+      "theorems": [
+        "Foundations: height of a triangle"
+      ],
+      "original_id": "foundation-triangles-02"
+    },
+    "foundation-triangles-03": {
+      "theorems": [
+        "Foundations: altitude to an extended base"
+      ],
+      "original_id": "foundation-triangles-03"
+    },
+    "foundation-regions-02": {
+      "theorems": [
+        "Foundations: area and length"
+      ],
+      "original_id": "foundation-regions-02"
+    },
+    "foundation-regions-03": {
+      "theorems": [
+        "Foundations: area of a union"
+      ],
+      "original_id": "foundation-regions-03"
+    },
+    "foundation-regions-04": {
+      "theorems": [
+        "Foundations: area under inclusion"
+      ],
+      "original_id": "foundation-regions-04"
+    },
+    "foundation-parallelograms-03": {
+      "theorems": [
+        "Foundations: rectangle area"
+      ],
+      "original_id": "foundation-parallelograms-03"
+    },
+    "foundation-parallelograms-04": {
+      "theorems": [
+        "Foundations: area after a cut"
+      ],
+      "original_id": "foundation-parallelograms-04"
+    },
+    "foundation-ratios-01": {
+      "theorems": [
+        "Foundations: order of a ratio"
+      ],
+      "original_id": "foundation-ratios-01"
+    },
+    "foundation-ratios-04": {
+      "theorems": [
+        "Foundations: proportion and scaling"
+      ],
+      "original_id": "foundation-ratios-04"
+    },
+    "foundation-squares-01": {
+      "theorems": [
+        "Foundations: squaring a length"
+      ],
+      "original_id": "foundation-squares-01"
+    },
+    "foundation-squares-02": {
+      "theorems": [
+        "Foundations: square versus double"
+      ],
+      "original_id": "foundation-squares-02"
+    },
+    "foundation-squares-03": {
+      "theorems": [
+        "Foundations: ratio of squares"
+      ],
+      "original_id": "foundation-squares-03"
+    },
+    "bisect-01": {
+      "theorems": [
+        "Euclid I.10"
+      ],
+      "original_id": "bisect-01"
+    },
+    "bisect-02": {
+      "theorems": [
+        "Euclid I.10"
+      ],
+      "original_id": "bisect-02"
+    },
+    "bisect-04": {
+      "theorems": [
+        "Euclid I.10"
+      ],
+      "original_id": "bisect-04"
+    },
+    "parallel-01": {
+      "theorems": [
+        "Euclid I.31"
+      ],
+      "original_id": "parallel-01"
+    },
+    "parallelogram-01": {
+      "theorems": [
+        "Euclid I.34"
+      ],
+      "original_id": "parallelogram-01"
+    },
+    "parallelogram-02": {
+      "theorems": [
+        "Euclid I.34"
+      ],
+      "original_id": "parallelogram-02"
+    },
+    "parallelogram-03": {
+      "theorems": [
+        "Euclid I.34"
+      ],
+      "original_id": "parallelogram-03"
+    },
+    "parallelogram-04": {
+      "theorems": [
+        "Euclid I.34"
+      ],
+      "original_id": "parallelogram-04"
+    },
+    "same-base-01": {
+      "theorems": [
+        "Euclid I.37"
+      ],
+      "original_id": "same-base-01"
+    },
+    "same-base-04": {
+      "theorems": [
+        "Euclid I.37"
+      ],
+      "original_id": "same-base-04"
+    },
+    "equal-bases-01": {
+      "theorems": [
+        "Euclid I.38"
+      ],
+      "original_id": "equal-bases-01"
+    },
+    "equal-bases-02": {
+      "theorems": [
+        "Euclid I.38"
+      ],
+      "original_id": "equal-bases-02"
+    },
+    "half-parallelogram-01": {
+      "theorems": [
+        "Euclid I.41"
+      ],
+      "original_id": "half-parallelogram-01"
+    },
+    "half-parallelogram-03": {
+      "theorems": [
+        "Euclid I.41"
+      ],
+      "original_id": "half-parallelogram-03"
+    },
+    "area-ratio-01": {
+      "theorems": [
+        "Euclid VI.1"
+      ],
+      "original_id": "area-ratio-01"
+    },
+    "parallel-cut-01": {
+      "theorems": [
+        "Euclid VI.2"
+      ],
+      "original_id": "parallel-cut-01"
+    },
+    "parallel-cut-02": {
+      "theorems": [
+        "Euclid VI.2"
+      ],
+      "original_id": "parallel-cut-02"
+    },
+    "parallel-cut-03": {
+      "theorems": [
+        "Euclid VI.2"
+      ],
+      "original_id": "parallel-cut-03"
+    },
+    "parallel-cut-04": {
+      "theorems": [
+        "Euclid VI.2"
+      ],
+      "original_id": "parallel-cut-04"
+    },
+    "equiangular-01": {
+      "theorems": [
+        "Euclid VI.4"
+      ],
+      "original_id": "equiangular-01"
+    },
+    "equiangular-04": {
+      "theorems": [
+        "Euclid VI.4"
+      ],
+      "original_id": "equiangular-04"
+    },
+    "finite-sum-01": {
+      "theorems": [
+        "Euclid IX.35"
+      ],
+      "original_id": "finite-sum-01"
+    },
+    "exhaustion-02": {
+      "theorems": [
+        "Euclid X.1"
+      ],
+      "original_id": "exhaustion-02"
+    },
+    "exhaustion-03": {
+      "theorems": [
+        "Euclid X.1"
+      ],
+      "original_id": "exhaustion-03"
+    },
+    "chord-midpoint-02": {
+      "theorems": [
+        "Conics 1"
+      ],
+      "original_id": "chord-midpoint-02"
+    },
+    "chord-midpoint-03": {
+      "theorems": [
+        "Conics 1"
+      ],
+      "original_id": "chord-midpoint-03"
+    },
+    "chord-converse-01": {
+      "theorems": [
+        "Conics 1"
+      ],
+      "original_id": "chord-converse-01"
+    },
+    "chord-converse-02": {
+      "theorems": [
+        "Conics 1"
+      ],
+      "original_id": "chord-converse-02"
+    },
+    "chord-converse-04": {
+      "theorems": [
+        "Conics 1"
+      ],
+      "original_id": "chord-converse-04"
+    },
+    "tangent-intercept-01": {
+      "theorems": [
+        "Conics 2"
+      ],
+      "original_id": "tangent-intercept-01"
+    },
+    "tangent-intercept-02": {
+      "theorems": [
+        "Conics 2"
+      ],
+      "original_id": "tangent-intercept-02"
+    },
+    "tangent-intercept-03": {
+      "theorems": [
+        "Conics 2"
+      ],
+      "original_id": "tangent-intercept-03"
+    },
+    "tangent-intercept-04": {
+      "theorems": [
+        "Conics 2"
+      ],
+      "original_id": "tangent-intercept-04"
+    },
+    "squared-ordinates-01": {
+      "theorems": [
+        "Conics 1",
+        "Conics 3"
+      ],
+      "original_id": "squared-ordinates-01"
+    },
+    "squared-ordinates-02": {
+      "theorems": [
+        "Conics 1",
+        "Conics 3"
+      ],
+      "original_id": "squared-ordinates-02"
+    }
+  },
+  "intended_training_split": "train.jsonl",
+  "forbidden_training_splits": [
+    "validation.jsonl",
+    "test.jsonl"
+  ],
+  "do_not_automatically_concatenate_original_100": "Some held-out task families refer to original examples; the original corpus is provenance, not extra v2 training data.",
+  "tokenization_report": {
+    "path": "tokenization.json",
+    "sha256": "b9bf68eb822a963c2a0f7f939211c98a611f8721cd3fa599138878df81e4b7d8"
+  }
+}

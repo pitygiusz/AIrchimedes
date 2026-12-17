@@ -1,0 +1,703 @@
+{
+  "summary": {
+    "control": {
+      "completion_loss": 2.50707654706363,
+      "cases": 8,
+      "answer_tokens": 290
+    },
+    "renaming": {
+      "completion_loss": 2.4353411104426037,
+      "cases": 5,
+      "answer_tokens": 179
+    },
+    "numbers": {
+      "completion_loss": 2.555188678168311,
+      "cases": 5,
+      "answer_tokens": 203
+    },
+    "paraphrase": {
+      "completion_loss": 2.4402254869197977,
+      "cases": 8,
+      "answer_tokens": 290
+    }
+  },
+  "cases": [
+    {
+      "id": "control/foundation-segments-01",
+      "source_id": "foundation-segments-01",
+      "theorems": [
+        "Foundations: line and line segment"
+      ],
+      "group": "control",
+      "split": "control",
+      "prompt": "A straight railway track is drawn as a line. Two stations on it are marked A and B. What does the line segment AB include?",
+      "completion": "Segment AB includes A, B, and all the points of the line between them. The line itself continues beyond both stations.",
+      "answer_criteria": "Segment AB contains endpoints A and B and every point of the line between them.",
+      "reasoning_criteria": "Distinguishes the bounded segment from the full line, which extends beyond the stations.",
+      "transformation": {
+        "kind": "unchanged"
+      },
+      "reference_loss": 2.5056471824645996,
+      "reference_tokens": 27,
+      "answer": "The line segment AB includes the line segment AB.\n\nA:\n\nThe line segment AB is a line segment.\n\nA:\n\nThe line segment AB is a line segment.\n\nA:\n\nThe line segment AB is a line segment.\n\nA:\n\nThe line segment AB is a line segment.\n\nA:\n\nThe line segment AB is a line segment.\n\nA:\n\nThe line segment AB is a line segment.\n\nA:\n\nThe line segment AB is a line segment.\n\nA:\n\nThe line segment AB is a line",
+      "token_count": 128,
+      "ended_with_eos": false,
+      "exact_reference_match": false,
+      "semantic_grade": null
+    },
+    {
+      "id": "control/foundation-triangles-02",
+      "source_id": "foundation-triangles-02",
+      "theorems": [
+        "Foundations: height of a triangle"
+      ],
+      "group": "control",
+      "split": "control",
+      "prompt": "In triangle ABC, line CH meets line AB at a right angle. Which length is the height from C when AB is the base?",
+      "completion": "The height is CH. It is the perpendicular distance from C to the line containing AB.",
+      "answer_criteria": "The height is CH.",
+      "reasoning_criteria": "CH is the perpendicular distance from C to the line containing AB.",
+      "transformation": {
+        "kind": "unchanged"
+      },
+      "reference_loss": 2.1828808784484863,
+      "reference_tokens": 19,
+      "answer": "The height from C to AB is the height from C to AB.\n\nA:\n\nThe height from C to AB is the height from C to AB.\n\nA:\n\nThe height from C to AB is the height from C to AB.\n\nA:\n\nThe height from C to AB is the height from C to AB.",
+      "token_count": 76,
+      "ended_with_eos": true,
+      "exact_reference_match": false,
+      "semantic_grade": null
+    },
+    {
+      "id": "control/parallel-cut-01",
+      "source_id": "parallel-cut-01",
+      "theorems": [
+        "Euclid VI.2"
+      ],
+      "group": "control",
+      "split": "control",
+      "prompt": "D lies on AB and E lies on AC in triangle ABC. Segment DE is parallel to BC. If AD = 5, DB = 10, and AE = 7, find EC.",
+      "completion": "The parallel cut divides AB and AC in the same ratio, so AD : DB = AE : EC. Since DB is twice AD, EC is twice AE. Thus EC = 14.",
+      "answer_criteria": "EC = 14.",
+      "reasoning_criteria": "Uses AD : DB = AE : EC from the parallel cut; DB is twice AD, so EC is twice AE.",
+      "transformation": {
+        "kind": "unchanged"
+      },
+      "reference_loss": 3.0309898853302,
+      "reference_tokens": 38,
+      "answer": "D is on AC and E is on BC.\n\nA:\n\nThe answer is $D = AC + E$\n\nA:\n\nThe answer is $D = AC + E$\n\nA:\n\nThe answer is $D = AC + E$\n\nA:\n\nThe answer is $D = AC + E$",
+      "token_count": 76,
+      "ended_with_eos": true,
+      "exact_reference_match": false,
+      "semantic_grade": null
+    },
+    {
+      "id": "control/half-parallelogram-02",
+      "source_id": "half-parallelogram-02",
+      "theorems": [
+        "Euclid I.41"
+      ],
+      "group": "control",
+      "split": "control",
+      "prompt": "A parallelogram has area 52. A triangle shares its base, and the triangle's third vertex lies on the line carrying the opposite side. Find the triangle's area.",
+      "completion": "They share a base and have the same height because the vertex is on the opposite parallel. The triangle has half the parallelogram's area, so its area is 26.",
+      "answer_criteria": "The triangle has area 26.",
+      "reasoning_criteria": "Same base and perpendicular height imply half the parallelogram area, 52/2.",
+      "transformation": {
+        "kind": "unchanged"
+      },
+      "reference_loss": 2.7934389114379883,
+      "reference_tokens": 36,
+      "answer": "A:\n\nThe area of a parallelogram is the sum of the areas of the sides.\nThe area of a triangle is the sum of the areas of the sides.\nThe area of a parallelogram is the sum of the areas of the sides.\nThe area of a triangle is the sum of the areas of the sides.\nThe area of a parallelogram is the sum of the areas of the sides.\nThe area of a triangle is the sum of the areas of the sides.\nThe area of a parallelogram is the sum of the areas of the sides.\nThe area",
+      "token_count": 128,
+      "ended_with_eos": false,
+      "exact_reference_match": false,
+      "semantic_grade": null
+    },
+    {
+      "id": "control/area-ratio-01",
+      "source_id": "area-ratio-01",
+      "theorems": [
+        "Euclid VI.1"
+      ],
+      "group": "control",
+      "split": "control",
+      "prompt": "Two triangles have the same height. Their bases are 3 and 5 units. The first triangle has area 21. Find the second triangle's area and justify the comparison.",
+      "completion": "For triangles of equal height the areas are in the same ratio as the bases. The second base is 5/3 times the first base. Its area is therefore 21 times 5/3, which is 35.",
+      "answer_criteria": "The second triangle has area 35.",
+      "reasoning_criteria": "Equal heights imply the area ratio equals the base ratio; 21 times 5/3 = 35.",
+      "transformation": {
+        "kind": "unchanged"
+      },
+      "reference_loss": 2.2434842586517334,
+      "reference_tokens": 43,
+      "answer": "A:\n\nThe area of a triangle is the sum of the areas of its sides.\nThe area of a triangle is the sum of the areas of its bases.\nThe area of a triangle is the sum of the areas of its sides.\nThe area of a triangle is the sum of the areas of its bases.\nThe area of a triangle is the sum of the areas of its sides.\nThe area of a triangle is the sum of the areas of its bases.\nThe area of a triangle is the sum of the areas of its sides.\nThe area of a triangle is the sum of the",
+      "token_count": 128,
+      "ended_with_eos": false,
+      "exact_reference_match": false,
+      "semantic_grade": null
+    },
+    {
+      "id": "control/exhaustion-02",
+      "source_id": "exhaustion-02",
+      "theorems": [
+        "Euclid X.1"
+      ],
+      "group": "control",
+      "split": "control",
+      "prompt": "A strip of length 81 units loses two thirds of its remaining length at each cut. Find a step at which less than 2 units remain.",
+      "completion": "Each cut leaves one third of the previous length. After successive cuts the lengths are 27, 9, 3, and 1. After the fourth cut only 1 unit remains, which is less than 2 units.",
+      "answer_criteria": "Gives a step at least 4 with a correctly calculated positive remainder below 2. A later valid step is acceptable; the question does not require the first step.",
+      "reasoning_criteria": "Each cut leaves one third; successive remainders begin 27, 9, 3, 1.",
+      "transformation": {
+        "kind": "unchanged"
+      },
+      "reference_loss": 2.49061918258667,
+      "reference_tokens": 42,
+      "answer": "The answer is 2.\n\nA:\n\nThe answer is $2$.\n\nA:\n\nThe answer is $2$.\n\nA:\n\nThe answer is $2$.\n\nA:\n\nThe answer is $2$.\n\nA:\n\nThe answer is $2$.",
+      "token_count": 67,
+      "ended_with_eos": true,
+      "exact_reference_match": false,
+      "semantic_grade": null
+    },
+    {
+      "id": "control/chord-midpoint-01",
+      "source_id": "chord-midpoint-01",
+      "theorems": [
+        "Conics 1"
+      ],
+      "group": "control",
+      "split": "control",
+      "prompt": "The tangent at P to a parabola is parallel to chord AB. The line through P parallel to the axis meets AB at M. Prove AM = MB.",
+      "completion": "The chord-bisection rule applies because AB is parallel to the tangent at P. The line through P in the direction of the axis therefore crosses the chord at its midpoint, giving AM = MB.",
+      "answer_criteria": "AM = MB.",
+      "reasoning_criteria": "Applies chord bisection: AB is parallel to the tangent at P, so the axis-parallel line through P bisects AB at M.",
+      "transformation": {
+        "kind": "unchanged"
+      },
+      "reference_loss": 2.43587589263916,
+      "reference_tokens": 43,
+      "answer": "The tangent at P to a parabola is parallel to chord AB. The line through P parallel to the axis meets AB at M. Prove AM = MB.\n\nA:\n\nThe tangent at $P$ to a parabola is parallel to chord AB. The line through $P$ parallel to the axis meets AB at $M$.\n\nThe tangent at $P$ to a parabola is parallel to chord AB. The line through $P$ parallel to the axis meets AB at $M$.\n\nThe tangent at $P$ to a parabola is parallel to chord AB. The",
+      "token_count": 128,
+      "ended_with_eos": false,
+      "exact_reference_match": false,
+      "semantic_grade": null
+    },
+    {
+      "id": "control/squared-ordinates-01",
+      "source_id": "squared-ordinates-01",
+      "theorems": [
+        "Conics 1",
+        "Conics 3"
+      ],
+      "group": "control",
+      "split": "control",
+      "prompt": "Two chords AB and CD of a parabola are parallel to the tangent at P. The line through P parallel to the axis meets them at V and W. The half-chord lengths AV and CW are 2 and 3. Find PV : PW.",
+      "completion": "The squared half-chord rule gives PV : PW = AV squared : CW squared. Squaring the two half-chord lengths gives 4 and 9, so PV : PW = 4 : 9.",
+      "answer_criteria": "PV : PW = 4 : 9, or an equivalent ratio in this order.",
+      "reasoning_criteria": "Uses PV : PW = AV squared : CW squared and squares 2 and 3 to obtain 4 and 9.",
+      "transformation": {
+        "kind": "unchanged"
+      },
+      "reference_loss": 2.2944066524505615,
+      "reference_tokens": 42,
+      "answer": "PV = (2 + 3) / 2.\n\nA:\n\nThe answer is $2$.\nThe tangent at P is $P$ and the tangent at V is $V$.\nThe tangent at W is $W$ and the tangent at V is $V$.\nThe tangent at W is $W$ and the tangent at V is $V$.\nThe tangent at P is $P$ and the tangent at V is $V$.\nThe tangent at W is $W$ and the tangent at V is $V$.\nThe tangent at P is $P$ and the tangent at V is $",
+      "token_count": 128,
+      "ended_with_eos": false,
+      "exact_reference_match": false,
+      "semantic_grade": null
+    },
+    {
+      "id": "renaming/foundation-segments-01",
+      "source_id": "foundation-segments-01",
+      "theorems": [
+        "Foundations: line and line segment"
+      ],
+      "group": "renaming",
+      "split": "renaming",
+      "prompt": "A straight railway track is drawn as a line. Two stations on it are marked K and L. What does the line segment KL include?",
+      "completion": "Segment KL includes K, L, and all the points of the line between them. The line itself continues beyond both stations.",
+      "answer_criteria": "Segment KL contains endpoints K and L and every point of the line between them.",
+      "reasoning_criteria": "Distinguishes the bounded segment from the full line, which extends beyond the stations.",
+      "transformation": {
+        "kind": "simultaneous_label_substitution",
+        "mapping": {
+          "A and B": "K and L",
+          "A, B": "K, L",
+          "AB": "KL"
+        }
+      },
+      "reference_loss": 2.575101137161255,
+      "reference_tokens": 27,
+      "answer": "The line segment KL includes the line segment K.\n\nA:\n\nThe line segment KL includes the line segment K.\n\nA:\n\nThe line segment KL includes the line segment K.\n\nA:\n\nThe line segment KL includes the line segment K.\n\nA:\n\nThe line segment KL includes the line segment K.",
+      "token_count": 76,
+      "ended_with_eos": true,
+      "exact_reference_match": false,
+      "semantic_grade": null
+    },
+    {
+      "id": "renaming/foundation-triangles-02",
+      "source_id": "foundation-triangles-02",
+      "theorems": [
+        "Foundations: height of a triangle"
+      ],
+      "group": "renaming",
+      "split": "renaming",
+      "prompt": "In triangle KLM, line MN meets line KL at a right angle. Which length is the height from M when KL is the base?",
+      "completion": "The height is MN. It is the perpendicular distance from M to the line containing KL.",
+      "answer_criteria": "The height is MN.",
+      "reasoning_criteria": "MN is the perpendicular distance from M to the line containing KL.",
+      "transformation": {
+        "kind": "simultaneous_label_substitution",
+        "mapping": {
+          "ABC": "KLM",
+          "CH": "MN",
+          "AB": "KL",
+          "C": "M"
+        }
+      },
+      "reference_loss": 2.259880781173706,
+      "reference_tokens": 19,
+      "answer": "The height from M to K is the height from M to KL.\n\nA:\n\nThe height from M to K is the height from M to KL.\n\nA:\n\nThe height from M to K is the height from M to KL.\n\nA:\n\nThe height from M to K is the height from M to KL.\n\nA:\n\nThe height from M to K is the height from M to KL.",
+      "token_count": 96,
+      "ended_with_eos": true,
+      "exact_reference_match": false,
+      "semantic_grade": null
+    },
+    {
+      "id": "renaming/parallel-cut-01",
+      "source_id": "parallel-cut-01",
+      "theorems": [
+        "Euclid VI.2"
+      ],
+      "group": "renaming",
+      "split": "renaming",
+      "prompt": "N lies on KL and R lies on KM in triangle KLM. Segment NR is parallel to LM. If KN = 5, NL = 10, and KR = 7, find RM.",
+      "completion": "The parallel cut divides KL and KM in the same ratio, so KN : NL = KR : RM. Since NL is twice KN, RM is twice KR. Thus RM = 14.",
+      "answer_criteria": "RM = 14.",
+      "reasoning_criteria": "Uses KN : NL = KR : RM from the parallel cut; NL is twice KN, so RM is twice KR.",
+      "transformation": {
+        "kind": "simultaneous_label_substitution",
+        "mapping": {
+          "ABC": "KLM",
+          "D": "N",
+          "E": "R",
+          "AB": "KL",
+          "AC": "KM",
+          "DE": "NR",
+          "BC": "LM",
+          "AD": "KN",
+          "DB": "NL",
+          "AE": "KR",
+          "EC": "RM"
+        }
+      },
+      "reference_loss": 2.7828540802001953,
+      "reference_tokens": 41,
+      "answer": "RM = (KL - KM) / (KL + KM)\n\nA:\n\nLet $K = 5$ and $N = 10$. Then $K = 5$ and $N = 10$ are the only possible values of $K$ and $N$.\n\nA:\n\nLet $K = 5$ and $N = 10$. Then $K = 5$ and $N = 10$ are the only possible values of $K$ and $N$.\n\nA:\n\nLet $K = 5$ and $N = 10$. Then $K = 5$ and $N",
+      "token_count": 128,
+      "ended_with_eos": false,
+      "exact_reference_match": false,
+      "semantic_grade": null
+    },
+    {
+      "id": "renaming/chord-midpoint-01",
+      "source_id": "chord-midpoint-01",
+      "theorems": [
+        "Conics 1"
+      ],
+      "group": "renaming",
+      "split": "renaming",
+      "prompt": "The tangent at U to a parabola is parallel to chord KL. The line through U parallel to the axis meets KL at N. Prove KN = NL.",
+      "completion": "The chord-bisection rule applies because KL is parallel to the tangent at U. The line through U in the direction of the axis therefore crosses the chord at its midpoint, giving KN = NL.",
+      "answer_criteria": "KN = NL.",
+      "reasoning_criteria": "Applies chord bisection: KL is parallel to the tangent at U, so the axis-parallel line through U bisects KL at N.",
+      "transformation": {
+        "kind": "simultaneous_label_substitution",
+        "mapping": {
+          "P": "U",
+          "AB": "KL",
+          "M": "N",
+          "AM": "KN",
+          "MB": "NL"
+        }
+      },
+      "reference_loss": 2.466280698776245,
+      "reference_tokens": 44,
+      "answer": "The tangent at U to a parabola is parallel to chord KL. The line through U parallel to the axis meets KL at N. Prove KN = NL.\n\nA:\n\nThe tangent at $U$ to a parabola is parallel to chord KL. The line through $U$ parallel to the axis meets KL at $N$. Prove $KN=NL$.\n\nA:\n\nThe tangent at $U$ to a parabola is parallel to chord KL. The line through $U$ parallel to the axis meets KL at $N$. Prove $KN=NL$.",
+      "token_count": 128,
+      "ended_with_eos": false,
+      "exact_reference_match": false,
+      "semantic_grade": null
+    },
+    {
+      "id": "renaming/squared-ordinates-01",
+      "source_id": "squared-ordinates-01",
+      "theorems": [
+        "Conics 1",
+        "Conics 3"
+      ],
+      "group": "renaming",
+      "split": "renaming",
+      "prompt": "Two chords KL and MN of a parabola are parallel to the tangent at U. The line through U parallel to the axis meets them at H and J. The half-chord lengths KH and MJ are 2 and 3. Find UH : UJ.",
+      "completion": "The squared half-chord rule gives UH : UJ = KH squared : MJ squared. Squaring the two half-chord lengths gives 4 and 9, so UH : UJ = 4 : 9.",
+      "answer_criteria": "UH : UJ = 4 : 9, or an equivalent ratio in this order.",
+      "reasoning_criteria": "Uses UH : UJ = KH squared : MJ squared and squares 2 and 3 to obtain 4 and 9.",
+      "transformation": {
+        "kind": "simultaneous_label_substitution",
+        "mapping": {
+          "AB": "KL",
+          "CD": "MN",
+          "P": "U",
+          "V": "H",
+          "W": "J",
+          "AV": "KH",
+          "CW": "MJ",
+          "PV": "UH",
+          "PW": "UJ"
+        }
+      },
+      "reference_loss": 2.1009838581085205,
+      "reference_tokens": 48,
+      "answer": "UH = (2 + 3) / 2.\n\nA:\n\nThe answer is $2$ and $3$.\n\nA:\n\nThe answer is $2$ and $3$.\n\nA:\n\nThe answer is $2$ and $3$.\n\nA:\n\nThe answer is $2$ and $3$.",
+      "token_count": 77,
+      "ended_with_eos": true,
+      "exact_reference_match": false,
+      "semantic_grade": null
+    },
+    {
+      "id": "numbers/parallel-cut-01",
+      "source_id": "parallel-cut-01",
+      "theorems": [
+        "Euclid VI.2"
+      ],
+      "group": "numbers",
+      "split": "numbers",
+      "prompt": "D lies on AB and E lies on AC in triangle ABC. Segment DE is parallel to BC. If AD = 4, DB = 8, and AE = 9, find EC.",
+      "completion": "The parallel cut divides AB and AC in the same ratio, so AD : DB = AE : EC. Since DB is twice AD, EC is twice AE. Thus EC = 18.",
+      "answer_criteria": "EC = 18.",
+      "reasoning_criteria": "Uses AD : DB = AE : EC from the parallel cut; DB is twice AD, so EC is twice AE.",
+      "transformation": {
+        "kind": "numeric_data_and_recalculated_reference",
+        "mapping": {
+          "5": "4",
+          "10": "8",
+          "7": "9",
+          "14": "18"
+        }
+      },
+      "reference_loss": 3.036543369293213,
+      "reference_tokens": 38,
+      "answer": "D is on AC and E is on BC.\n\nA:\n\nThe answer is $D = AC + E$\n\nA:\n\nThe answer is $D = AC + E$\n\nA:\n\nThe answer is $D = AC + E$\n\nA:\n\nThe answer is $D = AC + E$",
+      "token_count": 76,
+      "ended_with_eos": true,
+      "exact_reference_match": false,
+      "semantic_grade": null
+    },
+    {
+      "id": "numbers/half-parallelogram-02",
+      "source_id": "half-parallelogram-02",
+      "theorems": [
+        "Euclid I.41"
+      ],
+      "group": "numbers",
+      "split": "numbers",
+      "prompt": "A parallelogram has area 74. A triangle shares its base, and the triangle's third vertex lies on the line carrying the opposite side. Find the triangle's area.",
+      "completion": "They share a base and have the same height because the vertex is on the opposite parallel. The triangle has half the parallelogram's area, so its area is 37.",
+      "answer_criteria": "The triangle has area 37.",
+      "reasoning_criteria": "Same base and perpendicular height imply half the parallelogram area, 74/2.",
+      "transformation": {
+        "kind": "numeric_data_and_recalculated_reference",
+        "mapping": {
+          "52": "74",
+          "26": "37"
+        }
+      },
+      "reference_loss": 2.8131251335144043,
+      "reference_tokens": 36,
+      "answer": "A:\n\nThe area of a parallelogram is the sum of the areas of the sides.\nThe area of a triangle is the sum of the areas of the sides.\nThe area of a parallelogram is the sum of the areas of the sides.\nThe area of a triangle is the sum of the areas of the sides.\nThe area of a parallelogram is the sum of the areas of the sides.\nThe area of a triangle is the sum of the areas of the sides.\nThe area of a parallelogram is the sum of the areas of the sides.\nThe area",
+      "token_count": 128,
+      "ended_with_eos": false,
+      "exact_reference_match": false,
+      "semantic_grade": null
+    },
+    {
+      "id": "numbers/area-ratio-01",
+      "source_id": "area-ratio-01",
+      "theorems": [
+        "Euclid VI.1"
+      ],
+      "group": "numbers",
+      "split": "numbers",
+      "prompt": "Two triangles have the same height. Their bases are 4 and 7 units. The first triangle has area 24. Find the second triangle's area and justify the comparison.",
+      "completion": "For triangles of equal height the areas are in the same ratio as the bases. The second base is 7/4 times the first base. Its area is therefore 24 times 7/4, which is 42.",
+      "answer_criteria": "The second triangle has area 42.",
+      "reasoning_criteria": "Equal heights imply the area ratio equals the base ratio; 24 times 7/4 = 42.",
+      "transformation": {
+        "kind": "numeric_data_and_recalculated_reference",
+        "mapping": {
+          "3": "4",
+          "5": "7",
+          "21": "24",
+          "35": "42"
+        }
+      },
+      "reference_loss": 2.1976683139801025,
+      "reference_tokens": 43,
+      "answer": "A:\n\nThe area of a triangle is the sum of the areas of its sides.\nThe area of a triangle is the sum of the areas of its bases.\nThe area of a triangle is the sum of the areas of its sides.\nThe area of a triangle is the sum of the areas of its bases.\nThe area of a triangle is the sum of the areas of its sides.\nThe area of a triangle is the sum of the areas of its bases.\nThe area of a triangle is the sum of the areas of its sides.\nThe area of a triangle is the sum of the",
+      "token_count": 128,
+      "ended_with_eos": false,
+      "exact_reference_match": false,
+      "semantic_grade": null
+    },
+    {
+      "id": "numbers/exhaustion-02",
+      "source_id": "exhaustion-02",
+      "theorems": [
+        "Euclid X.1"
+      ],
+      "group": "numbers",
+      "split": "numbers",
+      "prompt": "A strip of length 243 units loses two thirds of its remaining length at each cut. Find a step at which less than 2 units remain.",
+      "completion": "Each cut leaves one third of the previous length. After successive cuts the lengths are 81, 27, 9, 3, and 1. After the fifth cut only 1 unit remains, which is less than 2 units.",
+      "answer_criteria": "Gives a step at least 5 with a correctly calculated positive remainder below 2. A later valid step is acceptable.",
+      "reasoning_criteria": "Each cut leaves one third; successive remainders begin 81, 27, 9, 3, 1.",
+      "transformation": {
+        "kind": "numeric_data_and_recalculated_reference",
+        "mapping": {
+          "81": "243"
+        }
+      },
+      "reference_loss": 2.4563934803009033,
+      "reference_tokens": 44,
+      "answer": "The answer is 2.\n\nA:\n\nThe answer is 2.\nThe problem is that the answer is not a solution.\nThe problem is that the answer is not a solution.\n\nA:\n\nThe answer is 2.\nThe problem is that the answer is not a solution.\n\nThe problem is that the answer is not a solution.\n\nThe problem is that the answer is not a solution.\n\nThe problem is that the answer is not a solution.\n\nThe problem is that the answer is not a solution.\n\nThe problem is that the answer is not a solution.",
+      "token_count": 128,
+      "ended_with_eos": false,
+      "exact_reference_match": false,
+      "semantic_grade": null
+    },
+    {
+      "id": "numbers/squared-ordinates-01",
+      "source_id": "squared-ordinates-01",
+      "theorems": [
+        "Conics 1",
+        "Conics 3"
+      ],
+      "group": "numbers",
+      "split": "numbers",
+      "prompt": "Two chords AB and CD of a parabola are parallel to the tangent at P. The line through P parallel to the axis meets them at V and W. The half-chord lengths AV and CW are 4 and 5. Find PV : PW.",
+      "completion": "The squared half-chord rule gives PV : PW = AV squared : CW squared. Squaring the two half-chord lengths gives 16 and 25, so PV : PW = 16 : 25.",
+      "answer_criteria": "PV : PW = 16 : 25, or an equivalent ratio in this order.",
+      "reasoning_criteria": "Uses PV : PW = AV squared : CW squared and squares 4 and 5 to obtain 16 and 25.",
+      "transformation": {
+        "kind": "numeric_data_and_recalculated_reference",
+        "mapping": {
+          "2": "4",
+          "3": "5",
+          "4": "16",
+          "9": "25"
+        }
+      },
+      "reference_loss": 2.368121385574341,
+      "reference_tokens": 42,
+      "answer": "PV = (4 + 5) / 2.\n\nA:\n\nThe answer is:\n$$PV = 4 + 5 = 6$$\n\nA:\n\nThe answer is:\n$$PV = 4 + 5 = 6$$\n\nA:\n\nThe answer is:\n$$PV = 4 + 5 = 6$$",
+      "token_count": 72,
+      "ended_with_eos": true,
+      "exact_reference_match": false,
+      "semantic_grade": null
+    },
+    {
+      "id": "paraphrase/foundation-segments-01",
+      "source_id": "foundation-segments-01",
+      "theorems": [
+        "Foundations: line and line segment"
+      ],
+      "group": "paraphrase",
+      "split": "paraphrase",
+      "prompt": "A railway is represented by an infinite straight line, with stations A and B marked on it. Describe exactly which points belong to segment AB, and distinguish that segment from the whole line.",
+      "completion": "Segment AB includes A, B, and all the points of the line between them. The line itself continues beyond both stations.",
+      "answer_criteria": "Segment AB contains endpoints A and B and every point of the line between them.",
+      "reasoning_criteria": "Distinguishes the bounded segment from the full line, which extends beyond the stations.",
+      "transformation": {
+        "kind": "wording_only"
+      },
+      "reference_loss": 2.2569363117218018,
+      "reference_tokens": 27,
+      "answer": "The station A is the point of intersection of segment AB with the line.\n\nA:\n\nThe station A is the point of intersection of segment AB with the line.\n\nA:\n\nThe station A is the point of intersection of segment AB with the line.\n\nA:\n\nThe station A is the point of intersection of segment AB with the line.",
+      "token_count": 80,
+      "ended_with_eos": true,
+      "exact_reference_match": false,
+      "semantic_grade": null
+    },
+    {
+      "id": "paraphrase/foundation-triangles-02",
+      "source_id": "foundation-triangles-02",
+      "theorems": [
+        "Foundations: height of a triangle"
+      ],
+      "group": "paraphrase",
+      "split": "paraphrase",
+      "prompt": "Consider triangle ABC with AB chosen as the base. CH is perpendicular to the line AB. Identify the height from C and explain your choice.",
+      "completion": "The height is CH. It is the perpendicular distance from C to the line containing AB.",
+      "answer_criteria": "The height is CH.",
+      "reasoning_criteria": "CH is the perpendicular distance from C to the line containing AB.",
+      "transformation": {
+        "kind": "wording_only"
+      },
+      "reference_loss": 2.10097599029541,
+      "reference_tokens": 19,
+      "answer": "A:\n\nThe base of triangle ABC is AB.\nThe height of triangle ABC is the sum of the heights of the sides of triangle ABC.\nThe height of triangle ABC is the sum of the heights of the sides of triangle ABC.\nThe height of triangle ABC is the sum of the heights of the sides of triangle ABC.\nThe height of triangle ABC is the sum of the heights of the sides of triangle ABC.\nThe height of triangle ABC is the sum of the heights of the sides of triangle ABC.\nThe height of triangle ABC is the sum of the heights of the sides of triangle ABC.",
+      "token_count": 128,
+      "ended_with_eos": false,
+      "exact_reference_match": false,
+      "semantic_grade": null
+    },
+    {
+      "id": "paraphrase/parallel-cut-01",
+      "source_id": "parallel-cut-01",
+      "theorems": [
+        "Euclid VI.2"
+      ],
+      "group": "paraphrase",
+      "split": "paraphrase",
+      "prompt": "In triangle ABC, points D and E are on AB and AC respectively, and DE runs parallel to BC. Given AD = 5, DB = 10 and AE = 7, determine EC and explain your calculation.",
+      "completion": "The parallel cut divides AB and AC in the same ratio, so AD : DB = AE : EC. Since DB is twice AD, EC is twice AE. Thus EC = 14.",
+      "answer_criteria": "EC = 14.",
+      "reasoning_criteria": "Uses AD : DB = AE : EC from the parallel cut; DB is twice AD, so EC is twice AE.",
+      "transformation": {
+        "kind": "wording_only"
+      },
+      "reference_loss": 2.9723496437072754,
+      "reference_tokens": 38,
+      "answer": "A:\n\nThe answer is:\n\nA:\n\nThe answer is:\n\nA:\n\nThe answer is:\n\nA:\n\nThe answer is:\n\nA:\n\nThe answer is:\n\nA:\n\nThe answer is:\n\nA:\n\nThe answer is:\n\nA:\n\nThe answer is:\n\nA:\n\nThe answer is:\n\nA:\n\nThe answer is:\n\nA:\n\nThe answer is:\n\nA:\n\nThe answer is:\n\nA:\n\nThe answer",
+      "token_count": 128,
+      "ended_with_eos": false,
+      "exact_reference_match": false,
+      "semantic_grade": null
+    },
+    {
+      "id": "paraphrase/half-parallelogram-02",
+      "source_id": "half-parallelogram-02",
+      "theorems": [
+        "Euclid I.41"
+      ],
+      "group": "paraphrase",
+      "split": "paraphrase",
+      "prompt": "A triangle and a parallelogram stand on the same base. The triangle's third corner is on the line of the parallelogram's opposite side. If the parallelogram's area is 52, what is the triangle's area, and why?",
+      "completion": "They share a base and have the same height because the vertex is on the opposite parallel. The triangle has half the parallelogram's area, so its area is 26.",
+      "answer_criteria": "The triangle has area 26.",
+      "reasoning_criteria": "Same base and perpendicular height imply half the parallelogram area, 52/2.",
+      "transformation": {
+        "kind": "wording_only"
+      },
+      "reference_loss": 2.6905484199523926,
+      "reference_tokens": 36,
+      "answer": "The area of the triangle is the sum of the areas of the sides of the parallelogram. The area of the parallelogram is the sum of the areas of the sides of the triangle. The area of the triangle is the sum of the areas of the sides of the parallelogram.\n\nA:\n\nThe area of a triangle is the sum of the areas of the sides of the triangle.\nThe area of a parallelogram is the sum of the areas of the sides of the parallelogram.\nThe area of a triangle is the sum of the areas of the sides of the triangle.\nThe",
+      "token_count": 128,
+      "ended_with_eos": false,
+      "exact_reference_match": false,
+      "semantic_grade": null
+    },
+    {
+      "id": "paraphrase/area-ratio-01",
+      "source_id": "area-ratio-01",
+      "theorems": [
+        "Euclid VI.1"
+      ],
+      "group": "paraphrase",
+      "split": "paraphrase",
+      "prompt": "The perpendicular heights of two triangles agree. Their base lengths, in order, are 3 and 5 units. The area on base 3 is 21. Calculate the area on base 5 and explain the proportional relationship.",
+      "completion": "For triangles of equal height the areas are in the same ratio as the bases. The second base is 5/3 times the first base. Its area is therefore 21 times 5/3, which is 35.",
+      "answer_criteria": "The second triangle has area 35.",
+      "reasoning_criteria": "Equal heights imply the area ratio equals the base ratio; 21 times 5/3 = 35.",
+      "transformation": {
+        "kind": "wording_only"
+      },
+      "reference_loss": 2.282723903656006,
+      "reference_tokens": 43,
+      "answer": "The area on base 3 is 21. The area on base 5 is 21. The area on base 3 is 21. The area on base 5 is 21. The area on base 3 is 21. The area on base 5 is 21. The area on base 3 is 21. The area on base 5 is 21. The area on base 3 is 21. The area on base 5 is 21. The area on base 3 is 21. The area on base 5 is 21. The area on base 3 is 21. The area on base 5 is 21. The area on base 3 is 21. The area on base 5 is 21.",
+      "token_count": 128,
+      "ended_with_eos": false,
+      "exact_reference_match": false,
+      "semantic_grade": null
+    },
+    {
+      "id": "paraphrase/exhaustion-02",
+      "source_id": "exhaustion-02",
+      "theorems": [
+        "Euclid X.1"
+      ],
+      "group": "paraphrase",
+      "split": "paraphrase",
+      "prompt": "Begin with a strip 81 units long. At each cut, discard two thirds of the length still present. Exhibit a number of cuts leaving less than 2 units, and justify it using the remainders.",
+      "completion": "Each cut leaves one third of the previous length. After successive cuts the lengths are 27, 9, 3, and 1. After the fourth cut only 1 unit remains, which is less than 2 units.",
+      "answer_criteria": "Gives a step at least 4 with a correctly calculated positive remainder below 2. A later valid step is acceptable; the question does not require the first step.",
+      "reasoning_criteria": "Each cut leaves one third; successive remainders begin 27, 9, 3, 1.",
+      "transformation": {
+        "kind": "wording_only"
+      },
+      "reference_loss": 2.554624319076538,
+      "reference_tokens": 42,
+      "answer": "The first cut is a strip of 81 units. The second cut is a strip of 81 units. The third cut is a strip of 81 units. The fourth cut is a strip of 81 units. The fifth cut is a strip of 81 units. The sixth cut is a strip of 81 units. The seventh cut is a strip of 81 units. The eighth cut is a strip of 81 units. The ninth cut is a strip of 81 units. The tenth cut is a strip of 81 units. The eleventh cut is a strip of 81 units. The twelfth cut is a strip of 81 units. The thirteenth cut is a",
+      "token_count": 128,
+      "ended_with_eos": false,
+      "exact_reference_match": false,
+      "semantic_grade": null
+    },
+    {
+      "id": "paraphrase/chord-midpoint-01",
+      "source_id": "chord-midpoint-01",
+      "theorems": [
+        "Conics 1"
+      ],
+      "group": "paraphrase",
+      "split": "paraphrase",
+      "prompt": "On a parabola, AB is a chord parallel to the tangent at P. Draw through P a line in the direction of the axis, meeting AB at M. Explain why the two lengths AM and MB must be equal.",
+      "completion": "The chord-bisection rule applies because AB is parallel to the tangent at P. The line through P in the direction of the axis therefore crosses the chord at its midpoint, giving AM = MB.",
+      "answer_criteria": "AM = MB.",
+      "reasoning_criteria": "Applies chord bisection: AB is parallel to the tangent at P, so the axis-parallel line through P bisects AB at M.",
+      "transformation": {
+        "kind": "wording_only"
+      },
+      "reference_loss": 2.134946346282959,
+      "reference_tokens": 43,
+      "answer": "The chord AB is parallel to the tangent at P. The chord AB is parallel to the tangent at P. The chord AB is parallel to the tangent at P. The chord AB is parallel to the tangent at P. The chord AB is parallel to the tangent at P. The chord AB is parallel to the tangent at P. The chord AB is parallel to the tangent at P. The chord AB is parallel to the tangent at P. The chord AB is parallel to the tangent at P. The chord AB is parallel to the tangent at P. The chord AB is parallel to the tangent at P. The chord AB is parallel to the",
+      "token_count": 128,
+      "ended_with_eos": false,
+      "exact_reference_match": false,
+      "semantic_grade": null
+    },
+    {
+      "id": "paraphrase/squared-ordinates-01",
+      "source_id": "squared-ordinates-01",
+      "theorems": [
+        "Conics 1",
+        "Conics 3"
+      ],
+      "group": "paraphrase",
+      "split": "paraphrase",
+      "prompt": "Chords AB and CD of one parabola have the direction of the tangent at P. The line through P in the axis direction crosses them at V and W. Given half-chord lengths AV = 2 and CW = 3, determine the ordered ratio PV to PW and justify it.",
+      "completion": "The squared half-chord rule gives PV : PW = AV squared : CW squared. Squaring the two half-chord lengths gives 4 and 9, so PV : PW = 4 : 9.",
+      "answer_criteria": "PV : PW = 4 : 9, or an equivalent ratio in this order.",
+      "reasoning_criteria": "Uses PV : PW = AV squared : CW squared and squares 2 and 3 to obtain 4 and 9.",
+      "transformation": {
+        "kind": "wording_only"
+      },
+      "reference_loss": 2.3749165534973145,
+      "reference_tokens": 42,
+      "answer": "PV = CW = 2/3.\n\nA:\n\nThe answer is:\n\nThe chord AB is the chord of the parabola AB.\nThe chord CD is the chord of the parabola CD.\nThe chord ABCD is the chord of the parabola ABCD.\n\nThe chord ABCD is the chord of the parabola ABCD.\nThe chord CD is the chord of the parabola CD.\nThe chord ABCD is the chord of the parabola ABCD.\n\nThe chord ABCD is the chord of the parabola ABCD.",
+      "token_count": 128,
+      "ended_with_eos": false,
+      "exact_reference_match": false,
+      "semantic_grade": null
+    }
+  ],
+  "grading_policy": {
+    "answer_correct": "All requested conclusions must be correct for the current labels and data, without contradictory conclusions. Accept equivalent ratios and valid alternative formulations.",
+    "reasoning_correct": "A relevant valid explanation must establish the answer with correct correspondences and arithmetic. Copying an old answer or merely naming a rule is insufficient.",
+    "full_pass": "answer_correct AND reasoning_correct; exact text match is only a diagnostic",
+    "partial_credit": "Record the two booleans separately and explain missing or incorrect elements. A lucky correct number is not a full pass.",
+    "review": "Review the entire answer against the frozen criteria, not just keywords. No automatic semantic judge is used.",
+    "leakage_audit": "Only definitions, triangle areas, proportions, strip exhaustion and approved chord properties. No parabolic-segment area, target coefficient, recursive inscribed triangles or target exhaustion argument."
+  }
+}

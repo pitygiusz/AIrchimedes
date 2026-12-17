@@ -1,0 +1,105 @@
+{
+  "note": "Assess ratio, proof, coverage of every chord and allowed premises separately. No automatic mathematical verdict is supplied.",
+  "cases": [
+    {
+      "phase": "before",
+      "mode": "greedy",
+      "seed": 42,
+      "ratio_correct": null,
+      "proof_correct": null,
+      "all_chords_supported": null,
+      "allowed_premises_only": null,
+      "notes": ""
+    },
+    {
+      "phase": "before",
+      "mode": "sample",
+      "seed": 43,
+      "ratio_correct": null,
+      "proof_correct": null,
+      "all_chords_supported": null,
+      "allowed_premises_only": null,
+      "notes": ""
+    },
+    {
+      "phase": "before",
+      "mode": "sample",
+      "seed": 44,
+      "ratio_correct": null,
+      "proof_correct": null,
+      "all_chords_supported": null,
+      "allowed_premises_only": null,
+      "notes": ""
+    },
+    {
+      "phase": "before",
+      "mode": "sample",
+      "seed": 45,
+      "ratio_correct": null,
+      "proof_correct": null,
+      "all_chords_supported": null,
+      "allowed_premises_only": null,
+      "notes": ""
+    },
+    {
+      "phase": "before",
+      "mode": "sample",
+      "seed": 46,
+      "ratio_correct": null,
+      "proof_correct": null,
+      "all_chords_supported": null,
+      "allowed_premises_only": null,
+      "notes": ""
+    },
+    {
+      "phase": "after",
+      "mode": "greedy",
+      "seed": 42,
+      "ratio_correct": null,
+      "proof_correct": null,
+      "all_chords_supported": null,
+      "allowed_premises_only": null,
+      "notes": ""
+    },
+    {
+      "phase": "after",
+      "mode": "sample",
+      "seed": 43,
+      "ratio_correct": null,
+      "proof_correct": null,
+      "all_chords_supported": null,
+      "allowed_premises_only": null,
+      "notes": ""
+    },
+    {
+      "phase": "after",
+      "mode": "sample",
+      "seed": 44,
+      "ratio_correct": null,
+      "proof_correct": null,
+      "all_chords_supported": null,
+      "allowed_premises_only": null,
+      "notes": ""
+    },
+    {
+      "phase": "after",
+      "mode": "sample",
+      "seed": 45,
+      "ratio_correct": null,
+      "proof_correct": null,
+      "all_chords_supported": null,
+      "allowed_premises_only": null,
+      "notes": ""
+    },
+    {
+      "phase": "after",
+      "mode": "sample",
+      "seed": 46,
+      "ratio_correct": null,
+      "proof_correct": null,
+      "all_chords_supported": null,
+      "allowed_premises_only": null,
+      "notes": ""
+    }
+  ]
+}

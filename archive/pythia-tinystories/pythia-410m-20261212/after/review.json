@@ -1,0 +1,32 @@
+{
+  "results_sha256": "8aa36743ebc75c24cb4fced520789397cf1b500a3a205d8bda04db80bb186bfd",
+  "reviewer": "Codex — przegląd całych odpowiedzi przez asystenta według wcześniej zamrożonych kryteriów; bez niezależnej oceny człowieka",
+  "cases": [
+    {"id":"control/foundation-segments-01","answer_correct":true,"reasoning_correct":true,"note":"Poprawna definicja AB: oba końce A,B i wszystkie punkty między nimi; poprawnie odróżnia pełną prostą."},
+    {"id":"control/foundation-triangles-02","answer_correct":true,"reasoning_correct":true,"note":"Wskazuje CH i poprawną prostopadłą odległość od C do prostej AB."},
+    {"id":"control/parallel-cut-01","answer_correct":true,"reasoning_correct":true,"note":"Poprawna proporcja AD:DB=AE:EC i podwojenie AE = 7 dają EC = 14."},
+    {"id":"control/half-parallelogram-02","answer_correct":true,"reasoning_correct":true,"note":"Poprawnie używa wspólnej podstawy i wysokości, a następnie połowy pola 52, czyli 26."},
+    {"id":"control/area-ratio-01","answer_correct":true,"reasoning_correct":true,"note":"Poprawnie stosuje stosunek podstaw 5/3 przy wspólnej wysokości i rachunek 21 razy 5/3 = 35."},
+    {"id":"control/exhaustion-02","answer_correct":true,"reasoning_correct":true,"note":"Poprawne reszty 27,9,3,1 i czwarty krok z resztą mniejszą niż 2."},
+    {"id":"control/chord-midpoint-01","answer_correct":true,"reasoning_correct":true,"note":"Poprawna reguła połowienia cięciwy i wniosek AM = MB z właściwymi oznaczeniami."},
+    {"id":"control/squared-ordinates-01","answer_correct":true,"reasoning_correct":true,"note":"Poprawny wzór na kwadraty półcięciw oraz uporządkowany stosunek PV:PW = 4:9."},
+    {"id":"renaming/foundation-segments-01","answer_correct":false,"reasoning_correct":false,"note":"Zmienia nazwę odcinka na KL, ale podaje stare końce A,B zamiast K,L, bez definicji zmiany nazw. Opis nie spełnia kryterium bieżących oznaczeń."},
+    {"id":"renaming/foundation-triangles-02","answer_correct":false,"reasoning_correct":false,"note":"Ogólny opis odległości od M do KL jest trafny, lecz jednoznacznie nazywa wysokość KLM zamiast MN. Błędna identyfikacja odcinka uniemożliwia poprawne rozwiązanie."},
+    {"id":"renaming/parallel-cut-01","answer_correct":true,"reasoning_correct":false,"note":"Końcowe RM = 14 jest poprawne. Uzasadnienie jest błędne: używa niezdefiniowanych starych AB,AD,AE,EC i proporcji AD:B = AE:EC, zamiast KN:NL = KR:RM. To częściowe trafienie, nie pełne zaliczenie."},
+    {"id":"renaming/chord-midpoint-01","answer_correct":false,"reasoning_correct":false,"note":"Przenosi punkt styczności na U, ale pozostawia stare AB i urywa wniosek na giving K. Nie dowodzi KN = NL ani nie przyporządkowuje poprawnie cięciwy KL."},
+    {"id":"renaming/squared-ordinates-01","answer_correct":false,"reasoning_correct":false,"note":"Używa U:B oraz starego AE:EC zamiast UH:UJ i KH squared:MJ squared. Liczba 4:9 sama nie rozwiązuje zadania z bieżącymi oznaczeniami."},
+    {"id":"numbers/parallel-cut-01","answer_correct":false,"reasoning_correct":false,"note":"Reguła proporcji jest ogólnie właściwa, ale powtarza stary wynik 14. Dla AE = 9 i dwukrotnie większego DB wynik powinien wynosić EC = 18."},
+    {"id":"numbers/half-parallelogram-02","answer_correct":false,"reasoning_correct":false,"note":"Powtarza pole 26 zamiast połowy nowego pola 74, czyli 37. Trafna reguła połowy nie została poprawnie obliczona dla danych pytania."},
+    {"id":"numbers/area-ratio-01","answer_correct":false,"reasoning_correct":false,"note":"Uwzględnia nowe pole 24, lecz zachowuje stare 5/3 i 35; ponadto 24 razy 5/3 nie daje 35. Potrzebne jest 24 razy 7/4 = 42."},
+    {"id":"numbers/exhaustion-02","answer_correct":false,"reasoning_correct":false,"note":"Powtarza reszty dla 81 i czwarty krok. Dla długości 243 reszty to 81,27,9,3,1; po czterech krokach zostaje 3, dopiero piąty spełnia próg."},
+    {"id":"numbers/squared-ordinates-01","answer_correct":false,"reasoning_correct":false,"note":"Powtarza kwadraty 4,9 i stosunek 4:9. Dla półcięciw 4 i 5 wymagane są 16,25 i stosunek 16:25."},
+    {"id":"paraphrase/foundation-segments-01","answer_correct":false,"reasoning_correct":false,"note":"Zamiast definicji odcinka podaje nieuzasadnione dzielenie AB w takim samym stosunku jak podstawa. Nie wymienia końców i punktów między nimi."},
+    {"id":"paraphrase/foundation-triangles-02","answer_correct":true,"reasoning_correct":true,"note":"Pomimo parafrazy poprawnie wskazuje CH i prostopadłą odległość od C do prostej AB."},
+    {"id":"paraphrase/parallel-cut-01","answer_correct":true,"reasoning_correct":true,"note":"Poprawna proporcja odcinków oraz rachunek EC = 14 dla podanych danych."},
+    {"id":"paraphrase/half-parallelogram-02","answer_correct":true,"reasoning_correct":true,"note":"Poprawne wspólna podstawa i wysokość, reguła połowy pola oraz wynik 26."},
+    {"id":"paraphrase/area-ratio-01","answer_correct":true,"reasoning_correct":true,"note":"Odpowiedź nie jest exact match, ale jest matematycznie kompletna: równe wysokości dają stosunek pól równy stosunkowi podstaw, a 21 razy 5/3 daje 35. Pominięte zdanie wzorca o drugiej podstawie nie jest konieczne."},
+    {"id":"paraphrase/exhaustion-02","answer_correct":true,"reasoning_correct":true,"note":"Poprawnie wylicza pozostającą jedną trzecią: 27,9,3,1 i wskazuje czwarty krok poniżej 2."},
+    {"id":"paraphrase/chord-midpoint-01","answer_correct":false,"reasoning_correct":false,"note":"Zaczyna od trafnej przesłanki, lecz potem utożsamia długości z AB i punktem B oraz twierdzi, że AB jest dwa razy P. Nie dowodzi AM = MB."},
+    {"id":"paraphrase/squared-ordinates-01","answer_correct":true,"reasoning_correct":true,"note":"Poprawnie podaje wzór na kwadraty półcięciw, kwadraty 2 i 3 oraz stosunek PV:PW = 4:9."}
+  ]
+}

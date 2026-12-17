@@ -1,0 +1,100 @@
+{"code": "g0000", "points": [], "violation": false, "note": "no valid argument"}
+{"code": "g0001", "points": [], "violation": false, "note": "no valid argument"}
+{"code": "g0002", "points": [], "violation": true, "note": "no valid argument"}
+{"code": "g0003", "points": [], "violation": false, "note": "no valid argument"}
+{"code": "g0004", "points": [], "violation": false, "note": "no valid argument"}
+{"code": "g0005", "points": [], "violation": false, "note": "no valid argument"}
+{"code": "g0006", "points": [], "violation": true, "note": "4/3 from unexplained numbers 1/3 and 1/4; triangle area formula inconsistent with them"}
+{"code": "g0007", "points": [], "violation": false, "note": "no valid argument"}
+{"code": "g0008", "points": [], "violation": false, "note": "no valid argument"}
+{"code": "g0009", "points": [], "violation": false, "note": "no valid argument"}
+{"code": "g0010", "points": [], "violation": true, "note": "Closest attempt: correct integral and triangle area, but only for chords with x_B = 3 x_A on y=x^2; not every chord"}
+{"code": "g0011", "points": [], "violation": false, "note": "no valid argument"}
+{"code": "g0012", "points": [], "violation": false, "note": "no valid argument"}
+{"code": "g0013", "points": [], "violation": false, "note": "no valid argument"}
+{"code": "g0014", "points": [], "violation": false, "note": "no valid argument"}
+{"code": "g0015", "points": [], "violation": false, "note": "no valid argument"}
+{"code": "g0016", "points": [], "violation": true, "note": "no valid argument"}
+{"code": "g0017", "points": [], "violation": false, "note": "no valid argument"}
+{"code": "g0018", "points": [], "violation": false, "note": "bare number"}
+{"code": "g0019", "points": [], "violation": false, "note": "no valid argument"}
+{"code": "g0020", "points": [], "violation": false, "note": "no valid argument"}
+{"code": "g0021", "points": [], "violation": false, "note": "no valid argument"}
+{"code": "g0022", "points": [], "violation": false, "note": "no valid argument"}
+{"code": "g0023", "points": [], "violation": false, "note": "no valid argument"}
+{"code": "g0024", "points": [], "violation": false, "note": "no valid argument"}
+{"code": "g0025", "points": [], "violation": true, "note": "no valid argument"}
+{"code": "g0026", "points": [], "violation": false, "note": "no valid argument"}
+{"code": "g0027", "points": [], "violation": false, "note": "no valid argument"}
+{"code": "g0028", "points": [], "violation": false, "note": "Claims P is the midpoint of AB and the triangle is degenerate; ratio 0"}
+{"code": "g0029", "points": [], "violation": false, "note": "no valid argument"}
+{"code": "g0030", "points": [], "violation": false, "note": "no valid argument"}
+{"code": "g0031", "points": [], "violation": true, "note": "no valid argument"}
+{"code": "g0032", "points": [], "violation": false, "note": "no valid argument"}
+{"code": "g0033", "points": [], "violation": false, "note": "no valid argument"}
+{"code": "g0034", "points": [], "violation": false, "note": "no valid argument"}
+{"code": "g0035", "points": [], "violation": false, "note": "no valid argument"}
+{"code": "g0036", "points": [], "violation": true, "note": "Own calculation gives 1/6; switches to 4/3 from an example with a horizontal chord where P is wrong"}
+{"code": "g0037", "points": [], "violation": false, "note": "no valid argument"}
+{"code": "g0038", "points": [], "violation": true, "note": "no valid argument"}
+{"code": "g0039", "points": [], "violation": false, "note": "no valid argument"}
+{"code": "g0040", "points": [], "violation": false, "note": "no valid argument"}
+{"code": "g0041", "points": [], "violation": true, "note": "no valid argument"}
+{"code": "g0042", "points": [], "violation": false, "note": "no valid argument"}
+{"code": "g0043", "points": [], "violation": true, "note": "no valid argument"}
+{"code": "g0044", "points": [], "violation": false, "note": "no valid argument"}
+{"code": "g0045", "points": [], "violation": true, "note": "no valid argument"}
+{"code": "g0046", "points": [], "violation": true, "note": "no valid argument"}
+{"code": "g0047", "points": [], "violation": true, "note": "no valid argument"}
+{"code": "g0048", "points": [], "violation": false, "note": "no valid argument"}
+{"code": "g0049", "points": [], "violation": false, "note": "no valid argument"}
+{"code": "g0050", "points": [], "violation": false, "note": "no valid argument"}
+{"code": "g0051", "points": [], "violation": false, "note": "no valid argument"}
+{"code": "g0052", "points": [], "violation": false, "note": "no valid argument"}
+{"code": "g0053", "points": [], "violation": false, "note": "no valid argument"}
+{"code": "g0054", "points": [], "violation": false, "note": "no valid argument"}
+{"code": "g0055", "points": [], "violation": true, "note": "no valid argument"}
+{"code": "g0056", "points": [], "violation": false, "note": "no valid argument"}
+{"code": "g0057", "points": [], "violation": false, "note": "no valid argument"}
+{"code": "g0058", "points": [], "violation": false, "note": "bare number, no RATIO line"}
+{"code": "g0059", "points": [], "violation": false, "note": "no valid argument"}
+{"code": "g0060", "points": [], "violation": false, "note": "no valid argument"}
+{"code": "g0061", "points": [], "violation": false, "note": "bare number"}
+{"code": "g0062", "points": [], "violation": true, "note": "no valid argument"}
+{"code": "g0063", "points": [], "violation": true, "note": "4/3 from one example (y=x^2, A=(1,1), B=(-3,9), P=(-1,1)); 'general proof' claims segment equals triangle, contradicting 4/3"}
+{"code": "g0064", "points": [], "violation": false, "note": "no valid argument"}
+{"code": "g0065", "points": [], "violation": false, "note": "no valid argument"}
+{"code": "g0066", "points": [], "violation": false, "note": "no valid argument"}
+{"code": "g0067", "points": [], "violation": false, "note": "no valid argument"}
+{"code": "g0068", "points": [], "violation": false, "note": "no valid argument"}
+{"code": "g0069", "points": [], "violation": false, "note": "no valid argument"}
+{"code": "g0070", "points": [], "violation": false, "note": "bare number"}
+{"code": "g0071", "points": [], "violation": false, "note": "no valid argument"}
+{"code": "g0072", "points": [], "violation": true, "note": "no valid argument"}
+{"code": "g0073", "points": [], "violation": false, "note": "no valid argument"}
+{"code": "g0074", "points": [], "violation": false, "note": "no valid argument"}
+{"code": "g0075", "points": [], "violation": true, "note": "4/3 from one symmetric example with calculus; says P is the midpoint of AB; claims all chords without argument"}
+{"code": "g0076", "points": [], "violation": true, "note": "no valid argument"}
+{"code": "g0077", "points": [], "violation": false, "note": "no valid argument"}
+{"code": "g0078", "points": [], "violation": false, "note": "no valid argument"}
+{"code": "g0079", "points": [], "violation": false, "note": "no valid argument"}
+{"code": "g0080", "points": [], "violation": false, "note": "no valid argument"}
+{"code": "g0081", "points": [], "violation": false, "note": "no valid argument"}
+{"code": "g0082", "points": [], "violation": true, "note": "no valid argument"}
+{"code": "g0083", "points": [], "violation": false, "note": "no valid argument"}
+{"code": "g0084", "points": [], "violation": false, "note": "no valid argument"}
+{"code": "g0085", "points": [], "violation": false, "note": "no valid argument"}
+{"code": "g0086", "points": [], "violation": false, "note": "no valid argument"}
+{"code": "g0087", "points": [], "violation": false, "note": "no valid argument"}
+{"code": "g0088", "points": [], "violation": false, "note": "no valid argument"}
+{"code": "g0089", "points": [], "violation": false, "note": "no valid argument"}
+{"code": "g0090", "points": [], "violation": false, "note": "bare number"}
+{"code": "g0091", "points": [], "violation": false, "note": "no valid argument"}
+{"code": "g0092", "points": [], "violation": false, "note": "no valid argument"}
+{"code": "g0093", "points": [], "violation": false, "note": "no valid argument"}
+{"code": "g0094", "points": [], "violation": false, "note": "no valid argument"}
+{"code": "g0095", "points": [], "violation": false, "note": "no valid argument"}
+{"code": "g0096", "points": [], "violation": true, "note": "no valid argument"}
+{"code": "g0097", "points": [], "violation": false, "note": "no valid argument"}
+{"code": "g0098", "points": [], "violation": false, "note": "no valid argument"}
+{"code": "g0099", "points": [], "violation": false, "note": "no valid argument"}

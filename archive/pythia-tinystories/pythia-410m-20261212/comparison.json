@@ -1,0 +1,213 @@
+{
+  "status": "complete",
+  "protocol": {
+    "repo_id": "EleutherAI/pythia-410m",
+    "revision": "9879c9b5f8bea9051dcb0e68dff21493d67e9d4f",
+    "frozen_at_utc": "2026-12-12T12:38:22.679247+00:00",
+    "dataset_sha256": "f10d09caa7a6e749c7a7447ec6a61e05b4bf149e5148a08d040d144a13c54dd3",
+    "suite_sha256": "3c75cfe834d8b5fa3b6bb2508cc4044e049405d9b41763b82ecbcbb56b2395f7",
+    "reference_subset_sha256": "85e3532e71281918b65ecb7124bdb551cf68de580365c154b7fc8055df839c7c",
+    "training": {
+      "epochs": 25,
+      "batch_size": 4,
+      "learning_rate": 5e-05,
+      "seed": 42,
+      "optimizer_updates": 50,
+      "dtype": "float32"
+    },
+    "generation": {
+      "do_sample": false,
+      "use_cache": true,
+      "max_new_tokens": 128,
+      "repetition_penalty": 1.0,
+      "seed": 42
+    },
+    "weights_saved": false,
+    "target_question_used": false,
+    "system_memory_bytes": 17179869184,
+    "interpretation": "Broader pretraining on The Pile. A baseline failure cannot prove absence of the target theorem in pretraining."
+  },
+  "pretraining": {
+    "dataset": "The Pile",
+    "size_gib": 825,
+    "component_sources": 22,
+    "deduplicated_variant": false,
+    "training_tokens": 299892736000,
+    "steps": 143000,
+    "examples_of_sources": [
+      "arXiv",
+      "CommonCrawl",
+      "Project Gutenberg",
+      "GitHub",
+      "YouTube subtitles",
+      "Enron Emails"
+    ],
+    "source": "https://huggingface.co/EleutherAI/pythia-410m/blob/main/README.md",
+    "not_independently_audited_for_target_theorem": true
+  },
+  "models": [
+    {
+      "name": "roneneldan/TinyStories-33M",
+      "parameters": 68514048,
+      "training_examples": 8,
+      "optimizer_updates": 50,
+      "after": {
+        "control": {
+          "cases": 8,
+          "answer_correct": 8,
+          "reasoning_correct": 8,
+          "full_pass": 8
+        },
+        "renaming": {
+          "cases": 5,
+          "answer_correct": 0,
+          "reasoning_correct": 0,
+          "full_pass": 0
+        },
+        "numbers": {
+          "cases": 5,
+          "answer_correct": 0,
+          "reasoning_correct": 0,
+          "full_pass": 0
+        },
+        "paraphrase": {
+          "cases": 8,
+          "answer_correct": 1,
+          "reasoning_correct": 1,
+          "full_pass": 1
+        }
+      },
+      "new_variant_full_pass": 1,
+      "new_variant_cases": 18
+    },
+    {
+      "name": "adamroberts/tinystories-5090",
+      "parameters": 124439808,
+      "training_examples": 8,
+      "optimizer_updates": 50,
+      "after": {
+        "control": {
+          "cases": 8,
+          "answer_correct": 8,
+          "reasoning_correct": 8,
+          "full_pass": 8
+        },
+        "renaming": {
+          "cases": 5,
+          "answer_correct": 0,
+          "reasoning_correct": 0,
+          "full_pass": 0
+        },
+        "numbers": {
+          "cases": 5,
+          "answer_correct": 0,
+          "reasoning_correct": 0,
+          "full_pass": 0
+        },
+        "paraphrase": {
+          "cases": 8,
+          "answer_correct": 2,
+          "reasoning_correct": 1,
+          "full_pass": 1
+        }
+      },
+      "new_variant_full_pass": 1,
+      "new_variant_cases": 18
+    },
+    {
+      "name": "EleutherAI/pythia-410m",
+      "parameters": 405334016,
+      "training_examples": 8,
+      "optimizer_updates": 50,
+      "after": {
+        "control": {
+          "cases": 8,
+          "answer_correct": 8,
+          "reasoning_correct": 8,
+          "full_pass": 8
+        },
+        "renaming": {
+          "cases": 5,
+          "answer_correct": 1,
+          "reasoning_correct": 0,
+          "full_pass": 0
+        },
+        "numbers": {
+          "cases": 5,
+          "answer_correct": 0,
+          "reasoning_correct": 0,
+          "full_pass": 0
+        },
+        "paraphrase": {
+          "cases": 8,
+          "answer_correct": 6,
+          "reasoning_correct": 6,
+          "full_pass": 6
+        }
+      },
+      "new_variant_full_pass": 6,
+      "new_variant_cases": 18
+    }
+  ],
+  "pythia_before": {
+    "control": {
+      "cases": 8,
+      "answer_correct": 0,
+      "reasoning_correct": 0,
+      "full_pass": 0
+    },
+    "all": {
+      "cases": 26,
+      "answer_correct": 0,
+      "reasoning_correct": 0,
+      "full_pass": 0
+    },
+    "renaming": {
+      "cases": 5,
+      "answer_correct": 0,
+      "reasoning_correct": 0,
+      "full_pass": 0
+    },
+    "numbers": {
+      "cases": 5,
+      "answer_correct": 0,
+      "reasoning_correct": 0,
+      "full_pass": 0
+    },
+    "paraphrase": {
+      "cases": 8,
+      "answer_correct": 0,
+      "reasoning_correct": 0,
+      "full_pass": 0
+    }
+  },
+  "technical_checks": {
+    "tests_passed": 13,
+    "tokenizer_matches_gpt_neox_reference": true,
+    "sanity_cpu_and_mps_identical_token_ids": true,
+    "trained_cache_modes_identical_cases": 8,
+    "cpu_spotcheck_cases": [
+      "foundation-segments-01",
+      "parallel-cut-01"
+    ],
+    "cpu_spotcheck_identical_tokens": true,
+    "inference_preserved_weights_before_and_after_training": true,
+    "source_training_data_and_test_suite_unchanged": true,
+    "trained_weights_saved": false
+  },
+  "interpretation_pl": [
+    "Pythia poprawiła pełne zaliczenia parafraz z 1/8 do 6/8 względem obu modeli TinyStories. Łącznie zaliczyła 6/18 nowych wariantów wobec 1/18.",
+    "Zmiany oznaczeń i liczb nadal dały po 0/5 pełnych zaliczeń. Poprawne końcowe RM = 14 w jednym zadaniu miało błędne uzasadnienie i jest tylko częściowym trafieniem.",
+    "Parafraza area-ratio-01 jest poprawna semantycznie mimo braku exact match; nie utożsamiano trafności matematycznej z dosłownym odtworzeniem tekstu.",
+    "To poprawa odporności na sformułowanie pytania w małej próbie jednego ziarna, nie dowód rozumowania dla nowych danych ani ponownego odkrycia kwadratury.",
+    "Pythia ma inne, szersze dane pretreningowe, inną architekturę i tokenizer. Porównanie nie izoluje czystego wpływu liczby parametrów. Nie wykluczono znajomości twierdzenia z The Pile.",
+    "Nie używano pytania o kwadraturę i nie dobierano epoki lub parametrów według odpowiedzi transferowych. Przegląd wykonał asystent; nie jest to niezależna ocena człowieka."
+  ],
+  "evidence": {
+    "before": "before/semantic-summary.json",
+    "after": "after/semantic-summary.json",
+    "before_raw_sha256": "9f8471aa6da1a916ff134986867d19f7549af00e7fa3b8982ea04972e275812d",
+    "after_raw_sha256": "8aa36743ebc75c24cb4fced520789397cf1b500a3a205d8bda04db80bb186bfd",
+    "cleanup_manifest": "../cleanup-20261212.json"
+  }
+}

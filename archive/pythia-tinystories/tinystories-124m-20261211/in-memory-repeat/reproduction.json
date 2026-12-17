@@ -1,0 +1,14 @@
+{
+  "max_epoch_loss_difference": 6.5828191823102955e-06,
+  "identical_control_generations_vs_first_attempt": true,
+  "summary": {
+    "cases": 8,
+    "completion_loss": 0.31482803722650843,
+    "teacher_forced_top1_accuracy": 1.0,
+    "exact_text_matches_without_cache": 8,
+    "exact_text_matches_with_cache": 8,
+    "cache_identical_cases": 8,
+    "max_causal_prefix_logit_difference": 3.314018249511719e-05,
+    "prefix_argmax_agreement_cases": 8
+  }
+}

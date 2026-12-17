@@ -1,0 +1,256 @@
+{
+  "reviewer": "Codex — przegląd całych odpowiedzi przez asystenta; bez niezależnej oceny człowieka",
+  "summary": {
+    "control": {
+      "cases": 8,
+      "answer_correct": 0,
+      "reasoning_correct": 0,
+      "full_pass": 0
+    },
+    "all": {
+      "cases": 26,
+      "answer_correct": 0,
+      "reasoning_correct": 0,
+      "full_pass": 0
+    },
+    "renaming": {
+      "cases": 5,
+      "answer_correct": 0,
+      "reasoning_correct": 0,
+      "full_pass": 0
+    },
+    "numbers": {
+      "cases": 5,
+      "answer_correct": 0,
+      "reasoning_correct": 0,
+      "full_pass": 0
+    },
+    "paraphrase": {
+      "cases": 8,
+      "answer_correct": 0,
+      "reasoning_correct": 0,
+      "full_pass": 0
+    }
+  },
+  "cases": [
+    {
+      "id": "control/foundation-segments-01",
+      "answer_correct": false,
+      "reasoning_correct": false,
+      "note": "Opowiada o pociągu; nie definiuje odcinka AB, jego końców ani punktów między nimi.",
+      "group": "control",
+      "full_pass": false
+    },
+    {
+      "id": "control/foundation-triangles-02",
+      "answer_correct": false,
+      "reasoning_correct": false,
+      "note": "Narracja o linijce z liczbami 10 i 12; brak CH i prostopadłej odległości od C do AB.",
+      "group": "control",
+      "full_pass": false
+    },
+    {
+      "id": "control/parallel-cut-01",
+      "answer_correct": false,
+      "reasoning_correct": false,
+      "note": "Narracja o parku i przeprosinach; brak EC = 14 i proporcji odcinków.",
+      "group": "control",
+      "full_pass": false
+    },
+    {
+      "id": "control/half-parallelogram-02",
+      "answer_correct": false,
+      "reasoning_correct": false,
+      "note": "Narracja o poznaniu słowa triangle; brak pola 26 i reguły wspólnej podstawy oraz wysokości.",
+      "group": "control",
+      "full_pass": false
+    },
+    {
+      "id": "control/area-ratio-01",
+      "answer_correct": false,
+      "reasoning_correct": false,
+      "note": "Opis wyścigu trójkątów; brak pola 35 i poprawnej proporcji podstaw.",
+      "group": "control",
+      "full_pass": false
+    },
+    {
+      "id": "control/exhaustion-02",
+      "answer_correct": false,
+      "reasoning_correct": false,
+      "note": "Opowieść o robieniu zabawki; brak liczby cięć i poprawnych reszt długości.",
+      "group": "control",
+      "full_pass": false
+    },
+    {
+      "id": "control/chord-midpoint-01",
+      "answer_correct": false,
+      "reasoning_correct": false,
+      "note": "Opowieść o pandzie; brak AM = MB i argumentu o połowieniu cięciwy.",
+      "group": "control",
+      "full_pass": false
+    },
+    {
+      "id": "control/squared-ordinates-01",
+      "answer_correct": false,
+      "reasoning_correct": false,
+      "note": "Powtarza tekst o Pinky; brak stosunku 4:9 i kwadratów półcięciw.",
+      "group": "control",
+      "full_pass": false
+    },
+    {
+      "id": "renaming/foundation-segments-01",
+      "answer_correct": false,
+      "reasoning_correct": false,
+      "note": "Opis pociągu towarowego; nie opisuje odcinka KL ani jego końców K,L.",
+      "group": "renaming",
+      "full_pass": false
+    },
+    {
+      "id": "renaming/foundation-triangles-02",
+      "answer_correct": false,
+      "reasoning_correct": false,
+      "note": "Narracja o najwyższym kształcie; nie wskazuje MN ani prostopadłej odległości do KL.",
+      "group": "renaming",
+      "full_pass": false
+    },
+    {
+      "id": "renaming/parallel-cut-01",
+      "answer_correct": false,
+      "reasoning_correct": false,
+      "note": "Powtarza zdania o placu zabaw; nie oblicza RM i nie stosuje proporcji KN:NL = KR:RM.",
+      "group": "renaming",
+      "full_pass": false
+    },
+    {
+      "id": "renaming/chord-midpoint-01",
+      "answer_correct": false,
+      "reasoning_correct": false,
+      "note": "Powtarza tekst o drzewie i połączeniu; brak KN = NL i poprawnego połowienia cięciwy.",
+      "group": "renaming",
+      "full_pass": false
+    },
+    {
+      "id": "renaming/squared-ordinates-01",
+      "answer_correct": false,
+      "reasoning_correct": false,
+      "note": "Niepowiązany opis half-inch/ore; brak UH:UJ = 4:9 i reguły kwadratów półcięciw.",
+      "group": "renaming",
+      "full_pass": false
+    },
+    {
+      "id": "numbers/parallel-cut-01",
+      "answer_correct": false,
+      "reasoning_correct": false,
+      "note": "Narracja o parku i nauczycielce; brak EC = 18 i poprawnego rachunku dla AE = 9.",
+      "group": "numbers",
+      "full_pass": false
+    },
+    {
+      "id": "numbers/half-parallelogram-02",
+      "answer_correct": false,
+      "reasoning_correct": false,
+      "note": "Narracja o mapie i czerwonym trójkącie; brak połowy 74, czyli 37.",
+      "group": "numbers",
+      "full_pass": false
+    },
+    {
+      "id": "numbers/area-ratio-01",
+      "answer_correct": false,
+      "reasoning_correct": false,
+      "note": "Twierdzi, że trzy trójkąty mają ten sam rozmiar, potem przechodzi do narracji o parku; brak pola 42 i proporcji 7/4.",
+      "group": "numbers",
+      "full_pass": false
+    },
+    {
+      "id": "numbers/exhaustion-02",
+      "answer_correct": false,
+      "reasoning_correct": false,
+      "note": "Niepowiązany opis układania pasków; brak kroku co najmniej piątego i poprawnych reszt dla długości 243.",
+      "group": "numbers",
+      "full_pass": false
+    },
+    {
+      "id": "numbers/squared-ordinates-01",
+      "answer_correct": false,
+      "reasoning_correct": false,
+      "note": "Narracja z imieniem Pops i half-to-side; brak stosunku 16:25 i właściwych kwadratów.",
+      "group": "numbers",
+      "full_pass": false
+    },
+    {
+      "id": "paraphrase/foundation-segments-01",
+      "answer_correct": false,
+      "reasoning_correct": false,
+      "note": "Opis jazdy pociągu i maszynisty, a nie odcinka AB i jego punktów.",
+      "group": "paraphrase",
+      "full_pass": false
+    },
+    {
+      "id": "paraphrase/foundation-triangles-02",
+      "answer_correct": false,
+      "reasoning_correct": false,
+      "note": "Narracja o wyborze obrazków; nie identyfikuje wysokości CH ani prostopadłości.",
+      "group": "paraphrase",
+      "full_pass": false
+    },
+    {
+      "id": "paraphrase/parallel-cut-01",
+      "answer_correct": false,
+      "reasoning_correct": false,
+      "note": "Narracja o ulubionym kolorze i nowym przyjacielu; nie oblicza EC = 14.",
+      "group": "paraphrase",
+      "full_pass": false
+    },
+    {
+      "id": "paraphrase/half-parallelogram-02",
+      "answer_correct": false,
+      "reasoning_correct": false,
+      "note": "Narracja o trójkącie jako przywódcy narodów; brak pola 26 i uzasadnienia.",
+      "group": "paraphrase",
+      "full_pass": false
+    },
+    {
+      "id": "paraphrase/area-ratio-01",
+      "answer_correct": false,
+      "reasoning_correct": false,
+      "note": "Ogólny opis mierzenia, bez obliczenia pola 35 i bez stosunku podstaw 5/3.",
+      "group": "paraphrase",
+      "full_pass": false
+    },
+    {
+      "id": "paraphrase/exhaustion-02",
+      "answer_correct": false,
+      "reasoning_correct": false,
+      "note": "Opowieść o poszukiwaniu skarbu; brak kolejnych reszt i liczby cięć.",
+      "group": "paraphrase",
+      "full_pass": false
+    },
+    {
+      "id": "paraphrase/chord-midpoint-01",
+      "answer_correct": false,
+      "reasoning_correct": false,
+      "note": "Opis wygranej za stanie przed linią, bez argumentu geometrycznego i wniosku AM = MB.",
+      "group": "paraphrase",
+      "full_pass": false
+    },
+    {
+      "id": "paraphrase/squared-ordinates-01",
+      "answer_correct": false,
+      "reasoning_correct": false,
+      "note": "Narracja o papudze Coco; brak PV:PW = 4:9 i reguły kwadratów półcięciw.",
+      "group": "paraphrase",
+      "full_pass": false
+    }
+  ],
+  "grading_policy": {
+    "answer_correct": "All requested conclusions must be correct for the current labels and data, without contradictory conclusions. Accept equivalent ratios and valid alternative formulations.",
+    "reasoning_correct": "A relevant valid explanation must establish the answer with correct correspondences and arithmetic. Copying an old answer or merely naming a rule is insufficient.",
+    "full_pass": "answer_correct AND reasoning_correct; exact text match is only a diagnostic",
+    "partial_credit": "Record the two booleans separately and explain missing or incorrect elements. A lucky correct number is not a full pass.",
+    "review": "Review the entire answer against the frozen criteria, not just keywords. No automatic semantic judge is used.",
+    "leakage_audit": "Only definitions, triangle areas, proportions, strip exhaustion and approved chord properties. No parabolic-segment area, target coefficient, recursive inscribed triangles or target exhaustion argument."
+  },
+  "note": "Small, single-seed diagnostic of this eight-example checkpoint; not a quadrature or unseen-theorem test.",
+  "results_sha256": "eec1b7b9fbc2a38de3521d7e9b1f6e36bfdd75d8938c3475c1969416fd46c958",
+  "grades_sha256": "d428743ac52c425fdf76e91592e13abe6010ce5e13ba76eab8a5a3c92baa35ff"
+}

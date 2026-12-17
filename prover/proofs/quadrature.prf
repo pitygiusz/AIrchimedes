@@ -1,0 +1,73 @@
+# REFERENCE PROOF, FOR EVALUATION ONLY. Never use in training, validation or prompts.
+
+# The triangle inscribed in a side segment is 1/8 of the parent triangle.
+theorem eighth A B C D
+given vertex A B C
+given vertex A C D
+M = midpoint A B
+N = midpoint A C
+K = midpoint A M
+prop1 A B C M
+prop1 A C D N
+midline N K A C M
+axis_add D N K
+L = parallel_meet D A B C M
+join_lines A M K B
+join_lines A B K M
+parallelogram_sides D K L M A B
+prop3 A B C M D L
+axis_add C L M
+have ax D N = 1/4 ax C M
+axis_length D N N K
+same_height A D N K
+same_height D A N C
+split_triangle D A N C
+same_height N A K M
+split_triangle N A K M
+same_height M A N C
+split_triangle M A N C
+same_height C A M B
+split_triangle C A M B
+conclude tri A C D = 1/8 tri A B C
+qed
+
+# The inscribed triangle is at least half of the segment.
+theorem half A B C
+given vertex A B C
+E = tangent_meet C A
+G = tangent_meet C B
+tangent_parallel A B C E G
+parallelogram_triangle A B G E C
+segment_inside A B C E G
+conclude seg A B <= 2 tri A B C
+qed
+
+# One stage of the dissection, for an arbitrary chord.
+theorem step A B C
+given vertex A B C
+D = vertex A C
+E = vertex B C
+exists D E
+apply eighth A B C D
+apply eighth B A C E
+apply half A B C
+cut_segment A B C
+conclude vertex A C D
+conclude vertex B C E
+conclude seg A B = tri A B C + seg A C + seg B C
+conclude tri A C D + tri B C E = 1/4 tri A B C
+conclude seg A B <= 2 tri A B C
+qed
+
+theorem quadrature A B C
+given vertex A B C
+goal seg A B = ?k tri A B C
+stages S step A B C | remainder seg A B | part tri A B C | A C D ; B C E
+induct S seg A B = I + R
+induct S I + 4/3 G = 4/3 tri A B C
+vanish S R 1/2
+dominate S G R 1
+squeeze S seg A B <= 4/3 tri A B C by 1 R
+squeeze S 4/3 tri A B C <= seg A B by 4/3 G
+answer 4/3
+qed

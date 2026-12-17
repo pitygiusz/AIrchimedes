@@ -1,0 +1,18 @@
+{
+  "dataset": "The Pile",
+  "size_gib": 825,
+  "component_sources": 22,
+  "deduplicated_variant": false,
+  "training_tokens": 299892736000,
+  "steps": 143000,
+  "examples_of_sources": [
+    "arXiv",
+    "CommonCrawl",
+    "Project Gutenberg",
+    "GitHub",
+    "YouTube subtitles",
+    "Enron Emails"
+  ],
+  "source": "https://huggingface.co/EleutherAI/pythia-410m/blob/main/README.md",
+  "not_independently_audited_for_target_theorem": true
+}

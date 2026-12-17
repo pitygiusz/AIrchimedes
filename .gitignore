@@ -1,0 +1,11 @@
+.venv/
+.venv-mlx/
+__pycache__/
+.pytest_cache/
+.model-cache/
+**/tinystories-*/checkpoint-epoch-*/
+**/tinystories-*/model/
+**/tinystories-*/memorization/model/
+**/pythia-*/model/
+**/pythia-*/checkpoint-epoch-*/
+**/pythia-v2-*/checkpoints/

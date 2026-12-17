@@ -1,0 +1,8 @@
+{
+  "backend": "vllm",
+  "vllm": "0.35.0",
+  "torch": "2.14.0+cu130",
+  "gpu": "NVIDIA A40",
+  "dtype": "bfloat16",
+  "context": 12288
+}

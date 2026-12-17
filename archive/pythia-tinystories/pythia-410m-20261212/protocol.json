@@ -1,0 +1,27 @@
+{
+  "repo_id": "EleutherAI/pythia-410m",
+  "revision": "9879c9b5f8bea9051dcb0e68dff21493d67e9d4f",
+  "frozen_at_utc": "2026-12-12T12:38:22.679247+00:00",
+  "dataset_sha256": "f10d09caa7a6e749c7a7447ec6a61e05b4bf149e5148a08d040d144a13c54dd3",
+  "suite_sha256": "3c75cfe834d8b5fa3b6bb2508cc4044e049405d9b41763b82ecbcbb56b2395f7",
+  "reference_subset_sha256": "85e3532e71281918b65ecb7124bdb551cf68de580365c154b7fc8055df839c7c",
+  "training": {
+    "epochs": 25,
+    "batch_size": 4,
+    "learning_rate": 5e-05,
+    "seed": 42,
+    "optimizer_updates": 50,
+    "dtype": "float32"
+  },
+  "generation": {
+    "do_sample": false,
+    "use_cache": true,
+    "max_new_tokens": 128,
+    "repetition_penalty": 1.0,
+    "seed": 42
+  },
+  "weights_saved": false,
+  "target_question_used": false,
+  "system_memory_bytes": 17179869184,
+  "interpretation": "Broader pretraining on The Pile. A baseline failure cannot prove absence of the target theorem in pretraining."
+}

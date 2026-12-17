@@ -1,0 +1,83 @@
+{
+  "status": "review_complete",
+  "model": "EleutherAI/pythia-410m",
+  "revision": "9879c9b5f8bea9051dcb0e68dff21493d67e9d4f",
+  "training_examples": 100,
+  "epochs": 8,
+  "optimizer_updates": 200,
+  "training_seed": 42,
+  "independent_training_runs": 1,
+  "generation_protocol": {
+    "max_new_tokens": 512,
+    "samples": 4,
+    "sampling": {
+      "temperature": 0.7,
+      "top_p": 0.9,
+      "top_k": 50
+    }
+  },
+  "training_loss": {
+    "first_epoch": 2.560482914765051,
+    "last_epoch": 0.18283867236730894,
+    "relative_decrease_percent": 92.85921138887639,
+    "note": "Online token-weighted training loss, not held-out loss or mathematical accuracy."
+  },
+  "metrics": {
+    "before": {
+      "answers": 5,
+      "ratio_correct": 0,
+      "proof_correct": 0,
+      "all_chords_supported": 0,
+      "scope_reviewed_unassessable": 5,
+      "mean_generated_tokens": 418.6,
+      "min_generated_tokens": 202,
+      "max_generated_tokens": 512,
+      "ended_with_eos": 2,
+      "hit_generation_cap": 3
+    },
+    "after": {
+      "answers": 5,
+      "ratio_correct": 0,
+      "proof_correct": 0,
+      "all_chords_supported": 0,
+      "scope_reviewed_unassessable": 5,
+      "mean_generated_tokens": 23.6,
+      "min_generated_tokens": 16,
+      "max_generated_tokens": 32,
+      "ended_with_eos": 5,
+      "hit_generation_cap": 0
+    }
+  },
+  "integrity": {
+    "answer_hashes_match_recorded_settings": true,
+    "full_approved_100_record_snapshot_verified": true,
+    "all_8_epochs_and_both_generation_phases_complete": true,
+    "weight_save_failed_after_answers_were_saved": true,
+    "trained_weights_persisted": false
+  },
+  "findings_pl": [
+    "Ani przed, ani po treningu nie uzyskano poprawnego stosunku 4/3 lub poprawnego dowodu. Nie ma poprawnego argumentu nawet dla szczególnej cięciwy, tym bardziej dla dowolnej.",
+    "Po treningu występują nazwy reguł ze zbioru, ale model przypisuje im fałszywe wnioski. Poprawna reguła połowienia prowadzi do równości dwóch części cięciwy, nie do AB = P.",
+    "Odpowiedzi mieszają punkty, odcinki, figury, długości i pola. Stosunek dwóch pól musi być bezwymiarowy; twice AB nie jest poprawnym wynikiem tego rodzaju.",
+    "Po treningu wszystkie pięć odpowiedzi kończy się EOS po 16–32 tokenach. Limit 512 nie uciął ich; podniesienie tego limitu samo nie rozwiązuje zaobserwowanego problemu.",
+    "Błąd ENOSPC dotyczył późniejszego zapisu wag, nie treningu ani zachowanych odpowiedzi. Wyniki tej próby są kompletne i nadają się do oceny.",
+    "Spadek straty świadczy o dopasowaniu do tekstów treningowych, ale nie dowodzi opanowania reguł ani zapamiętania wszystkich odpowiedzi w samodzielnej generacji."
+  ],
+  "limitations_pl": [
+    "Pięć generacji pochodzi z jednego modelu i jednego ziarna treningu, nie z pięciu niezależnych treningów.",
+    "Po pełnym treningu 100 rekordów nie zapisano osobnej oceny transferu przesłanek. Nie można z tej próby samej rozstrzygnąć, ile przesłanek model potrafi stosować na nowych danych.",
+    "Wcześniejszy wynik 6/18 dotyczył prostych wariantów po innym, ośmioprzykładowym treningu; nie jest bezpośrednio porównywalny z 0/5 na pytaniu o kwadraturę.",
+    "Bez walidacji nie można stwierdzić, że przyczyną jest przetrenowanie ani że rozwiązaniem jest konkretna inna liczba epok. Nie zbadano katastroficznego zapominania.",
+    "Brak poprawnej odpowiedzi nie dowodzi nieobecności twierdzenia w pretreningu Pythii na The Pile.",
+    "Ocena przesłanek jako dopuszczonych lub niedopuszczonych nie jest rozstrzygalna dla tych niespójnych argumentacji; nie rozpoznano poprawnej zewnętrznej metody dowodu. Przegląd jest oceną asystenta, nie niezależną oceną człowieka."
+  ],
+  "next_step_pl": "W następnym ustalonym przebiegu ocenić w tym samym procesie odtworzenie znanych przykładów oraz odłożone warianty liczb, oznaczeń i kompozycji dozwolonych twierdzeń. Dopiero na tej podstawie zmieniać różnorodność danych lub budżet treningu, bez uczenia rozwiązania kwadratury i bez dobierania parametrów na pytaniu docelowym.",
+  "evidence": {
+    "detailed_review": "review.json",
+    "before": "before.json",
+    "after": "after.json",
+    "settings": "settings.json",
+    "training": "training.json",
+    "review_sha256": "93e2a06de8d34d2ab462c6333df7745a1130373c268c00cc5e8051832dd4dfd7"
+  }
+}

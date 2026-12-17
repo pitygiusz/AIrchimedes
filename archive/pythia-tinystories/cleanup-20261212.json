@@ -1,0 +1,504 @@
+{
+  "date_utc": "2026-12-12T12:36:08.126118+00:00",
+  "user_requested_cleanup": true,
+  "removed": [
+    {
+      "path": ".model-cache/tinystories-124m",
+      "reason": "Regenerable model/cache or bytecode; raw results, data, source and protocol are retained.",
+      "bytes": 253957343,
+      "files": [
+        {
+          "path": ".model-cache/tinystories-124m/.cache/huggingface/.gitignore",
+          "bytes": 1,
+          "sha256": "684888c0ebb17f374298b65ee2807526c066094c701bcc7ebbe1c1095f494fc1"
+        },
+        {
+          "path": ".model-cache/tinystories-124m/.cache/huggingface/download/README.md.lock",
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "path": ".model-cache/tinystories-124m/.cache/huggingface/download/README.md.metadata",
+          "bytes": 101,
+          "sha256": "659ab4da38c8c4f1b15f7e7c986f04b3ee6f01f8a01f5bbfa011f993545ab747"
+        },
+        {
+          "path": ".model-cache/tinystories-124m/.cache/huggingface/download/config.json.lock",
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "path": ".model-cache/tinystories-124m/.cache/huggingface/download/config.json.metadata",
+          "bytes": 99,
+          "sha256": "235fbcbb9bedca027ad28d03416016be4f422b346f2c180ab1e14af56af54a3a"
+        },
+        {
+          "path": ".model-cache/tinystories-124m/.cache/huggingface/download/generation_config.json.lock",
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "path": ".model-cache/tinystories-124m/.cache/huggingface/download/generation_config.json.metadata",
+          "bytes": 100,
+          "sha256": "eec59e1d7c3cde4e80c56e8cd3aee6180b4f620e838707d124dfd28e56ac17c2"
+        },
+        {
+          "path": ".model-cache/tinystories-124m/.cache/huggingface/download/merges.txt.lock",
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "path": ".model-cache/tinystories-124m/.cache/huggingface/download/merges.txt.metadata",
+          "bytes": 101,
+          "sha256": "6b787708f8f30f9e6b347ae3f65fc93c911af03e1ce00df05ebc89da593e3a64"
+        },
+        {
+          "path": ".model-cache/tinystories-124m/.cache/huggingface/download/model.safetensors.lock",
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "path": ".model-cache/tinystories-124m/.cache/huggingface/download/model.safetensors.metadata",
+          "bytes": 124,
+          "sha256": "9b8546424618426cf8f7eab3b9e0931973449c678c8545e7713472020254dfe3"
+        },
+        {
+          "path": ".model-cache/tinystories-124m/.cache/huggingface/download/tokenizer.json.lock",
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "path": ".model-cache/tinystories-124m/.cache/huggingface/download/tokenizer.json.metadata",
+          "bytes": 100,
+          "sha256": "7427b6fcd309f029da11bcdcd803857a97aae0462950057e308dad07854a0507"
+        },
+        {
+          "path": ".model-cache/tinystories-124m/.cache/huggingface/download/tokenizer_config.json.lock",
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "path": ".model-cache/tinystories-124m/.cache/huggingface/download/tokenizer_config.json.metadata",
+          "bytes": 101,
+          "sha256": "6209cf5b99b0b3f8cdf9e6002bd4bc9ea50530b80f70f49233cf48a2270d404a"
+        },
+        {
+          "path": ".model-cache/tinystories-124m/.cache/huggingface/download/vocab.json.lock",
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "path": ".model-cache/tinystories-124m/.cache/huggingface/download/vocab.json.metadata",
+          "bytes": 101,
+          "sha256": "30bd35c46b015755b8ff1b26df7cddbeeb036c738dc475115b00a3f1622e6656"
+        },
+        {
+          "path": ".model-cache/tinystories-124m/README.md",
+          "bytes": 4141,
+          "sha256": "b37fd8dd12fb8176a8802c9a654462aa2018d5366e9edb756bbcd18973ee1791"
+        },
+        {
+          "path": ".model-cache/tinystories-124m/config.json",
+          "bytes": 850,
+          "sha256": "8a192c56533458896a9d068144f6a284d2ce7aa8da7732e285bf6a1fb9c9cf82"
+        },
+        {
+          "path": ".model-cache/tinystories-124m/generation_config.json",
+          "bytes": 243,
+          "sha256": "1e8a781c2651b2c506ffa375528bbb810dc2bb16be5003896a734b598006f4b1"
+        },
+        {
+          "path": ".model-cache/tinystories-124m/merges.txt",
+          "bytes": 456318,
+          "sha256": "1ce1664773c50f3e0cc8842619a93edc4624525b728b188a9e0be33b7726adc5"
+        },
+        {
+          "path": ".model-cache/tinystories-124m/model.safetensors",
+          "bytes": 248894656,
+          "sha256": "4415064e4d0c71f0a1841efde10ac433f2c8a8cb44e1c594ae9b5d3a7312bd6a"
+        },
+        {
+          "path": ".model-cache/tinystories-124m/tokenizer.json",
+          "bytes": 3557680,
+          "sha256": "1fe93b6152957cf9cfd6d89002467f789ce8b3f3e000b3a2edf27c808ddd0b9e"
+        },
+        {
+          "path": ".model-cache/tinystories-124m/tokenizer_config.json",
+          "bytes": 326,
+          "sha256": "2ec6e8751bff5617ea5f342d96c69b50fba71826c0b2b9449c34fb55253432f4"
+        },
+        {
+          "path": ".model-cache/tinystories-124m/vocab.json",
+          "bytes": 1042301,
+          "sha256": "196139668be63f3b5d6574427317ae82f612a97c5d1cdaf36ed2256dbf636783"
+        }
+      ]
+    },
+    {
+      "path": "tinystories-pilot-20261211-231649/checkpoint-epoch-01",
+      "reason": "Regenerable model/cache or bytecode; raw results, data, source and protocol are retained.",
+      "bytes": 278876241,
+      "files": [
+        {
+          "path": "tinystories-pilot-20261211-231649/checkpoint-epoch-01/config.json",
+          "bytes": 945,
+          "sha256": "b83ed36d22f1f8caaa0191353c3d6520a54731f4957bcacfd2b32424264d7bf5"
+        },
+        {
+          "path": "tinystories-pilot-20261211-231649/checkpoint-epoch-01/generation_config.json",
+          "bytes": 119,
+          "sha256": "f0fbd59fa0ac70a180770d0b883dc916c6266aed67a1f15ddb10dc9fb636a1f7"
+        },
+        {
+          "path": "tinystories-pilot-20261211-231649/checkpoint-epoch-01/merges.txt",
+          "bytes": 456318,
+          "sha256": "1ce1664773c50f3e0cc8842619a93edc4624525b728b188a9e0be33b7726adc5"
+        },
+        {
+          "path": "tinystories-pilot-20261211-231649/checkpoint-epoch-01/model.safetensors",
+          "bytes": 274062040,
+          "sha256": "a3129748211abfe66d5d8c3e9e90acab1b3a58199e4b089b6f9a6bdd9da22653"
+        },
+        {
+          "path": "tinystories-pilot-20261211-231649/checkpoint-epoch-01/special_tokens_map.json",
+          "bytes": 438,
+          "sha256": "98412137ae43c77f8af52eb51b19c3536d3242cb55339167d841005fa94a23b7"
+        },
+        {
+          "path": "tinystories-pilot-20261211-231649/checkpoint-epoch-01/tokenizer.json",
+          "bytes": 3557680,
+          "sha256": "1fe93b6152957cf9cfd6d89002467f789ce8b3f3e000b3a2edf27c808ddd0b9e"
+        },
+        {
+          "path": "tinystories-pilot-20261211-231649/checkpoint-epoch-01/tokenizer_config.json",
+          "bytes": 545,
+          "sha256": "d44f96d1a3b18e1424b485eea2c772a6ab6295558cd78d5efa24a0144da8d8f5"
+        },
+        {
+          "path": "tinystories-pilot-20261211-231649/checkpoint-epoch-01/vocab.json",
+          "bytes": 798156,
+          "sha256": "3ba3c3109ff33976c4bd966589c11ee14fcaa1f4c9e5e154c2ed7f99d80709e7"
+        }
+      ]
+    },
+    {
+      "path": "tinystories-pilot-20261211-231649/checkpoint-epoch-02",
+      "reason": "Regenerable model/cache or bytecode; raw results, data, source and protocol are retained.",
+      "bytes": 278876241,
+      "files": [
+        {
+          "path": "tinystories-pilot-20261211-231649/checkpoint-epoch-02/config.json",
+          "bytes": 945,
+          "sha256": "b83ed36d22f1f8caaa0191353c3d6520a54731f4957bcacfd2b32424264d7bf5"
+        },
+        {
+          "path": "tinystories-pilot-20261211-231649/checkpoint-epoch-02/generation_config.json",
+          "bytes": 119,
+          "sha256": "f0fbd59fa0ac70a180770d0b883dc916c6266aed67a1f15ddb10dc9fb636a1f7"
+        },
+        {
+          "path": "tinystories-pilot-20261211-231649/checkpoint-epoch-02/merges.txt",
+          "bytes": 456318,
+          "sha256": "1ce1664773c50f3e0cc8842619a93edc4624525b728b188a9e0be33b7726adc5"
+        },
+        {
+          "path": "tinystories-pilot-20261211-231649/checkpoint-epoch-02/model.safetensors",
+          "bytes": 274062040,
+          "sha256": "17bd732a4f9a6bfca7dfce167ed838457d2bc419d1621736f4855631970396fe"
+        },
+        {
+          "path": "tinystories-pilot-20261211-231649/checkpoint-epoch-02/special_tokens_map.json",
+          "bytes": 438,
+          "sha256": "98412137ae43c77f8af52eb51b19c3536d3242cb55339167d841005fa94a23b7"
+        },
+        {
+          "path": "tinystories-pilot-20261211-231649/checkpoint-epoch-02/tokenizer.json",
+          "bytes": 3557680,
+          "sha256": "1fe93b6152957cf9cfd6d89002467f789ce8b3f3e000b3a2edf27c808ddd0b9e"
+        },
+        {
+          "path": "tinystories-pilot-20261211-231649/checkpoint-epoch-02/tokenizer_config.json",
+          "bytes": 545,
+          "sha256": "d44f96d1a3b18e1424b485eea2c772a6ab6295558cd78d5efa24a0144da8d8f5"
+        },
+        {
+          "path": "tinystories-pilot-20261211-231649/checkpoint-epoch-02/vocab.json",
+          "bytes": 798156,
+          "sha256": "3ba3c3109ff33976c4bd966589c11ee14fcaa1f4c9e5e154c2ed7f99d80709e7"
+        }
+      ]
+    },
+    {
+      "path": "tinystories-pilot-20261211-231649/checkpoint-epoch-04",
+      "reason": "Regenerable model/cache or bytecode; raw results, data, source and protocol are retained.",
+      "bytes": 278876241,
+      "files": [
+        {
+          "path": "tinystories-pilot-20261211-231649/checkpoint-epoch-04/config.json",
+          "bytes": 945,
+          "sha256": "b83ed36d22f1f8caaa0191353c3d6520a54731f4957bcacfd2b32424264d7bf5"
+        },
+        {
+          "path": "tinystories-pilot-20261211-231649/checkpoint-epoch-04/generation_config.json",
+          "bytes": 119,
+          "sha256": "f0fbd59fa0ac70a180770d0b883dc916c6266aed67a1f15ddb10dc9fb636a1f7"
+        },
+        {
+          "path": "tinystories-pilot-20261211-231649/checkpoint-epoch-04/merges.txt",
+          "bytes": 456318,
+          "sha256": "1ce1664773c50f3e0cc8842619a93edc4624525b728b188a9e0be33b7726adc5"
+        },
+        {
+          "path": "tinystories-pilot-20261211-231649/checkpoint-epoch-04/model.safetensors",
+          "bytes": 274062040,
+          "sha256": "304ec5d8c26d61bbbefb8add6bba65693f73b92bc3cdd9ef9c46a5a19e558a21"
+        },
+        {
+          "path": "tinystories-pilot-20261211-231649/checkpoint-epoch-04/special_tokens_map.json",
+          "bytes": 438,
+          "sha256": "98412137ae43c77f8af52eb51b19c3536d3242cb55339167d841005fa94a23b7"
+        },
+        {
+          "path": "tinystories-pilot-20261211-231649/checkpoint-epoch-04/tokenizer.json",
+          "bytes": 3557680,
+          "sha256": "1fe93b6152957cf9cfd6d89002467f789ce8b3f3e000b3a2edf27c808ddd0b9e"
+        },
+        {
+          "path": "tinystories-pilot-20261211-231649/checkpoint-epoch-04/tokenizer_config.json",
+          "bytes": 545,
+          "sha256": "d44f96d1a3b18e1424b485eea2c772a6ab6295558cd78d5efa24a0144da8d8f5"
+        },
+        {
+          "path": "tinystories-pilot-20261211-231649/checkpoint-epoch-04/vocab.json",
+          "bytes": 798156,
+          "sha256": "3ba3c3109ff33976c4bd966589c11ee14fcaa1f4c9e5e154c2ed7f99d80709e7"
+        }
+      ]
+    },
+    {
+      "path": "tinystories-pilot-20261211-231649/checkpoint-epoch-08",
+      "reason": "Regenerable model/cache or bytecode; raw results, data, source and protocol are retained.",
+      "bytes": 278876241,
+      "files": [
+        {
+          "path": "tinystories-pilot-20261211-231649/checkpoint-epoch-08/config.json",
+          "bytes": 945,
+          "sha256": "b83ed36d22f1f8caaa0191353c3d6520a54731f4957bcacfd2b32424264d7bf5"
+        },
+        {
+          "path": "tinystories-pilot-20261211-231649/checkpoint-epoch-08/generation_config.json",
+          "bytes": 119,
+          "sha256": "f0fbd59fa0ac70a180770d0b883dc916c6266aed67a1f15ddb10dc9fb636a1f7"
+        },
+        {
+          "path": "tinystories-pilot-20261211-231649/checkpoint-epoch-08/merges.txt",
+          "bytes": 456318,
+          "sha256": "1ce1664773c50f3e0cc8842619a93edc4624525b728b188a9e0be33b7726adc5"
+        },
+        {
+          "path": "tinystories-pilot-20261211-231649/checkpoint-epoch-08/model.safetensors",
+          "bytes": 274062040,
+          "sha256": "27c31d9e407343b54a566162791f78e1eb6da72ea07e217c7149042276d30d21"
+        },
+        {
+          "path": "tinystories-pilot-20261211-231649/checkpoint-epoch-08/special_tokens_map.json",
+          "bytes": 438,
+          "sha256": "98412137ae43c77f8af52eb51b19c3536d3242cb55339167d841005fa94a23b7"
+        },
+        {
+          "path": "tinystories-pilot-20261211-231649/checkpoint-epoch-08/tokenizer.json",
+          "bytes": 3557680,
+          "sha256": "1fe93b6152957cf9cfd6d89002467f789ce8b3f3e000b3a2edf27c808ddd0b9e"
+        },
+        {
+          "path": "tinystories-pilot-20261211-231649/checkpoint-epoch-08/tokenizer_config.json",
+          "bytes": 545,
+          "sha256": "d44f96d1a3b18e1424b485eea2c772a6ab6295558cd78d5efa24a0144da8d8f5"
+        },
+        {
+          "path": "tinystories-pilot-20261211-231649/checkpoint-epoch-08/vocab.json",
+          "bytes": 798156,
+          "sha256": "3ba3c3109ff33976c4bd966589c11ee14fcaa1f4c9e5e154c2ed7f99d80709e7"
+        }
+      ]
+    },
+    {
+      "path": "tinystories-memorization-20261211/model",
+      "reason": "Regenerable model/cache or bytecode; raw results, data, source and protocol are retained.",
+      "bytes": 278876241,
+      "files": [
+        {
+          "path": "tinystories-memorization-20261211/model/config.json",
+          "bytes": 945,
+          "sha256": "b83ed36d22f1f8caaa0191353c3d6520a54731f4957bcacfd2b32424264d7bf5"
+        },
+        {
+          "path": "tinystories-memorization-20261211/model/generation_config.json",
+          "bytes": 119,
+          "sha256": "f0fbd59fa0ac70a180770d0b883dc916c6266aed67a1f15ddb10dc9fb636a1f7"
+        },
+        {
+          "path": "tinystories-memorization-20261211/model/merges.txt",
+          "bytes": 456318,
+          "sha256": "1ce1664773c50f3e0cc8842619a93edc4624525b728b188a9e0be33b7726adc5"
+        },
+        {
+          "path": "tinystories-memorization-20261211/model/model.safetensors",
+          "bytes": 274062040,
+          "sha256": "40470684e616b3ce28c1a973fedac224a61c66cdb9ac192c24572c7b54e7b407"
+        },
+        {
+          "path": "tinystories-memorization-20261211/model/special_tokens_map.json",
+          "bytes": 438,
+          "sha256": "98412137ae43c77f8af52eb51b19c3536d3242cb55339167d841005fa94a23b7"
+        },
+        {
+          "path": "tinystories-memorization-20261211/model/tokenizer.json",
+          "bytes": 3557680,
+          "sha256": "1fe93b6152957cf9cfd6d89002467f789ce8b3f3e000b3a2edf27c808ddd0b9e"
+        },
+        {
+          "path": "tinystories-memorization-20261211/model/tokenizer_config.json",
+          "bytes": 545,
+          "sha256": "d44f96d1a3b18e1424b485eea2c772a6ab6295558cd78d5efa24a0144da8d8f5"
+        },
+        {
+          "path": "tinystories-memorization-20261211/model/vocab.json",
+          "bytes": 798156,
+          "sha256": "3ba3c3109ff33976c4bd966589c11ee14fcaa1f4c9e5e154c2ed7f99d80709e7"
+        }
+      ]
+    },
+    {
+      "path": "tinystories-124m-20261211/memorization/model",
+      "reason": "Regenerable model/cache or bytecode; raw results, data, source and protocol are retained.",
+      "bytes": 931,
+      "files": [
+        {
+          "path": "tinystories-124m-20261211/memorization/model/config.json",
+          "bytes": 787,
+          "sha256": "fc7fc70ea693d6d37affb92f2fdbea763eb5c366470d16580b95db0e2439144b"
+        },
+        {
+          "path": "tinystories-124m-20261211/memorization/model/generation_config.json",
+          "bytes": 144,
+          "sha256": "8b478aaac5c115ae0ab57f7d0bf90300b7ed85571cc0ed9be1fa81afec612230"
+        }
+      ]
+    },
+    {
+      "path": "__pycache__",
+      "reason": "Regenerable model/cache or bytecode; raw results, data, source and protocol are retained.",
+      "bytes": 101104,
+      "files": [
+        {
+          "path": "__pycache__/evaluate_transfer.cpython-313.pyc",
+          "bytes": 15267,
+          "sha256": "6ac46f128bd3bc79b6de2e4d413c0f70568d5da7f0c57fa78b53df23005f099b"
+        },
+        {
+          "path": "__pycache__/finetune_tinystories.cpython-313.pyc",
+          "bytes": 20817,
+          "sha256": "fdc766e9b13cf1b1f1bd34de4fa7c4e8f4fc7f36b60096968c3248d77ce1619f"
+        },
+        {
+          "path": "__pycache__/pilot_validation.cpython-313.pyc",
+          "bytes": 6930,
+          "sha256": "7b193363b6a24dce9fb74759bbe5576a39d3dfa0149a6addbcfc211a33f1ab4a"
+        },
+        {
+          "path": "__pycache__/probe_memorization.cpython-313.pyc",
+          "bytes": 19005,
+          "sha256": "e04d931fd94d38aae152ad83a62edc41e3079692078ec817b9683a94623dc8e3"
+        },
+        {
+          "path": "__pycache__/test_gpt2_pipeline.cpython-313.pyc",
+          "bytes": 4830,
+          "sha256": "f637233d66c65b05d9b19045a90563be2bdf5ae02a6a05ffd03d40cd9cb98883"
+        },
+        {
+          "path": "__pycache__/test_pilot_validation.cpython-313.pyc",
+          "bytes": 9908,
+          "sha256": "329826bd1d73b68f17d4390689e06732d52adee66b593f2d7bb970cb5184f3fc"
+        },
+        {
+          "path": "__pycache__/test_probe_memorization.cpython-313.pyc",
+          "bytes": 3765,
+          "sha256": "e20386844d6687337e096b441eb2cfa0707021bc9144219906e2977e62126375"
+        },
+        {
+          "path": "__pycache__/test_transfer.cpython-313.pyc",
+          "bytes": 10516,
+          "sha256": "b08bb7acc263902cb1b03323d0c1230248293d14dbbd111f1ee123d0616458e0"
+        },
+        {
+          "path": "__pycache__/transfer_suite.cpython-313.pyc",
+          "bytes": 10066,
+          "sha256": "11c2ba24f10bcaef3b34e75ad4720e2df20ca1de4b9c3dbfabc7a59dad4e2c68"
+        }
+      ]
+    },
+    {
+      "path": "__pycache__",
+      "reason": "Final cleanup of bytecode regenerated during verification.",
+      "bytes": 106680,
+      "files": [
+        {
+          "path": "__pycache__/evaluate_transfer.cpython-313.pyc",
+          "bytes": 15267,
+          "sha256": "6ac46f128bd3bc79b6de2e4d413c0f70568d5da7f0c57fa78b53df23005f099b"
+        },
+        {
+          "path": "__pycache__/finetune_tinystories.cpython-313.pyc",
+          "bytes": 20817,
+          "sha256": "fdc766e9b13cf1b1f1bd34de4fa7c4e8f4fc7f36b60096968c3248d77ce1619f"
+        },
+        {
+          "path": "__pycache__/pilot_validation.cpython-313.pyc",
+          "bytes": 6963,
+          "sha256": "ffb445722f48a38aa25fa78664ce8676c9ba534077ebe38e5d5ba528681110f6"
+        },
+        {
+          "path": "__pycache__/probe_memorization.cpython-313.pyc",
+          "bytes": 19005,
+          "sha256": "e04d931fd94d38aae152ad83a62edc41e3079692078ec817b9683a94623dc8e3"
+        },
+        {
+          "path": "__pycache__/test_gpt2_pipeline.cpython-313.pyc",
+          "bytes": 4830,
+          "sha256": "f637233d66c65b05d9b19045a90563be2bdf5ae02a6a05ffd03d40cd9cb98883"
+        },
+        {
+          "path": "__pycache__/test_model_comparison.cpython-313.pyc",
+          "bytes": 5543,
+          "sha256": "b94925a8722add7b5253dff9b1b2ed9787846f522c4516e5ed05d3d70ee9f990"
+        },
+        {
+          "path": "__pycache__/test_pilot_validation.cpython-313.pyc",
+          "bytes": 9908,
+          "sha256": "329826bd1d73b68f17d4390689e06732d52adee66b593f2d7bb970cb5184f3fc"
+        },
+        {
+          "path": "__pycache__/test_probe_memorization.cpython-313.pyc",
+          "bytes": 3765,
+          "sha256": "e20386844d6687337e096b441eb2cfa0707021bc9144219906e2977e62126375"
+        },
+        {
+          "path": "__pycache__/test_transfer.cpython-313.pyc",
+          "bytes": 10516,
+          "sha256": "b08bb7acc263902cb1b03323d0c1230248293d14dbbd111f1ee123d0616458e0"
+        },
+        {
+          "path": "__pycache__/transfer_suite.cpython-313.pyc",
+          "bytes": 10066,
+          "sha256": "11c2ba24f10bcaef3b34e75ad4720e2df20ca1de4b9c3dbfabc7a59dad4e2c68"
+        }
+      ]
+    }
+  ],
+  "total_bytes": 1648547263,
+  "preserved": [
+    "All raw generations, reviews, settings, training histories, manifests, datasets, source code, tests, .venv and .git"
+  ],
+  "retained_active_model_cache": ".model-cache/pythia-410m"
+}

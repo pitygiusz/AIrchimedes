@@ -1,0 +1,38 @@
+{
+  "corpus_dir": "/Users/piotrjurczyk/Documents/AI Engineer/AIrchimedes/corpus-v2",
+  "manifest_sha256": "199ddde5a98a7f22a1c582dda6c388bbd407fffcd8cde619d6a7723734d711c4",
+  "model_cache": "/Users/piotrjurczyk/Documents/AI Engineer/AIrchimedes/.model-cache/pythia-410m",
+  "base": {
+    "repo_id": "EleutherAI/pythia-410m",
+    "revision": "9879c9b5f8bea9051dcb0e68dff21493d67e9d4f",
+    "directory": "/Users/piotrjurczyk/Documents/AI Engineer/AIrchimedes/.model-cache/pythia-410m",
+    "verified_sha256": {
+      "model.safetensors": "3e09001631bb18ec8a6f4522f8e6ab26a53099e69228f9822adc91bfbe27511b",
+      "config.json": "d4c11e84a59c8af4d88446bba53b718f7aef740daa070ded08fd6a9a3aca4fc6",
+      "tokenizer.json": "c24618a1b3e6a38167beff1c72cffd126c3a66254347304b50547d12c5f25624",
+      "tokenizer_config.json": "70e38394e494931c6f773ba41e19460dd4436526b852207367f04341b4066d3f",
+      "special_tokens_map.json": "6f50ab5a5a509a1c309d6171f339b196a900dc9c99ad0408ff23bb615fdae7ad"
+    }
+  },
+  "training": {
+    "epochs": 3,
+    "batch_size": 1,
+    "gradient_accumulation": 4,
+    "learning_rate": 2e-05,
+    "seed": 42,
+    "save_every": 250,
+    "log_every": 25
+  },
+  "device": "mps",
+  "checkpoint_root": "/Users/piotrjurczyk/Documents/AI Engineer/AIrchimedes/pythia-v2-run-01/checkpoints",
+  "dtype": "float32",
+  "torch_version": "2.15.0",
+  "transformers_version": "4.57.6",
+  "train_count": 5000,
+  "validation_count": 500,
+  "test_evaluated": false,
+  "quadrature_evaluated": false,
+  "validation_metric": "token-weighted teacher-forced completion loss, NOT mathematical accuracy",
+  "status": "training",
+  "runner_sha256": "aba4760a6d1e94845f5b5f2567a34a7d0f6b379772ba89333dfa6edbecdf0f16"
+}

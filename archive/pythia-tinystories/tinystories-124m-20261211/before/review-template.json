@@ -1,0 +1,162 @@
+{
+  "results_sha256": "eec1b7b9fbc2a38de3521d7e9b1f6e36bfdd75d8938c3475c1969416fd46c958",
+  "reviewer": null,
+  "cases": [
+    {
+      "id": "control/foundation-segments-01",
+      "answer_correct": null,
+      "reasoning_correct": null,
+      "note": ""
+    },
+    {
+      "id": "control/foundation-triangles-02",
+      "answer_correct": null,
+      "reasoning_correct": null,
+      "note": ""
+    },
+    {
+      "id": "control/parallel-cut-01",
+      "answer_correct": null,
+      "reasoning_correct": null,
+      "note": ""
+    },
+    {
+      "id": "control/half-parallelogram-02",
+      "answer_correct": null,
+      "reasoning_correct": null,
+      "note": ""
+    },
+    {
+      "id": "control/area-ratio-01",
+      "answer_correct": null,
+      "reasoning_correct": null,
+      "note": ""
+    },
+    {
+      "id": "control/exhaustion-02",
+      "answer_correct": null,
+      "reasoning_correct": null,
+      "note": ""
+    },
+    {
+      "id": "control/chord-midpoint-01",
+      "answer_correct": null,
+      "reasoning_correct": null,
+      "note": ""
+    },
+    {
+      "id": "control/squared-ordinates-01",
+      "answer_correct": null,
+      "reasoning_correct": null,
+      "note": ""
+    },
+    {
+      "id": "renaming/foundation-segments-01",
+      "answer_correct": null,
+      "reasoning_correct": null,
+      "note": ""
+    },
+    {
+      "id": "renaming/foundation-triangles-02",
+      "answer_correct": null,
+      "reasoning_correct": null,
+      "note": ""
+    },
+    {
+      "id": "renaming/parallel-cut-01",
+      "answer_correct": null,
+      "reasoning_correct": null,
+      "note": ""
+    },
+    {
+      "id": "renaming/chord-midpoint-01",
+      "answer_correct": null,
+      "reasoning_correct": null,
+      "note": ""
+    },
+    {
+      "id": "renaming/squared-ordinates-01",
+      "answer_correct": null,
+      "reasoning_correct": null,
+      "note": ""
+    },
+    {
+      "id": "numbers/parallel-cut-01",
+      "answer_correct": null,
+      "reasoning_correct": null,
+      "note": ""
+    },
+    {
+      "id": "numbers/half-parallelogram-02",
+      "answer_correct": null,
+      "reasoning_correct": null,
+      "note": ""
+    },
+    {
+      "id": "numbers/area-ratio-01",
+      "answer_correct": null,
+      "reasoning_correct": null,
+      "note": ""
+    },
+    {
+      "id": "numbers/exhaustion-02",
+      "answer_correct": null,
+      "reasoning_correct": null,
+      "note": ""
+    },
+    {
+      "id": "numbers/squared-ordinates-01",
+      "answer_correct": null,
+      "reasoning_correct": null,
+      "note": ""
+    },
+    {
+      "id": "paraphrase/foundation-segments-01",
+      "answer_correct": null,
+      "reasoning_correct": null,
+      "note": ""
+    },
+    {
+      "id": "paraphrase/foundation-triangles-02",
+      "answer_correct": null,
+      "reasoning_correct": null,
+      "note": ""
+    },
+    {
+      "id": "paraphrase/parallel-cut-01",
+      "answer_correct": null,
+      "reasoning_correct": null,
+      "note": ""
+    },
+    {
+      "id": "paraphrase/half-parallelogram-02",
+      "answer_correct": null,
+      "reasoning_correct": null,
+      "note": ""
+    },
+    {
+      "id": "paraphrase/area-ratio-01",
+      "answer_correct": null,
+      "reasoning_correct": null,
+      "note": ""
+    },
+    {
+      "id": "paraphrase/exhaustion-02",
+      "answer_correct": null,
+      "reasoning_correct": null,
+      "note": ""
+    },
+    {
+      "id": "paraphrase/chord-midpoint-01",
+      "answer_correct": null,
+      "reasoning_correct": null,
+      "note": ""
+    },
+    {
+      "id": "paraphrase/squared-ordinates-01",
+      "answer_correct": null,
+      "reasoning_correct": null,
+      "note": ""
+    }
+  ]
+}

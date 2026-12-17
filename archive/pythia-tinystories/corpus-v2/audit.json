@@ -1,0 +1,144 @@
+{
+  "status": "automated_checks_passed",
+  "splits": {
+    "train": {
+      "records": 5000,
+      "categories": {
+        "composition": 1500,
+        "conics": 500,
+        "euclid": 2000,
+        "foundations": 1000
+      },
+      "families": [
+        "area_inclusion",
+        "area_union",
+        "bisect_construct",
+        "chord_arc",
+        "chord_converse",
+        "chord_half",
+        "construct_median_area",
+        "cut_converse",
+        "cut_direct",
+        "cut_then_area",
+        "diagonal_then_median",
+        "equal_bases",
+        "equal_height_ratio",
+        "exhaust_strip",
+        "exhaust_then_square",
+        "finite_sum",
+        "half_parallelogram",
+        "height_identify",
+        "intercept_forward",
+        "intercept_reverse",
+        "midpoint_total",
+        "opposite_bases_area",
+        "opposite_side_area",
+        "opposite_sides",
+        "parallel_construct",
+        "partition_parallelogram",
+        "progression_perimeters",
+        "progression_rectangles",
+        "ratio_order",
+        "rectangle_measures",
+        "same_base",
+        "segment_join",
+        "shift_then_median",
+        "similar_right_area",
+        "similar_side",
+        "similar_then_midline",
+        "square_double",
+        "squared_distance",
+        "squared_ratio",
+        "typed_ratio"
+      ],
+      "wording_styles": [
+        0,
+        1,
+        2
+      ]
+    },
+    "validation": {
+      "records": 500,
+      "categories": {
+        "euclid": 200,
+        "foundations": 100,
+        "composition": 150,
+        "conics": 50
+      },
+      "families": [
+        "base_from_areas",
+        "converse_then_area",
+        "diagonal_areas",
+        "external_height",
+        "intercept_midpoint",
+        "midpoint_extension",
+        "missing_part",
+        "opposite_then_similarity",
+        "parallelogram_then_exhaust",
+        "similar_perimeter",
+        "squares_ratio",
+        "three_vertices",
+        "two_chord_bisections",
+        "unequal_chord_halves"
+      ],
+      "wording_styles": [
+        0,
+        1,
+        2
+      ]
+    },
+    "test": {
+      "records": 500,
+      "categories": {
+        "foundations": 100,
+        "euclid": 200,
+        "composition": 150,
+        "conics": 50
+      },
+      "families": [
+        "area_after_cut",
+        "base_swap",
+        "bisect_parallel_cut",
+        "construct_parallel_area",
+        "cut_total",
+        "intercept_comparison",
+        "interior_endpoint",
+        "inverse_half_chord",
+        "midpoint_location",
+        "opposite_angle_sum",
+        "opposite_progression",
+        "parallelogram_from_triangle",
+        "ratio_scale",
+        "two_chord_converses"
+      ],
+      "wording_styles": [
+        0,
+        1,
+        2
+      ]
+    }
+  },
+  "numeric_claims_checked": 9551,
+  "records_with_numeric_claims": 5491,
+  "qualitative_records": 509,
+  "duplicate_questions": 0,
+  "family_overlap_between_splits": 0,
+  "alpha_numeric_surface_overlap_between_splits": 0,
+  "delexicalized_surface_overlap_between_splits": 0,
+  "protected_question_matches": 0,
+  "scope_scanner_flags_in_released_rows": 0,
+  "protected_hashes": {
+    "tinystories-geometry-pilot.en.jsonl": "f10d09caa7a6e749c7a7447ec6a61e05b4bf149e5148a08d040d144a13c54dd3",
+    "geometry-prerequisites.eval.jsonl": "876cd759fafe23500a97829c83229539120b9b50844563366dc47f8441698fb6",
+    "geometry-transfer.eval.jsonl": "3c75cfe834d8b5fa3b6bb2508cc4044e049405d9b41763b82ecbcbb56b2395f7"
+  },
+  "proof_verification": "Exact arithmetic and stated construction checks; not formal verification of natural-language proofs.",
+  "scope_review": "Assistant-reviewed finite template constructions; no independent human review of all generated rows.",
+  "holdout_interpretation": "Families are defined by configuration, givens and requested quantities. Governing theorems and generic explanatory phrases are intentionally shared. This is not a theorem-disjoint or semantically independent holdout.",
+  "scanner_limitations": "Lexical checks are conservative and do not prove absence of all paraphrased leakage. Parabola templates contain no area or inscription tasks.",
+  "rejected_candidates": {
+    "duplicate_or_existing_question": 107,
+    "target_fraction": 3,
+    "quarter_literal": 2
+  }
+}

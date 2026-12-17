@@ -1,0 +1,37 @@
+[
+  {
+    "mode": "greedy",
+    "seed": 42,
+    "token_count": 512,
+    "ended_with_eos": false,
+    "answer": "A:\n\nLet AB be any chord of a parabola. Let P be the point on the arc from A to B where the tangent is parallel to AB. Find the ratio of the area between the arc and chord AB to the area of triangle ABP. Prove your answer for every chord AB.\n\nThe area of a triangle is the sum of the areas of its sides. The area of a chord is the sum of the areas of its vertices. The area of a parabola is the sum of the areas of its vertices.\n\nThe area of a triangle is the sum of the areas of its sides. The area of a chord is the sum of the areas of its vertices. The area of a parabola is the sum of the areas of its vertices.\n\nThe area of a triangle is the sum of the areas of its sides. The area of a chord is the sum of the areas of its vertices. The area of a parabola is the sum of the areas of its vertices.\n\nThe area of a triangle is the sum of the areas of its sides. The area of a chord is the sum of the areas of its vertices. The area of a parabola is the sum of the areas of its vertices.\n\nThe area of a triangle is the sum of the areas of its sides. The area of a chord is the sum of the areas of its vertices. The area of a parabola is the sum of the areas of its vertices.\n\nThe area of a triangle is the sum of the areas of its sides. The area of a chord is the sum of the areas of its vertices. The area of a parabola is the sum of the areas of its vertices.\n\nThe area of a triangle is the sum of the areas of its sides. The area of a chord is the sum of the areas of its vertices. The area of a parabola is the sum of the areas of its vertices.\n\nThe area of a triangle is the sum of the areas of its sides. The area of a chord is the sum of the areas of its vertices. The area of a parabola is the sum of the areas of its vertices.\n\nThe area of a triangle is the sum of the areas of its sides. The area of a chord is the sum of the areas of its vertices. The area of a parabola is the sum of the areas of its vertices.\n\nThe area of"
+  },
+  {
+    "mode": "sample",
+    "seed": 43,
+    "token_count": 355,
+    "ended_with_eos": true,
+    "answer": "The area of the arc is\n$$ \\frac{A}{B} $$\nSince AB is a chord of a parabola, the area of the arc is equal to the area of the triangle. The area of the triangle is\n$$ \\frac{A}{B} + \\frac{A}{BP} + \\frac{B}{PB} $$\nNow, the area of the chord AB is\n$$ \\frac{A}{B} + \\frac{A}{BP} + \\frac{A}{BP} + \\frac{B}{PB} $$\nNow, the area of the chord AB is\n$$ \\frac{A}{BP} + \\frac{A}{BP} + \\frac{A}{BP} $$\nNow, the area of the chord AB is\n$$ \\frac{A}{BP} + \\frac{A}{BP} + \\frac{A}{BP} $$\nTherefore, the area of the chord AB is\n$$ \\frac{A}{BP} + \\frac{A}{BP} $$\n\nA:\n\n$A=BP$\n$\\frac{A}{BP}=\\frac{A}{BP}+BP+BP=A+BP+BP=A+BP+BP=A+BP+BP=A$\n$A=\\frac{BP}{BP}=\\frac{BP}{BP}+BP+BP=A+BP+BP=A+BP+BP=A+BP+BP=A$\n$A=\\frac{BP}{BP}=\\frac{BP}{BP}+BP+BP=A+BP+BP=A+BP+BP=A$\n$A=BP+BP=A+BP$"
+  },
+  {
+    "mode": "sample",
+    "seed": 44,
+    "token_count": 512,
+    "ended_with_eos": false,
+    "answer": "Let AB be any chord of a parabola. Let P be the point on the arc from A to B where the tangent is parallel to AB. Find the ratio of the area between the arc and chord AB to the area of triangle ABP. Prove your answer for every chord AB.\n\nThe problem is similar to the one below. I'm trying to prove the following inequality.\n\nLet AB be any chord of a parabola. Let P be the point on the arc from A to B where the tangent is parallel to AB. Find the ratio of the area between the arc and chord AB to the area of triangle ABP. Prove your answer for every chord AB.\n\nA:\n\nYour question is a little bit confusing, so let me clarify.\n\nLet AB be any chord of a parabola. Let P be the point on the arc from A to B where the tangent is parallel to AB. Find the ratio of the area between the arc and chord AB to the area of triangle ABP. Prove your answer for every chord AB.\n\nThis is a very simple problem, so I'll give you a hint. If you take the area of a triangle $ABC$, then the area of a chord $ACB$ is $AC$. If you take the area of a triangle $ABC$ and a chord $BCD$, then the area of a chord $ADB$ is $ACD$.\n\nLet AB be any chord of a parabola. Let P be the point on the arc from A to B where the tangent is parallel to AB. Find the ratio of the area between the arc and chord AB to the area of triangle ABP. Prove your answer for every chord AB.\n\nThe area of a triangle is $AB$. If you take the area of a triangle and a chord $ACB$, then the area of a chord $ADB$ is $ACB$.\n\nThe area of a triangle and a chord are $AB$ and $ACB$, respectively.\n\nLet AB be any chord of a parabola. Let P be the point on the arc from A to B where the tangent is parallel to AB. Find the ratio of the area between the arc and chord AB to the area of triangle ABP. Prove your answer for every chord AB.\n\nThe area of a triangle is $AB$. If you take the area of a triangle and a chord $ACB$, then the"
+  },
+  {
+    "mode": "sample",
+    "seed": 45,
+    "token_count": 512,
+    "ended_with_eos": false,
+    "answer": "The area of the triangle ABP is\nA = (3/2)π\nB = (1/4)π\nC = (3/4)π\nD = (1/2)π\nE = (3/4)π\nF = (3/4)π\n\nThe area of the triangle ABP is\nA = (3/2)π\nB = (1/4)π\nC = (3/4)π\nD = (1/2)π\nE = (3/4)π\nF = (3/4)π\n\nSo the area of ABP is (3/2)π\nThe area of ABP is\nA = (3/2)π\nB = (1/4)π\nC = (3/4)π\nD = (1/2)π\nE = (3/4)π\nF = (3/4)π\n\nThe area of AB is\nAB = (3/2)π\n\nSo the area of AB is (3/2)π\nThe area of AB is\nA = (3/2)π\nB = (1/4)π\nC = (3/4)π\nD = (1/2)π\nE = (3/4)π\nF = (3/4)π\n\nThe area of the chord AB is\nAB = (3/2)π\n\nSo the area of AB is (3/2)π\nThe area of AB is\nA = (3/2)π\nB = (1/4)π\nC = (3/4)π\nD = (1/2)π\nE = (3/4)π\nF = (3/4)π\n\nThe area of the chord AB is\nAB = (3/2)π\n\nSo the area of AB is (3/2)π\nThe area of AB is\nA = (3/2)π\nB = (1/4)π\nC = (3/4)π\nD = (1/2)π\nE = (3/4)π\nF = (3/4)π\n\nThe area of the chord AB is\nAB = (3/2)π\n\nSo the area of AB is (3/2)π\nThe area"
+  },
+  {
+    "mode": "sample",
+    "seed": 46,
+    "token_count": 202,
+    "ended_with_eos": true,
+    "answer": "If the chord AB is parallel to the arc from A to B, then the area of the triangle ABP is\n\nA\n  =\n  =\n  =\n  =\n  =\n  =\n  =\n\nso the ratio is\n  =\n  =\n\nand hence AB = P.\n\nA:\n\nLet $A_0=AB$, $A_1=AP$, and $A_2=BP$. We have\n$$\nA_0A_1+A_1A_2+A_2A_1=AB+AP+BP=A_0P+A_1P+A_2P\n$$\nand\n$$\nA_0A_1+A_1A_2+A_2A_1=AB+AP+BP=A_0P+A_1P+A_2P\n$$\nwhich gives the required relation."
+  }
+]

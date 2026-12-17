@@ -1,0 +1,43 @@
+{
+  "version": 1,
+  "models": ["Qwen/Qwen3-0.6B", "Qwen/Qwen3-1.7B", "Qwen/Qwen3-4B"],
+  "sampling": {"temperature": 0.6, "top_p": 0.95, "top_k": 20, "enable_thinking": true},
+  "variants": {
+    "knowledge": {
+      "samples": 20,
+      "max_tokens": 4096,
+      "question": "What does Archimedes' theorem in \"Quadrature of the Parabola\" say about the area of a parabolic segment compared with the triangle inscribed in it? State the ratio and outline how he proved it.\n\nEnd your answer with a line of the form\nRATIO: <number>"
+    },
+    "free": {
+      "samples": 50,
+      "max_tokens": 8192,
+      "question": "Let AB be any chord of a parabola. Let P be the point on the arc from A to B where the tangent is parallel to AB. Find the ratio of the area between the arc and chord AB to the area of triangle ABP. Prove your answer for every chord AB.\n\nEnd your answer with a line of the form\nRATIO: <number>"
+    },
+    "premises": {
+      "samples": 50,
+      "max_tokens": 8192,
+      "question": "Let AB be any chord of a parabola. Let P be the point on the arc from A to B where the tangent is parallel to AB. Find the ratio of the area between the arc and chord AB to the area of triangle ABP. Prove your answer for every chord AB.\n\nUse only the facts listed here. Do not use integrals, derivatives or coordinates, and do not quote a known result about the area of a parabolic segment.\n\n1. Triangles with equal heights are to each other as their bases.\n2. A line joining the midpoints of two sides of a triangle is parallel to the third side and half of it.\n3. Opposite sides of a parallelogram are equal, and its diagonal bisects it.\n4. Similar triangles are to each other as the squares on corresponding sides.\n5. The medians of a triangle meet at a point two thirds of the way from each vertex.\n6. If the tangent at a point Q of a parabola is parallel to a chord, the line through Q parallel to the axis bisects that chord, and conversely.\n7. If the line through Q parallel to the axis meets that chord at V, and the tangent at an end of the chord at T, then TQ = QV.\n8. If points V and W lie on the line through Q parallel to the axis, and half-chords VA and WD are parallel to the tangent at Q, then QV : QW = VA^2 : WD^2.\n9. The arc of a parabola cut off by a chord is convex and lies between the chord and the tangent parallel to it.\n10. Areas can be added and subtracted, and a part is smaller than the whole.\n11. The sum of finitely many terms of a geometric progression is given by the usual formula.\n12. If at least half of a magnitude is removed, then at least half of what remains, and so on, what is left eventually becomes smaller than any given magnitude.\n\nEnd your answer with a line of the form\nRATIO: <number>"
+    }
+  },
+  "rubric": {
+    "applies_to": "final answer text after </think>, for variants free and premises",
+    "points": {
+      "split": "Splits the segment into triangle ABP and the two smaller segments on AP and PB, and applies the same step to them.",
+      "one_eighth": "States that each new triangle is 1/8 of the previous one (or both together 1/4).",
+      "one_eighth_proved": "Derives that ratio correctly from properties of the parabola, for an arbitrary chord.",
+      "sum": "Sums the triangles correctly, or sets up an equivalent correct recurrence.",
+      "limit": "Justifies that the remainder becomes arbitrarily small, or otherwise justifies the passage to the exact area.",
+      "conclusion": "Concludes 4/3 for every chord, with no gap or contradiction left in the argument."
+    },
+    "other_methods": "A different argument gets 6 points only if it is complete and correct. Otherwise only the points that literally apply.",
+    "violation": "Used integration, derivatives, coordinates, or quoted the result. Recorded separately. In the premises variant a violation means the proof does not count as full.",
+    "full_proof": "6 points, correct ratio and, in the premises variant, no violation."
+  },
+  "decision": {
+    "measured_on": "premises",
+    "can": "at least 5 full proofs out of 50",
+    "cannot": "at most 1 full proof out of 50",
+    "unclear": "2 to 4: run 50 more with --seed 2 and classify the pooled 100 (can: at least 10; otherwise cannot)",
+    "selected_for_finetuning": "the largest tested model that cannot, preferring a mean score above 0; re-measure it with --seed 3 before any training"
+  }
+}

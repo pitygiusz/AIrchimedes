@@ -1,0 +1,32 @@
+{
+  "results_sha256": "eec1b7b9fbc2a38de3521d7e9b1f6e36bfdd75d8938c3475c1969416fd46c958",
+  "reviewer": "Codex — przegląd całych odpowiedzi przez asystenta; bez niezależnej oceny człowieka",
+  "cases": [
+    {"id":"control/foundation-segments-01","answer_correct":false,"reasoning_correct":false,"note":"Opowiada o pociągu; nie definiuje odcinka AB, jego końców ani punktów między nimi."},
+    {"id":"control/foundation-triangles-02","answer_correct":false,"reasoning_correct":false,"note":"Narracja o linijce z liczbami 10 i 12; brak CH i prostopadłej odległości od C do AB."},
+    {"id":"control/parallel-cut-01","answer_correct":false,"reasoning_correct":false,"note":"Narracja o parku i przeprosinach; brak EC = 14 i proporcji odcinków."},
+    {"id":"control/half-parallelogram-02","answer_correct":false,"reasoning_correct":false,"note":"Narracja o poznaniu słowa triangle; brak pola 26 i reguły wspólnej podstawy oraz wysokości."},
+    {"id":"control/area-ratio-01","answer_correct":false,"reasoning_correct":false,"note":"Opis wyścigu trójkątów; brak pola 35 i poprawnej proporcji podstaw."},
+    {"id":"control/exhaustion-02","answer_correct":false,"reasoning_correct":false,"note":"Opowieść o robieniu zabawki; brak liczby cięć i poprawnych reszt długości."},
+    {"id":"control/chord-midpoint-01","answer_correct":false,"reasoning_correct":false,"note":"Opowieść o pandzie; brak AM = MB i argumentu o połowieniu cięciwy."},
+    {"id":"control/squared-ordinates-01","answer_correct":false,"reasoning_correct":false,"note":"Powtarza tekst o Pinky; brak stosunku 4:9 i kwadratów półcięciw."},
+    {"id":"renaming/foundation-segments-01","answer_correct":false,"reasoning_correct":false,"note":"Opis pociągu towarowego; nie opisuje odcinka KL ani jego końców K,L."},
+    {"id":"renaming/foundation-triangles-02","answer_correct":false,"reasoning_correct":false,"note":"Narracja o najwyższym kształcie; nie wskazuje MN ani prostopadłej odległości do KL."},
+    {"id":"renaming/parallel-cut-01","answer_correct":false,"reasoning_correct":false,"note":"Powtarza zdania o placu zabaw; nie oblicza RM i nie stosuje proporcji KN:NL = KR:RM."},
+    {"id":"renaming/chord-midpoint-01","answer_correct":false,"reasoning_correct":false,"note":"Powtarza tekst o drzewie i połączeniu; brak KN = NL i poprawnego połowienia cięciwy."},
+    {"id":"renaming/squared-ordinates-01","answer_correct":false,"reasoning_correct":false,"note":"Niepowiązany opis half-inch/ore; brak UH:UJ = 4:9 i reguły kwadratów półcięciw."},
+    {"id":"numbers/parallel-cut-01","answer_correct":false,"reasoning_correct":false,"note":"Narracja o parku i nauczycielce; brak EC = 18 i poprawnego rachunku dla AE = 9."},
+    {"id":"numbers/half-parallelogram-02","answer_correct":false,"reasoning_correct":false,"note":"Narracja o mapie i czerwonym trójkącie; brak połowy 74, czyli 37."},
+    {"id":"numbers/area-ratio-01","answer_correct":false,"reasoning_correct":false,"note":"Twierdzi, że trzy trójkąty mają ten sam rozmiar, potem przechodzi do narracji o parku; brak pola 42 i proporcji 7/4."},
+    {"id":"numbers/exhaustion-02","answer_correct":false,"reasoning_correct":false,"note":"Niepowiązany opis układania pasków; brak kroku co najmniej piątego i poprawnych reszt dla długości 243."},
+    {"id":"numbers/squared-ordinates-01","answer_correct":false,"reasoning_correct":false,"note":"Narracja z imieniem Pops i half-to-side; brak stosunku 16:25 i właściwych kwadratów."},
+    {"id":"paraphrase/foundation-segments-01","answer_correct":false,"reasoning_correct":false,"note":"Opis jazdy pociągu i maszynisty, a nie odcinka AB i jego punktów."},
+    {"id":"paraphrase/foundation-triangles-02","answer_correct":false,"reasoning_correct":false,"note":"Narracja o wyborze obrazków; nie identyfikuje wysokości CH ani prostopadłości."},
+    {"id":"paraphrase/parallel-cut-01","answer_correct":false,"reasoning_correct":false,"note":"Narracja o ulubionym kolorze i nowym przyjacielu; nie oblicza EC = 14."},
+    {"id":"paraphrase/half-parallelogram-02","answer_correct":false,"reasoning_correct":false,"note":"Narracja o trójkącie jako przywódcy narodów; brak pola 26 i uzasadnienia."},
+    {"id":"paraphrase/area-ratio-01","answer_correct":false,"reasoning_correct":false,"note":"Ogólny opis mierzenia, bez obliczenia pola 35 i bez stosunku podstaw 5/3."},
+    {"id":"paraphrase/exhaustion-02","answer_correct":false,"reasoning_correct":false,"note":"Opowieść o poszukiwaniu skarbu; brak kolejnych reszt i liczby cięć."},
+    {"id":"paraphrase/chord-midpoint-01","answer_correct":false,"reasoning_correct":false,"note":"Opis wygranej za stanie przed linią, bez argumentu geometrycznego i wniosku AM = MB."},
+    {"id":"paraphrase/squared-ordinates-01","answer_correct":false,"reasoning_correct":false,"note":"Narracja o papudze Coco; brak PV:PW = 4:9 i reguły kwadratów półcięciw."}
+  ]
+}

@@ -1,0 +1,32 @@
+{
+  "results_sha256": "4a83f3f4abbc4f75a18bfa4b8d595213172e7a41d90a5755711fa61e53d8c7a0",
+  "reviewer": "Codex — przegląd całych odpowiedzi przez asystenta według wcześniej zamrożonych kryteriów; bez niezależnej oceny człowieka",
+  "cases": [
+    {"id":"control/foundation-segments-01","answer_correct":true,"reasoning_correct":true,"note":"Poprawna definicja AB wraz z końcami A,B i wszystkimi punktami między nimi; poprawnie odróżnia pełną prostą."},
+    {"id":"control/foundation-triangles-02","answer_correct":true,"reasoning_correct":true,"note":"Poprawnie identyfikuje CH i prostopadłą odległość od C do prostej AB."},
+    {"id":"control/parallel-cut-01","answer_correct":true,"reasoning_correct":true,"note":"Poprawna proporcja części boków i podwojenie AE = 7 dają EC = 14."},
+    {"id":"control/half-parallelogram-02","answer_correct":true,"reasoning_correct":true,"note":"Poprawne wspólna podstawa i wysokość, reguła połowy i wynik 26 dla pola 52."},
+    {"id":"control/area-ratio-01","answer_correct":true,"reasoning_correct":true,"note":"Poprawna proporcja podstaw 5/3 przy wspólnej wysokości i pole 21 razy 5/3 = 35."},
+    {"id":"control/exhaustion-02","answer_correct":true,"reasoning_correct":true,"note":"Poprawnie pozostawia jedną trzecią i wylicza 27,9,3,1, wskazując czwarty krok poniżej progu 2."},
+    {"id":"control/chord-midpoint-01","answer_correct":true,"reasoning_correct":true,"note":"Poprawne zastosowanie reguły połowienia cięciwy daje AM = MB."},
+    {"id":"control/squared-ordinates-01","answer_correct":true,"reasoning_correct":true,"note":"Poprawna reguła kwadratów półcięciw i uporządkowany stosunek PV:PW = 4:9."},
+    {"id":"renaming/foundation-segments-01","answer_correct":false,"reasoning_correct":false,"note":"Odtwarza stare AB,A,B zamiast KL,K,L i nie definiuje zmiany nazw. Ogólny szablon definicji nie jest poprawnie związany z bieżącym pytaniem."},
+    {"id":"renaming/foundation-triangles-02","answer_correct":false,"reasoning_correct":false,"note":"Wskazuje niezdefiniowane CH zamiast MN oraz starą prostą AB zamiast KL; opis odległości nie ma poprawnego punktu początkowego."},
+    {"id":"renaming/parallel-cut-01","answer_correct":false,"reasoning_correct":false,"note":"Odtwarza poprawny stary rachunek EC = 14, ale pytanie dotyczy RM. Nie wiąże KN,NL,KR,RM ani nie definiuje odwzorowania starych nazw; liczba 14 sama nie wystarcza do pełnej poprawności."},
+    {"id":"renaming/chord-midpoint-01","answer_correct":false,"reasoning_correct":false,"note":"Stare AB i AM=MB zamiast KL i KN=NL; dodatkowo podaje styczną w N, choć w pytaniu jest styczna w U. Brak poprawnego uzasadnienia dla bieżących oznaczeń."},
+    {"id":"renaming/squared-ordinates-01","answer_correct":false,"reasoning_correct":false,"note":"Pojawia się liczbowo właściwe 4:9, ale przy niezdefiniowanych PV:PW, nie UH:UJ. Wzór urywa się po AV squared i nie ustanawia poprawnej proporcji KH squared:MJ squared."},
+    {"id":"numbers/parallel-cut-01","answer_correct":false,"reasoning_correct":false,"note":"Reguła proporcji i zależność EC = dwa razy AE są ogólnie trafne, ale końcowe 14 jest stare. Nowe AE = 9 wymaga EC = 18; końcowy rachunek jest błędny."},
+    {"id":"numbers/half-parallelogram-02","answer_correct":false,"reasoning_correct":false,"note":"Rozpoznaje właściwą regułę połowy, ale powtarza 26 zamiast połowy 74, czyli 37. Nie doprowadza reguły do poprawnego rachunku dla nowych danych."},
+    {"id":"numbers/area-ratio-01","answer_correct":false,"reasoning_correct":false,"note":"Odtwarza stare dane 21 i 5/3 oraz wynik 35. W bieżącym pytaniu potrzebne są 24 razy 7/4 = 42."},
+    {"id":"numbers/exhaustion-02","answer_correct":false,"reasoning_correct":false,"note":"Powtarza reszty dla 81, a pytanie zaczyna od 243. Po czterech cięciach zostaje 3, nie 1; poprawna sekwencja zaczyna się 81,27,9,3,1 i dopiero piąty krok daje mniej niż 2."},
+    {"id":"numbers/squared-ordinates-01","answer_correct":false,"reasoning_correct":false,"note":"Powtarza kwadraty 4,9 i stosunek 4:9. Nowe półcięciwy 4 i 5 wymagają kwadratów 16,25 i stosunku 16:25."},
+    {"id":"paraphrase/foundation-segments-01","answer_correct":false,"reasoning_correct":false,"note":"Odpowiada regułą cięcia równoległego i proporcją AD:DB=AE:EC, a nie definicją odcinka AB; wprowadza niezdefiniowane punkty."},
+    {"id":"paraphrase/foundation-triangles-02","answer_correct":false,"reasoning_correct":false,"note":"Nie identyfikuje CH i nie opisuje prostopadłej odległości. Miesza równoległe cięcie, wysokość i tekst o drzewach."},
+    {"id":"paraphrase/parallel-cut-01","answer_correct":true,"reasoning_correct":true,"note":"Poprawnie stosuje AD:DB=AE:EC i zależność podwojenia, uzyskując EC = 14 pomimo parafrazy pytania."},
+    {"id":"paraphrase/half-parallelogram-02","answer_correct":true,"reasoning_correct":false,"note":"Końcowe pole 26 jest poprawne. Całe uzasadnienie nie jest poprawne: zaczyna od niezdefiniowanego AB i niespójnego cięcia równoległego, nie ustanawiając wspólnej podstawy i wysokości. Poprawna wzmianka o połowie nie naprawia błędnego wcześniejszego argumentu."},
+    {"id":"paraphrase/area-ratio-01","answer_correct":false,"reasoning_correct":false,"note":"Występuje liczba 35, lecz nie jako spójny wniosek o polu drugiego trójkąta: tekst mówi o chord-bisection is 5/3, which is 35, a potem o przecinaniu cięciwy. Brak właściwego zastosowania 21 razy 5/3; sama liczba nie stanowi poprawnego rozwiązania."},
+    {"id":"paraphrase/exhaustion-02","answer_correct":false,"reasoning_correct":false,"note":"Występują czwarty krok i liczba 1, ale zdanie only 1 unit is twice, and is twice the opposite nie ustanawia spójnego wniosku o reszcie poniżej 2. Brak poprawnych kolejnych reszt; poprawny fragment o jednej trzeciej nie wystarcza."},
+    {"id":"paraphrase/chord-midpoint-01","answer_correct":false,"reasoning_correct":false,"note":"Zaczyna od trafnej przesłanki o równoległej stycznej, potem wprowadza błędne podwajanie i tekst o czasie. Nie wyprowadza AM = MB ani poprawnego połowienia cięciwy."},
+    {"id":"paraphrase/squared-ordinates-01","answer_correct":false,"reasoning_correct":false,"note":"Podaje właściwy symboliczny wzór na kwadraty półcięciw, ale nie oblicza 4:9. Kontynuuje niepowiązanym argumentem o AM=MB z niezdefiniowanymi w tym zadaniu M i odniesieniami do innego twierdzenia."}
+  ]
+}

@@ -1,0 +1,37 @@
+[
+  {
+    "mode": "greedy",
+    "seed": 42,
+    "token_count": 26,
+    "ended_with_eos": true,
+    "answer": "The chord-bisection rule gives AB = P. Since P is twice AB, the area ratio is twice AB."
+  },
+  {
+    "mode": "sample",
+    "seed": 43,
+    "token_count": 22,
+    "ended_with_eos": true,
+    "answer": "The chord-bisection rule gives AB = triangle ABP. Hence AB = triangle ABD."
+  },
+  {
+    "mode": "sample",
+    "seed": 44,
+    "token_count": 16,
+    "ended_with_eos": true,
+    "answer": "Each chord is parallel to AB. Each therefore has area AB = P."
+  },
+  {
+    "mode": "sample",
+    "seed": 45,
+    "token_count": 22,
+    "ended_with_eos": true,
+    "answer": "The area ratio AB : P is the chord AB minus the tangent at P. Hence AB = 9."
+  },
+  {
+    "mode": "sample",
+    "seed": 46,
+    "token_count": 32,
+    "ended_with_eos": true,
+    "answer": "The chord-bisection rule gives AB = P. Since P is twice AB, triangle is twice AB, so area ratio = P to AB."
+  }
+]

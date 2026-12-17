@@ -1,0 +1,161 @@
+{
+  "protocol": {
+    "repo_id": "adamroberts/tinystories-5090",
+    "revision": "9ed3b0acb1773da0e8b63342c1f4b41da84f40b8",
+    "frozen_at_utc": "2026-12-11T22:50:15.961244+00:00",
+    "dataset_sha256": "f10d09caa7a6e749c7a7447ec6a61e05b4bf149e5148a08d040d144a13c54dd3",
+    "suite_sha256": "3c75cfe834d8b5fa3b6bb2508cc4044e049405d9b41763b82ecbcbb56b2395f7",
+    "reference_subset_sha256": "85e3532e71281918b65ecb7124bdb551cf68de580365c154b7fc8055df839c7c",
+    "training": {
+      "epochs": 25,
+      "optimizer_updates": 50,
+      "batch_size": 4,
+      "learning_rate": 5e-05,
+      "seed": 42,
+      "dtype": "float32",
+      "checkpoint_selection": false
+    },
+    "evaluation": {
+      "do_sample": false,
+      "max_new_tokens": 128,
+      "seed": 42,
+      "before_and_after": true
+    },
+    "generation_config_override": {
+      "standard_generation": true,
+      "source_repetition_penalty": 1.05,
+      "experiment_repetition_penalty": 1.0,
+      "reason": "Match the unpenalized greedy generation used for the previous TinyStories comparison."
+    },
+    "target_question_used": false,
+    "provenance": "The model card declares training from scratch on TinyStories; this is not an independent training-data audit."
+  },
+  "models": [
+    {
+      "name": "roneneldan/TinyStories-33M",
+      "parameters": 68514048,
+      "training_examples": 8,
+      "optimizer_updates": 50,
+      "after": {
+        "control": {
+          "cases": 8,
+          "answer_correct": 8,
+          "reasoning_correct": 8,
+          "full_pass": 8
+        },
+        "renaming": {
+          "cases": 5,
+          "answer_correct": 0,
+          "reasoning_correct": 0,
+          "full_pass": 0
+        },
+        "numbers": {
+          "cases": 5,
+          "answer_correct": 0,
+          "reasoning_correct": 0,
+          "full_pass": 0
+        },
+        "paraphrase": {
+          "cases": 8,
+          "answer_correct": 1,
+          "reasoning_correct": 1,
+          "full_pass": 1
+        }
+      },
+      "new_variant_full_pass": 1,
+      "new_variant_cases": 18,
+      "review_report": "../tinystories-transfer-20261211/semantic-summary.json"
+    },
+    {
+      "name": "adamroberts/tinystories-5090",
+      "revision": "9ed3b0acb1773da0e8b63342c1f4b41da84f40b8",
+      "parameters": 124439808,
+      "training_examples": 8,
+      "optimizer_updates": 50,
+      "before": {
+        "control": {
+          "cases": 8,
+          "answer_correct": 0,
+          "reasoning_correct": 0,
+          "full_pass": 0
+        },
+        "renaming": {
+          "cases": 5,
+          "answer_correct": 0,
+          "reasoning_correct": 0,
+          "full_pass": 0
+        },
+        "numbers": {
+          "cases": 5,
+          "answer_correct": 0,
+          "reasoning_correct": 0,
+          "full_pass": 0
+        },
+        "paraphrase": {
+          "cases": 8,
+          "answer_correct": 0,
+          "reasoning_correct": 0,
+          "full_pass": 0
+        }
+      },
+      "after": {
+        "control": {
+          "cases": 8,
+          "answer_correct": 8,
+          "reasoning_correct": 8,
+          "full_pass": 8
+        },
+        "renaming": {
+          "cases": 5,
+          "answer_correct": 0,
+          "reasoning_correct": 0,
+          "full_pass": 0
+        },
+        "numbers": {
+          "cases": 5,
+          "answer_correct": 0,
+          "reasoning_correct": 0,
+          "full_pass": 0
+        },
+        "paraphrase": {
+          "cases": 8,
+          "answer_correct": 2,
+          "reasoning_correct": 1,
+          "full_pass": 1
+        }
+      },
+      "new_variant_full_pass": 1,
+      "new_variant_cases": 18,
+      "review_report": "after/semantic-summary.json"
+    }
+  ],
+  "technical_checks": {
+    "tests_passed": 12,
+    "tokenizer_vocab_and_probe_encodings_match_reference": true,
+    "sanity_cpu_and_mps_identical_greedy_tokens": true,
+    "trained_controls_cpu_and_mps_identical_tokens": true,
+    "generation_cache_modes_identical_on_eight_trained_controls": true,
+    "evaluation_preserved_in_memory_weights": true,
+    "training_repeat_max_epoch_loss_difference": 6.5828191823102955e-06,
+    "repeat_control_generations_identical_to_first_attempt": true
+  },
+  "storage": {
+    "trained_weights_persisted": false,
+    "reason": "ENOSPC during first checkpoint write; raw training and probe evidence retained. Identical run repeated from base and evaluated in memory.",
+    "details": "checkpoint-write-failure.json",
+    "old_results_deleted": false
+  },
+  "interpretation_pl": [
+    "Przy tych samych ośmiu przykładach i 50 aktualizacjach większy model nie zwiększył liczby pełnych zaliczeń nowych wariantów: oba modele osiągnęły 1/18.",
+    "Model 124M poprawnie odtwarza 8/8 znanych przykładów, ale powtarza stare liczby i oznaczenia w nowych zadaniach.",
+    "Pojawiło się częściowe trafienie w wynik 26 dla parafrazy zadania o równoległoboku, ale uzasadnienie było niepoprawne i nie spełniało kryterium pełnego zaliczenia.",
+    "To mała diagnostyka jednego ziarna przy ustalonym budżecie, nie dowód braku korzyści ze skalowania w ogólności. Różnią się także architektura i przebieg pretreningu.",
+    "Nie używano pytania o kwadraturę i nie dobierano parametrów po wynikach transferu. Oceny są przeglądem asystenta, nie niezależną oceną człowieka."
+  ],
+  "result_hashes": {
+    "before_raw": "eec1b7b9fbc2a38de3521d7e9b1f6e36bfdd75d8938c3475c1969416fd46c958",
+    "after_raw": "4a83f3f4abbc4f75a18bfa4b8d595213172e7a41d90a5755711fa61e53d8c7a0",
+    "before_review": "d428743ac52c425fdf76e91592e13abe6010ce5e13ba76eab8a5a3c92baa35ff",
+    "after_review": "546bd7decf1d24dfdb4fb72bda0c5c816f398c2a613bc7c8e73cfbb7a2fac74d"
+  }
+}

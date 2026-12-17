@@ -1,0 +1,37 @@
+{
+  "model": "EleutherAI/pythia-410m",
+  "revision": "9879c9b5f8bea9051dcb0e68dff21493d67e9d4f",
+  "tokenizer_length": 50277,
+  "context_limit": 2048,
+  "format": "Question: {prompt}\\nAnswer: + space + completion + EOS",
+  "model_executed": false,
+  "splits": {
+    "train": {
+      "records": 5000,
+      "min_total_tokens": 65,
+      "median_total_tokens": 109.0,
+      "p95_total_tokens": 173,
+      "max_total_tokens": 233,
+      "total_supervised_tokens": 337614,
+      "over_context": 0
+    },
+    "validation": {
+      "records": 500,
+      "min_total_tokens": 65,
+      "median_total_tokens": 101.0,
+      "p95_total_tokens": 163,
+      "max_total_tokens": 167,
+      "total_supervised_tokens": 29154,
+      "over_context": 0
+    },
+    "test": {
+      "records": 500,
+      "min_total_tokens": 81,
+      "median_total_tokens": 108.0,
+      "p95_total_tokens": 163,
+      "max_total_tokens": 176,
+      "total_supervised_tokens": 31117,
+      "over_context": 0
+    }
+  }
+}

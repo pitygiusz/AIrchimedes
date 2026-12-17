@@ -1,0 +1,11 @@
+{
+  "optimizer_updates": 50,
+  "epochs": 25,
+  "weights_saved": false,
+  "before_results_sha256": "9f8471aa6da1a916ff134986867d19f7549af00e7fa3b8982ea04972e275812d",
+  "after_results_sha256": "8aa36743ebc75c24cb4fced520789397cf1b500a3a205d8bda04db80bb186bfd",
+  "after_model_state_sha256": "5064ede5765d38934e02b71124ee8418ea150a1a11b0e7de05afeed712da0f46",
+  "semantic_review_required": false,
+  "semantic_review_completed": true,
+  "semantic_summary_sha256": "60f835faf8263e4b16575abd95e1cbb2a58b6579fb89162d2e346c51a43c4e1c"
+}

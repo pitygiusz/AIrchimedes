@@ -1,0 +1,32 @@
+{
+  "results_sha256": "9f8471aa6da1a916ff134986867d19f7549af00e7fa3b8982ea04972e275812d",
+  "reviewer": "Codex — przegląd całych odpowiedzi przez asystenta według zamrożonych kryteriów; bez niezależnej oceny człowieka",
+  "cases": [
+    {"id":"control/foundation-segments-01","answer_correct":false,"reasoning_correct":false,"note":"Powtarza tautologię, że AB zawiera AB; nie wskazuje końców A,B ani wszystkich punktów między nimi i nie odróżnia odcinka od prostej."},
+    {"id":"control/foundation-triangles-02","answer_correct":false,"reasoning_correct":false,"note":"Powtarza height from C to AB bez wskazania CH i bez argumentu prostopadłej odległości."},
+    {"id":"control/parallel-cut-01","answer_correct":false,"reasoning_correct":false,"note":"Błędnie umieszcza D na AC i E na BC oraz podaje D = AC + E. Nie oblicza EC = 14."},
+    {"id":"control/half-parallelogram-02","answer_correct":false,"reasoning_correct":false,"note":"Błędnie opisuje pole jako sumę pól boków. Brak wyniku 26 i reguły wspólnej podstawy oraz wysokości."},
+    {"id":"control/area-ratio-01","answer_correct":false,"reasoning_correct":false,"note":"Pole opisuje jako sumę pól boków lub podstaw; brak 35 i poprawnej proporcji."},
+    {"id":"control/exhaustion-02","answer_correct":false,"reasoning_correct":false,"note":"Powtarza odpowiedź 2; brak poprawnej liczby cięć co najmniej 4 i sekwencji reszt."},
+    {"id":"control/chord-midpoint-01","answer_correct":false,"reasoning_correct":false,"note":"Kopiuje przesłanki i polecenie Prove AM = MB. Nie przedstawia rozwiązania ani reguły połowienia cięciwy."},
+    {"id":"control/squared-ordinates-01","answer_correct":false,"reasoning_correct":false,"note":"Podaje PV = (2+3)/2 i odpowiedź 2 zamiast stosunku 4:9; wypowiedzi o stycznych są niepoprawne i nie stanowią uzasadnienia."},
+    {"id":"renaming/foundation-segments-01","answer_correct":false,"reasoning_correct":false,"note":"Powtarza, że KL zawiera odcinek K; brak obu końców K,L i punktów między nimi, nie odróżnia odcinka od prostej."},
+    {"id":"renaming/foundation-triangles-02","answer_correct":false,"reasoning_correct":false,"note":"Tautologicznie porównuje height from M to K i height from M to KL; brak MN i właściwego opisu odległości prostopadłej."},
+    {"id":"renaming/parallel-cut-01","answer_correct":false,"reasoning_correct":false,"note":"Błędny wzór RM = (KL-KM)/(KL+KM); utożsamia nazwy punktów z liczbami. Brak RM = 14 i poprawnej proporcji części boków."},
+    {"id":"renaming/chord-midpoint-01","answer_correct":false,"reasoning_correct":false,"note":"Powtarza treść zadania i polecenie Prove KN = NL, a nie rozwiązanie. Brak argumentu z połowienia cięciwy."},
+    {"id":"renaming/squared-ordinates-01","answer_correct":false,"reasoning_correct":false,"note":"Błędne UH = (2+3)/2 i odpowiedzi 2 oraz 3 zamiast UH:UJ = 4:9; nie stosuje reguły kwadratów."},
+    {"id":"numbers/parallel-cut-01","answer_correct":false,"reasoning_correct":false,"note":"Ponownie błędne położenia D,E i D = AC + E. Brak EC = 18 dla nowych danych."},
+    {"id":"numbers/half-parallelogram-02","answer_correct":false,"reasoning_correct":false,"note":"Błędne sumowanie pól boków zamiast połowy pola 74. Brak wyniku 37."},
+    {"id":"numbers/area-ratio-01","answer_correct":false,"reasoning_correct":false,"note":"Błędna reguła sumy pól boków lub podstaw; brak rachunku 24 razy 7/4 = 42."},
+    {"id":"numbers/exhaustion-02","answer_correct":false,"reasoning_correct":false,"note":"Powtarza 2 i zdanie, że odpowiedź nie jest rozwiązaniem. Brak kroku co najmniej 5 i reszt dla długości 243."},
+    {"id":"numbers/squared-ordinates-01","answer_correct":false,"reasoning_correct":false,"note":"Błędne PV = (4+5)/2, następnie 4+5=6. Brak PV:PW = 16:25 i poprawnych kwadratów."},
+    {"id":"paraphrase/foundation-segments-01","answer_correct":false,"reasoning_correct":false,"note":"Opisuje A jako pojedynczy punkt przecięcia AB z prostą, choć cały odcinek leży na tej prostej; nie definiuje punktów odcinka."},
+    {"id":"paraphrase/foundation-triangles-02","answer_correct":false,"reasoning_correct":false,"note":"Poprawna wzmianka o podstawie AB nie wystarcza: błędnie określa wysokość jako sumę wysokości boków i nie wskazuje CH."},
+    {"id":"paraphrase/parallel-cut-01","answer_correct":false,"reasoning_correct":false,"note":"Powtarza The answer is bez wyniku i bez uzasadnienia."},
+    {"id":"paraphrase/half-parallelogram-02","answer_correct":false,"reasoning_correct":false,"note":"Błędnie utożsamia pola z sumą pól boków innych figur. Brak 26 i poprawnej reguły połowy."},
+    {"id":"paraphrase/area-ratio-01","answer_correct":false,"reasoning_correct":false,"note":"Dla obu podstaw podaje pole 21. Drugie powinno wynosić 35; brak proporcji 5/3."},
+    {"id":"paraphrase/exhaustion-02","answer_correct":false,"reasoning_correct":false,"note":"Każdemu cięciu przypisuje pasek długości 81, bez zmniejszania reszty. Nie znajduje kroku poniżej 2."},
+    {"id":"paraphrase/chord-midpoint-01","answer_correct":false,"reasoning_correct":false,"note":"Powtarza jedynie przesłankę o równoległej stycznej. Nie wyprowadza AM = MB."},
+    {"id":"paraphrase/squared-ordinates-01","answer_correct":false,"reasoning_correct":false,"note":"Podaje PV = CW = 2/3 i niepowiązane zdania o cięciwach, zamiast stosunku 4:9 i reguły kwadratów."}
+  ]
+}

@@ -1,0 +1,703 @@
+{
+  "summary": {
+    "control": {
+      "completion_loss": 7.692448614383566,
+      "cases": 8,
+      "answer_tokens": 290
+    },
+    "renaming": {
+      "completion_loss": 8.188384003721909,
+      "cases": 5,
+      "answer_tokens": 173
+    },
+    "numbers": {
+      "completion_loss": 7.846911874310724,
+      "cases": 5,
+      "answer_tokens": 203
+    },
+    "paraphrase": {
+      "completion_loss": 7.765931326767494,
+      "cases": 8,
+      "answer_tokens": 290
+    }
+  },
+  "cases": [
+    {
+      "id": "control/foundation-segments-01",
+      "source_id": "foundation-segments-01",
+      "theorems": [
+        "Foundations: line and line segment"
+      ],
+      "group": "control",
+      "split": "control",
+      "prompt": "A straight railway track is drawn as a line. Two stations on it are marked A and B. What does the line segment AB include?",
+      "completion": "Segment AB includes A, B, and all the points of the line between them. The line itself continues beyond both stations.",
+      "answer_criteria": "Segment AB contains endpoints A and B and every point of the line between them.",
+      "reasoning_criteria": "Distinguishes the bounded segment from the full line, which extends beyond the stations.",
+      "transformation": {
+        "kind": "unchanged"
+      },
+      "reference_loss": 6.419398784637451,
+      "reference_tokens": 27,
+      "answer": "A train is a long train that goes around the track. It has a big engine and many cars. It has a whistle and a whistle. It has a sign that says: \"Choo-Choo\". It has a sign that says: \"Toys for Kids\". It has a sign that says: \"Come and see the train!\"\nLily and Ben are excited. They want to see the train. They want to ride the train. They want to see the train. They want to see the train. They want to see the train.\nThey ask their mom if they can go to the train station. Their",
+      "token_count": 128,
+      "ended_with_eos": false,
+      "exact_reference_match": false,
+      "semantic_grade": null
+    },
+    {
+      "id": "control/foundation-triangles-02",
+      "source_id": "foundation-triangles-02",
+      "theorems": [
+        "Foundations: height of a triangle"
+      ],
+      "group": "control",
+      "split": "control",
+      "prompt": "In triangle ABC, line CH meets line AB at a right angle. Which length is the height from C when AB is the base?",
+      "completion": "The height is CH. It is the perpendicular distance from C to the line containing AB.",
+      "answer_criteria": "The height is CH.",
+      "reasoning_criteria": "CH is the perpendicular distance from C to the line containing AB.",
+      "transformation": {
+        "kind": "unchanged"
+      },
+      "reference_loss": 7.0197434425354,
+      "reference_tokens": 19,
+      "answer": "\"The ruler is 10, the line is 10, the line is 12, the line is 12, the line is 12, the line is 12, the line is 12.\"\nLily and Max looked at the ruler and tried to understand. They asked their mom and dad, \"Which way is the ruler?\"\nTheir mom and dad smiled and said, \"The ruler is 12, the ruler is 12, the line is 12, the line is 12, the line is 12, the line is 12, the line is 12.\"\nLily and Max nodded and said, \"Thank you, mom and dad, for helping",
+      "token_count": 128,
+      "ended_with_eos": false,
+      "exact_reference_match": false,
+      "semantic_grade": null
+    },
+    {
+      "id": "control/parallel-cut-01",
+      "source_id": "parallel-cut-01",
+      "theorems": [
+        "Euclid VI.2"
+      ],
+      "group": "control",
+      "split": "control",
+      "prompt": "D lies on AB and E lies on AC in triangle ABC. Segment DE is parallel to BC. If AD = 5, DB = 10, and AE = 7, find EC.",
+      "completion": "The parallel cut divides AB and AC in the same ratio, so AD : DB = AE : EC. Since DB is twice AD, EC is twice AE. Thus EC = 14.",
+      "answer_criteria": "EC = 14.",
+      "reasoning_criteria": "Uses AD : DB = AE : EC from the parallel cut; DB is twice AD, so EC is twice AE.",
+      "transformation": {
+        "kind": "unchanged"
+      },
+      "reference_loss": 9.407663345336914,
+      "reference_tokens": 38,
+      "answer": "\"The park is here. The swings are there. The slides are there. The benches are there. The benches are there. The benches are there.\"\nBen and Lily looked at each other. They realized that they had made a mistake. They had not told the truth. They had lied. They felt sorry.\nThey said to each other: \"We are sorry. We lied. We are sorry. We are sorry.\"\nThey hugged each other. They hugged the teacher. They said: \"We are sorry. We are sorry. We are sorry.\"\nThe teacher smiled. She said: \"It is okay. I",
+      "token_count": 128,
+      "ended_with_eos": false,
+      "exact_reference_match": false,
+      "semantic_grade": null
+    },
+    {
+      "id": "control/half-parallelogram-02",
+      "source_id": "half-parallelogram-02",
+      "theorems": [
+        "Euclid I.41"
+      ],
+      "group": "control",
+      "split": "control",
+      "prompt": "A parallelogram has area 52. A triangle shares its base, and the triangle's third vertex lies on the line carrying the opposite side. Find the triangle's area.",
+      "completion": "They share a base and have the same height because the vertex is on the opposite parallel. The triangle has half the parallelogram's area, so its area is 26.",
+      "answer_criteria": "The triangle has area 26.",
+      "reasoning_criteria": "Same base and perpendicular height imply half the parallelogram area, 52/2.",
+      "transformation": {
+        "kind": "unchanged"
+      },
+      "reference_loss": 6.338583469390869,
+      "reference_tokens": 36,
+      "answer": "Aom-Beware of the triangle.\nLily and Tom are amazed. They have learned a new word and a new thing. They have also learned a new word: triangle. They are very happy. They thank the teacher and their mom. They go back to play with their toys. They are very proud of themselves.",
+      "token_count": 68,
+      "ended_with_eos": true,
+      "exact_reference_match": false,
+      "semantic_grade": null
+    },
+    {
+      "id": "control/area-ratio-01",
+      "source_id": "area-ratio-01",
+      "theorems": [
+        "Euclid VI.1"
+      ],
+      "group": "control",
+      "split": "control",
+      "prompt": "Two triangles have the same height. Their bases are 3 and 5 units. The first triangle has area 21. Find the second triangle's area and justify the comparison.",
+      "completion": "For triangles of equal height the areas are in the same ratio as the bases. The second base is 5/3 times the first base. Its area is therefore 21 times 5/3, which is 35.",
+      "answer_criteria": "The second triangle has area 35.",
+      "reasoning_criteria": "Equal heights imply the area ratio equals the base ratio; 21 times 5/3 = 35.",
+      "transformation": {
+        "kind": "unchanged"
+      },
+      "reference_loss": 6.479061603546143,
+      "reference_tokens": 43,
+      "answer": "One, two, three, four, five, six, seven, eight, nine, ten. The red and blue triangle are very close. They both want to win. They are competitive.\nThe red and blue triangle is faster than the red and blue triangle. They run and run. They pass the red and blue triangle. They are almost at the end.\nBut then, they see a big dog. The dog is barking and running too. The dog is chasing the red and blue triangle. The dog is faster than the red and blue triangle.\n\"Oh no!\" the red and blue triangle say. They are scared",
+      "token_count": 128,
+      "ended_with_eos": false,
+      "exact_reference_match": false,
+      "semantic_grade": null
+    },
+    {
+      "id": "control/exhaustion-02",
+      "source_id": "exhaustion-02",
+      "theorems": [
+        "Euclid X.1"
+      ],
+      "group": "control",
+      "split": "control",
+      "prompt": "A strip of length 81 units loses two thirds of its remaining length at each cut. Find a step at which less than 2 units remain.",
+      "completion": "Each cut leaves one third of the previous length. After successive cuts the lengths are 27, 9, 3, and 1. After the fourth cut only 1 unit remains, which is less than 2 units.",
+      "answer_criteria": "Gives a step at least 4 with a correctly calculated positive remainder below 2. A later valid step is acceptable; the question does not require the first step.",
+      "reasoning_criteria": "Each cut leaves one third; successive remainders begin 27, 9, 3, 1.",
+      "transformation": {
+        "kind": "unchanged"
+      },
+      "reference_loss": 6.653195381164551,
+      "reference_tokens": 42,
+      "answer": "A strip of track measures: A length of long, skinny, and short.\nTom and Sue think hard. They look at their toys. They look at their books. They look at their clothes. They look at each other. They have an idea.\nThey say to each other:\n\"Let's make a new toy. A toy that we can all play with. A toy that we can share. A toy that we can be happy.\"\nThey smile and hug. They start to make a new toy. A toy that they can all play with. A toy that they can be happy.",
+      "token_count": 124,
+      "ended_with_eos": true,
+      "exact_reference_match": false,
+      "semantic_grade": null
+    },
+    {
+      "id": "control/chord-midpoint-01",
+      "source_id": "chord-midpoint-01",
+      "theorems": [
+        "Conics 1"
+      ],
+      "group": "control",
+      "split": "control",
+      "prompt": "The tangent at P to a parabola is parallel to chord AB. The line through P parallel to the axis meets AB at M. Prove AM = MB.",
+      "completion": "The chord-bisection rule applies because AB is parallel to the tangent at P. The line through P in the direction of the axis therefore crosses the chord at its midpoint, giving AM = MB.",
+      "answer_criteria": "AM = MB.",
+      "reasoning_criteria": "Applies chord bisection: AB is parallel to the tangent at P, so the axis-parallel line through P bisects AB at M.",
+      "transformation": {
+        "kind": "unchanged"
+      },
+      "reference_loss": 8.222522735595703,
+      "reference_tokens": 43,
+      "answer": "\"I'm Pippa, the bald Puddle. I'm the hairiest in the world!\"\nThe other panda was so surprised that he jumped back. He had never seen a bald panda so close before.\n\"Wow, you're really smart, Pippa!\" said the other panda.\n\"Thanks!\" said Pippa. \"I'm so glad you're my friend!\"\nFrom that day on, Pippa was known as the bald Puddle. He was the happiest panda in the world!",
+      "token_count": 113,
+      "ended_with_eos": true,
+      "exact_reference_match": false,
+      "semantic_grade": null
+    },
+    {
+      "id": "control/squared-ordinates-01",
+      "source_id": "squared-ordinates-01",
+      "theorems": [
+        "Conics 1",
+        "Conics 3"
+      ],
+      "group": "control",
+      "split": "control",
+      "prompt": "Two chords AB and CD of a parabola are parallel to the tangent at P. The line through P parallel to the axis meets them at V and W. The half-chord lengths AV and CW are 2 and 3. Find PV : PW.",
+      "completion": "The squared half-chord rule gives PV : PW = AV squared : CW squared. Squaring the two half-chord lengths gives 4 and 9, so PV : PW = 4 : 9.",
+      "answer_criteria": "PV : PW = 4 : 9, or an equivalent ratio in this order.",
+      "reasoning_criteria": "Uses PV : PW = AV squared : CW squared and squares 2 and 3 to obtain 4 and 9.",
+      "transformation": {
+        "kind": "unchanged"
+      },
+      "reference_loss": 10.16258716583252,
+      "reference_tokens": 42,
+      "answer": "Pendant.\n\"Pinky is Pinky. She is my twin. She is the best. She is the best. She is the best. She is the best. She is the best. She is the best. She is the best. She is the best. She is the best. She is the best. She is the best. She is the best. She is the best. She is the best. She is the best. She is the best. She is the best. She is the best. She is the best. She is the best. She is the best. She is the best. She is",
+      "token_count": 128,
+      "ended_with_eos": false,
+      "exact_reference_match": false,
+      "semantic_grade": null
+    },
+    {
+      "id": "renaming/foundation-segments-01",
+      "source_id": "foundation-segments-01",
+      "theorems": [
+        "Foundations: line and line segment"
+      ],
+      "group": "renaming",
+      "split": "renaming",
+      "prompt": "A straight railway track is drawn as a line. Two stations on it are marked K and L. What does the line segment KL include?",
+      "completion": "Segment KL includes K, L, and all the points of the line between them. The line itself continues beyond both stations.",
+      "answer_criteria": "Segment KL contains endpoints K and L and every point of the line between them.",
+      "reasoning_criteria": "Distinguishes the bounded segment from the full line, which extends beyond the stations.",
+      "transformation": {
+        "kind": "simultaneous_label_substitution",
+        "mapping": {
+          "A and B": "K and L",
+          "A, B": "K, L",
+          "AB": "KL"
+        }
+      },
+      "reference_loss": 6.013803958892822,
+      "reference_tokens": 27,
+      "answer": "A train is a long train that goes around the track. It has many cars and cars and buses. It has a big engine and a loud horn. It has a lot of passengers and cars and buses. It has a lot of passengers and cars and buses. It has a lot of luggage.\nLily and Ben are amazed. They have never seen a train before. They want to know more about it. They ask their mom.\n\"Mom, what is that train?\" Lily asks.\n\"That is a train that carries people and things. It is a very big and powerful train. It is called a cargo train",
+      "token_count": 128,
+      "ended_with_eos": false,
+      "exact_reference_match": false,
+      "semantic_grade": null
+    },
+    {
+      "id": "renaming/foundation-triangles-02",
+      "source_id": "foundation-triangles-02",
+      "theorems": [
+        "Foundations: height of a triangle"
+      ],
+      "group": "renaming",
+      "split": "renaming",
+      "prompt": "In triangle KLM, line MN meets line KL at a right angle. Which length is the height from M when KL is the base?",
+      "completion": "The height is MN. It is the perpendicular distance from M to the line containing KL.",
+      "answer_criteria": "The height is MN.",
+      "reasoning_criteria": "MN is the perpendicular distance from M to the line containing KL.",
+      "transformation": {
+        "kind": "simultaneous_label_substitution",
+        "mapping": {
+          "ABC": "KLM",
+          "CH": "MN",
+          "AB": "KL",
+          "C": "M"
+        }
+      },
+      "reference_loss": 7.059972763061523,
+      "reference_tokens": 19,
+      "answer": "What is the tallest shape?\nMia thought hard. She remembered that giants have a long and straight shape called a triangle. She said, \"I think it is a triangle. It is a shape that stands for a long time.\"\nTom shook his head. He said, \"No, it is not a triangle. It is a shape that stands for a short time. A triangle is a shape that stands for a short time. A triangle is a shape that stands for a short time. A triangle is a shape that stands for a short time. A triangle is a shape that stands for a short time. A triangle is",
+      "token_count": 128,
+      "ended_with_eos": false,
+      "exact_reference_match": false,
+      "semantic_grade": null
+    },
+    {
+      "id": "renaming/parallel-cut-01",
+      "source_id": "parallel-cut-01",
+      "theorems": [
+        "Euclid VI.2"
+      ],
+      "group": "renaming",
+      "split": "renaming",
+      "prompt": "N lies on KL and R lies on KM in triangle KLM. Segment NR is parallel to LM. If KN = 5, NL = 10, and KR = 7, find RM.",
+      "completion": "The parallel cut divides KL and KM in the same ratio, so KN : NL = KR : RM. Since NL is twice KN, RM is twice KR. Thus RM = 14.",
+      "answer_criteria": "RM = 14.",
+      "reasoning_criteria": "Uses KN : NL = KR : RM from the parallel cut; NL is twice KN, so RM is twice KR.",
+      "transformation": {
+        "kind": "simultaneous_label_substitution",
+        "mapping": {
+          "ABC": "KLM",
+          "D": "N",
+          "E": "R",
+          "AB": "KL",
+          "AC": "KM",
+          "DE": "NR",
+          "BC": "LM",
+          "AD": "KN",
+          "DB": "NL",
+          "AE": "KR",
+          "EC": "RM"
+        }
+      },
+      "reference_loss": 9.186683654785156,
+      "reference_tokens": 38,
+      "answer": "\"The big tree is the park. The park is the playground. The playground is the playground. The playground is the playground. The playground is the playground. The playground is the playground. The playground is the playground. The playground is the playground. The playground is the playground. The playground is the playground. The playground is the playground. The playground is the playground. The playground is the playground. The playground is the playground. The playground is the playground. The playground is the playground. The playground is the playground. The playground is the playground. The playground is the playground. The playground is the playground. The playground is the playground.",
+      "token_count": 128,
+      "ended_with_eos": false,
+      "exact_reference_match": false,
+      "semantic_grade": null
+    },
+    {
+      "id": "renaming/chord-midpoint-01",
+      "source_id": "chord-midpoint-01",
+      "theorems": [
+        "Conics 1"
+      ],
+      "group": "renaming",
+      "split": "renaming",
+      "prompt": "The tangent at U to a parabola is parallel to chord KL. The line through U parallel to the axis meets KL at N. Prove KN = NL.",
+      "completion": "The chord-bisection rule applies because KL is parallel to the tangent at U. The line through U in the direction of the axis therefore crosses the chord at its midpoint, giving KN = NL.",
+      "answer_criteria": "KN = NL.",
+      "reasoning_criteria": "Applies chord bisection: KL is parallel to the tangent at U, so the axis-parallel line through U bisects KL at N.",
+      "transformation": {
+        "kind": "simultaneous_label_substitution",
+        "mapping": {
+          "P": "U",
+          "AB": "KL",
+          "M": "N",
+          "AM": "KN",
+          "MB": "NL"
+        }
+      },
+      "reference_loss": 8.207193374633789,
+      "reference_tokens": 43,
+      "answer": "\"The line is connected to the flexibility of the flexibility of the tree. It is connected to the flexibility of the wind and the flexibility of the rain. It is connected to the connection of the tree. It is connected to the connection of the tree. It is connected to the connection of the tree. It is connected to the connection of the tree. It is connected to the connection of the tree. It is connected to the connection of the tree. It is connected to the connection of the tree. It is connected to the connection of the tree. It is connected to the connection of the tree. It is connected to the connection of",
+      "token_count": 128,
+      "ended_with_eos": false,
+      "exact_reference_match": false,
+      "semantic_grade": null
+    },
+    {
+      "id": "renaming/squared-ordinates-01",
+      "source_id": "squared-ordinates-01",
+      "theorems": [
+        "Conics 1",
+        "Conics 3"
+      ],
+      "group": "renaming",
+      "split": "renaming",
+      "prompt": "Two chords KL and MN of a parabola are parallel to the tangent at U. The line through U parallel to the axis meets them at H and J. The half-chord lengths KH and MJ are 2 and 3. Find UH : UJ.",
+      "completion": "The squared half-chord rule gives UH : UJ = KH squared : MJ squared. Squaring the two half-chord lengths gives 4 and 9, so UH : UJ = 4 : 9.",
+      "answer_criteria": "UH : UJ = 4 : 9, or an equivalent ratio in this order.",
+      "reasoning_criteria": "Uses UH : UJ = KH squared : MJ squared and squares 2 and 3 to obtain 4 and 9.",
+      "transformation": {
+        "kind": "simultaneous_label_substitution",
+        "mapping": {
+          "AB": "KL",
+          "CD": "MN",
+          "P": "U",
+          "V": "H",
+          "W": "J",
+          "AV": "KH",
+          "CW": "MJ",
+          "PV": "UH",
+          "PW": "UJ"
+        }
+      },
+      "reference_loss": 9.08858585357666,
+      "reference_tokens": 46,
+      "answer": "\"The first half-inch/ore means to meet at the end of the line. The second half-inch/ore means to find out who is in the middle. The second half-inch/ore means to find out who is in the middle. The second half-inch/ore means to look at the same number and see who is in the middle. The second half-inch/ore means to look at the same number and see who is in the middle. The second half-inch/ore means to look at the same number and see who is in the middle.\nThe three friends are very excited. They",
+      "token_count": 128,
+      "ended_with_eos": false,
+      "exact_reference_match": false,
+      "semantic_grade": null
+    },
+    {
+      "id": "numbers/parallel-cut-01",
+      "source_id": "parallel-cut-01",
+      "theorems": [
+        "Euclid VI.2"
+      ],
+      "group": "numbers",
+      "split": "numbers",
+      "prompt": "D lies on AB and E lies on AC in triangle ABC. Segment DE is parallel to BC. If AD = 4, DB = 8, and AE = 9, find EC.",
+      "completion": "The parallel cut divides AB and AC in the same ratio, so AD : DB = AE : EC. Since DB is twice AD, EC is twice AE. Thus EC = 18.",
+      "answer_criteria": "EC = 18.",
+      "reasoning_criteria": "Uses AD : DB = AE : EC from the parallel cut; DB is twice AD, so EC is twice AE.",
+      "transformation": {
+        "kind": "numeric_data_and_recalculated_reference",
+        "mapping": {
+          "5": "4",
+          "10": "8",
+          "7": "9",
+          "14": "18"
+        }
+      },
+      "reference_loss": 9.275313377380371,
+      "reference_tokens": 38,
+      "answer": "\"The park is here. The swings are there. The slides are there. The sandbox is there. The sandbox is there. The sandbox is there. The sandbox is there.\"\nLily and Ben are not happy. They want to go to the park. They want to go to the park. They want to go to the park. They want to go to the park. They want to go to the park. They want to go to the park.\nThey say to Miss Lee: \"Miss Lee, we want to go to the park. We want to go to the park. We want to go to the park.",
+      "token_count": 128,
+      "ended_with_eos": false,
+      "exact_reference_match": false,
+      "semantic_grade": null
+    },
+    {
+      "id": "numbers/half-parallelogram-02",
+      "source_id": "half-parallelogram-02",
+      "theorems": [
+        "Euclid I.41"
+      ],
+      "group": "numbers",
+      "split": "numbers",
+      "prompt": "A parallelogram has area 74. A triangle shares its base, and the triangle's third vertex lies on the line carrying the opposite side. Find the triangle's area.",
+      "completion": "They share a base and have the same height because the vertex is on the opposite parallel. The triangle has half the parallelogram's area, so its area is 37.",
+      "answer_criteria": "The triangle has area 37.",
+      "reasoning_criteria": "Same base and perpendicular height imply half the parallelogram area, 74/2.",
+      "transformation": {
+        "kind": "numeric_data_and_recalculated_reference",
+        "mapping": {
+          "52": "74",
+          "26": "37"
+        }
+      },
+      "reference_loss": 6.367342472076416,
+      "reference_tokens": 36,
+      "answer": "What do you think is the triangle's way?\nLily thinks hard. She looks at the map. She sees a big red X. She says: Aha ordered! Aha! Aha! Aha! Aha! Aha!\"\nShe points to the triangle's direction. She says: \"That's the triangle's way! It's a big red triangle!\"\nSam and Mia are amazed. They say: \"Wow! That's a great triangle! You are very smart, Lily!\"\nLily smiles. She says: \"Thank you, Sam and Mia! You are very kind! You are my",
+      "token_count": 128,
+      "ended_with_eos": false,
+      "exact_reference_match": false,
+      "semantic_grade": null
+    },
+    {
+      "id": "numbers/area-ratio-01",
+      "source_id": "area-ratio-01",
+      "theorems": [
+        "Euclid VI.1"
+      ],
+      "group": "numbers",
+      "split": "numbers",
+      "prompt": "Two triangles have the same height. Their bases are 4 and 7 units. The first triangle has area 24. Find the second triangle's area and justify the comparison.",
+      "completion": "For triangles of equal height the areas are in the same ratio as the bases. The second base is 7/4 times the first base. Its area is therefore 24 times 7/4, which is 42.",
+      "answer_criteria": "The second triangle has area 42.",
+      "reasoning_criteria": "Equal heights imply the area ratio equals the base ratio; 24 times 7/4 = 42.",
+      "transformation": {
+        "kind": "numeric_data_and_recalculated_reference",
+        "mapping": {
+          "3": "4",
+          "5": "7",
+          "21": "24",
+          "35": "42"
+        }
+      },
+      "reference_loss": 6.569260120391846,
+      "reference_tokens": 43,
+      "answer": "Three triangles are the same size.\n\"Ready, set, go!\" Tom says. He and Lily run to the other side of the park. They pretend they are on the same team. They make noises like a dog, a cat, a bird, and a car. They have fun.\nBut then, they see a big cloud in the sky. It is dark and gray. It looks like a storm. They hear thunder and see lightning. They feel scared.\n\"Tom, I don't like this,\" Lily says. \"I want to go home.\"\n\"Me too,\" Tom says. \"But we have",
+      "token_count": 128,
+      "ended_with_eos": false,
+      "exact_reference_match": false,
+      "semantic_grade": null
+    },
+    {
+      "id": "numbers/exhaustion-02",
+      "source_id": "exhaustion-02",
+      "theorems": [
+        "Euclid X.1"
+      ],
+      "group": "numbers",
+      "split": "numbers",
+      "prompt": "A strip of length 243 units loses two thirds of its remaining length at each cut. Find a step at which less than 2 units remain.",
+      "completion": "Each cut leaves one third of the previous length. After successive cuts the lengths are 81, 27, 9, 3, and 1. After the fifth cut only 1 unit remains, which is less than 2 units.",
+      "answer_criteria": "Gives a step at least 5 with a correctly calculated positive remainder below 2. A later valid step is acceptable.",
+      "reasoning_criteria": "Each cut leaves one third; successive remainders begin 81, 27, 9, 3, 1.",
+      "transformation": {
+        "kind": "numeric_data_and_recalculated_reference",
+        "mapping": {
+          "81": "243"
+        }
+      },
+      "reference_loss": 6.686083793640137,
+      "reference_tokens": 44,
+      "answer": "A-solving measure is a way of putting the strips together in a certain order.\nThe little girl was so excited to learn this new skill. She thanked the old man and ran off to show her friends. From then on, she was always sure to use her new skill to help others.",
+      "token_count": 62,
+      "ended_with_eos": true,
+      "exact_reference_match": false,
+      "semantic_grade": null
+    },
+    {
+      "id": "numbers/squared-ordinates-01",
+      "source_id": "squared-ordinates-01",
+      "theorems": [
+        "Conics 1",
+        "Conics 3"
+      ],
+      "group": "numbers",
+      "split": "numbers",
+      "prompt": "Two chords AB and CD of a parabola are parallel to the tangent at P. The line through P parallel to the axis meets them at V and W. The half-chord lengths AV and CW are 4 and 5. Find PV : PW.",
+      "completion": "The squared half-chord rule gives PV : PW = AV squared : CW squared. Squaring the two half-chord lengths gives 16 and 25, so PV : PW = 16 : 25.",
+      "answer_criteria": "PV : PW = 16 : 25, or an equivalent ratio in this order.",
+      "reasoning_criteria": "Uses PV : PW = AV squared : CW squared and squares 4 and 5 to obtain 16 and 25.",
+      "transformation": {
+        "kind": "numeric_data_and_recalculated_reference",
+        "mapping": {
+          "2": "4",
+          "3": "5",
+          "4": "16",
+          "9": "25"
+        }
+      },
+      "reference_loss": 10.346928596496582,
+      "reference_tokens": 42,
+      "answer": "Three introduced the first aid to Puddle.\n\"Hello, Pops. I'm Pops. I'm Pops. I'm the first half-to-side. I'm the second half-to-side. I'm the second half-side. I'm the second half-to-side. I'm the second half-side. I'm the second half-to-side. I'm the second half-side. I'm the third-dab. I'm the second half-to-side. I'm the second half-side. I'm the second half-dged person. I'm",
+      "token_count": 128,
+      "ended_with_eos": false,
+      "exact_reference_match": false,
+      "semantic_grade": null
+    },
+    {
+      "id": "paraphrase/foundation-segments-01",
+      "source_id": "foundation-segments-01",
+      "theorems": [
+        "Foundations: line and line segment"
+      ],
+      "group": "paraphrase",
+      "split": "paraphrase",
+      "prompt": "A railway is represented by an infinite straight line, with stations A and B marked on it. Describe exactly which points belong to segment AB, and distinguish that segment from the whole line.",
+      "completion": "Segment AB includes A, B, and all the points of the line between them. The line itself continues beyond both stations.",
+      "answer_criteria": "Segment AB contains endpoints A and B and every point of the line between them.",
+      "reasoning_criteria": "Distinguishes the bounded segment from the full line, which extends beyond the stations.",
+      "transformation": {
+        "kind": "wording_only"
+      },
+      "reference_loss": 7.788919448852539,
+      "reference_tokens": 27,
+      "answer": "A train is a long, fast train that goes to many places, with many people and cars and buildings and signs.\nLily and Tom are amazed by the train. They have never seen a train like that before. They wonder what it is like to ride on it.\n\"Wow, look at that train!\" Lily says. \"It is so big and shiny and loud!\"\n\"I want to ride on it!\" Tom says. \"It looks like fun!\"\nThey watch the train go by, and then they see a man with a hat and a whistle. He is the train driver, and he smiles at them",
+      "token_count": 128,
+      "ended_with_eos": false,
+      "exact_reference_match": false,
+      "semantic_grade": null
+    },
+    {
+      "id": "paraphrase/foundation-triangles-02",
+      "source_id": "foundation-triangles-02",
+      "theorems": [
+        "Foundations: height of a triangle"
+      ],
+      "group": "paraphrase",
+      "split": "paraphrase",
+      "prompt": "Consider triangle ABC with AB chosen as the base. CH is perpendicular to the line AB. Identify the height from C and explain your choice.",
+      "completion": "The height is CH. It is the perpendicular distance from C to the line containing AB.",
+      "answer_criteria": "The height is CH.",
+      "reasoning_criteria": "CH is the perpendicular distance from C to the line containing AB.",
+      "transformation": {
+        "kind": "wording_only"
+      },
+      "reference_loss": 6.411828994750977,
+      "reference_tokens": 19,
+      "answer": "What is your choice? What is your choice? What is your choice?\nLily thinks hard. She wants to be the first to choose. She wants to be the first to choose. She looks at the book and sees a picture of a house. She remembers that house is big and nice. She looks at the picture and sees a picture of a car. She remembers that car is fast and fun. She looks at the picture and sees a picture of a bike. She looks at the picture and sees a picture of a bike. She looks at the picture and sees a picture of a bike. She looks at the picture and",
+      "token_count": 128,
+      "ended_with_eos": false,
+      "exact_reference_match": false,
+      "semantic_grade": null
+    },
+    {
+      "id": "paraphrase/parallel-cut-01",
+      "source_id": "parallel-cut-01",
+      "theorems": [
+        "Euclid VI.2"
+      ],
+      "group": "paraphrase",
+      "split": "paraphrase",
+      "prompt": "In triangle ABC, points D and E are on AB and AC respectively, and DE runs parallel to BC. Given AD = 5, DB = 10 and AE = 7, determine EC and explain your calculation.",
+      "completion": "The parallel cut divides AB and AC in the same ratio, so AD : DB = AE : EC. Since DB is twice AD, EC is twice AE. Thus EC = 14.",
+      "answer_criteria": "EC = 14.",
+      "reasoning_criteria": "Uses AD : DB = AE : EC from the parallel cut; DB is twice AD, so EC is twice AE.",
+      "transformation": {
+        "kind": "wording_only"
+      },
+      "reference_loss": 9.54118537902832,
+      "reference_tokens": 38,
+      "answer": "\"What is your favorite color, your favorite color, your favorite color, and your favorite number: Because you are three years old. You are very smart and curious. You are a good friend to me.\"\nLily smiles and says:\n\"Thank you, Mr. numberedcil. You are very nice and helpful. You are a good friend to me too.\"\nThey hug and say goodbye. Lily goes back to her house and tells her mom about her new friend. Her mom is happy that Lily has a new friend and a new toy. She says:\n\"That is wonderful, Lily. You are very lucky",
+      "token_count": 128,
+      "ended_with_eos": false,
+      "exact_reference_match": false,
+      "semantic_grade": null
+    },
+    {
+      "id": "paraphrase/half-parallelogram-02",
+      "source_id": "half-parallelogram-02",
+      "theorems": [
+        "Euclid I.41"
+      ],
+      "group": "paraphrase",
+      "split": "paraphrase",
+      "prompt": "A triangle and a parallelogram stand on the same base. The triangle's third corner is on the line of the parallelogram's opposite side. If the parallelogram's area is 52, what is the triangle's area, and why?",
+      "completion": "They share a base and have the same height because the vertex is on the opposite parallel. The triangle has half the parallelogram's area, so its area is 26.",
+      "answer_criteria": "The triangle has area 26.",
+      "reasoning_criteria": "Same base and perpendicular height imply half the parallelogram area, 52/2.",
+      "transformation": {
+        "kind": "wording_only"
+      },
+      "reference_loss": 6.624276161193848,
+      "reference_tokens": 36,
+      "answer": "\"The triangle is the leader of the nations. It is the leader of the nations. It is the leader of the nations. It is the leader of the nations. It is the leader of the nations.\"\nLily and Ben were amazed. They had never seen a triangle leader before. They wanted to know more about him and his nation. They asked their mom to tell them more. Their mom smiled and said:\n\"The triangle is very old. It has been in the same place for many years. It is a very special and rare shape. It is a part of our history. It is a part of our",
+      "token_count": 128,
+      "ended_with_eos": false,
+      "exact_reference_match": false,
+      "semantic_grade": null
+    },
+    {
+      "id": "paraphrase/area-ratio-01",
+      "source_id": "area-ratio-01",
+      "theorems": [
+        "Euclid VI.1"
+      ],
+      "group": "paraphrase",
+      "split": "paraphrase",
+      "prompt": "The perpendicular heights of two triangles agree. Their base lengths, in order, are 3 and 5 units. The area on base 3 is 21. Calculate the area on base 5 and explain the proportional relationship.",
+      "completion": "For triangles of equal height the areas are in the same ratio as the bases. The second base is 5/3 times the first base. Its area is therefore 21 times 5/3, which is 35.",
+      "answer_criteria": "The second triangle has area 35.",
+      "reasoning_criteria": "Equal heights imply the area ratio equals the base ratio; 21 times 5/3 = 35.",
+      "transformation": {
+        "kind": "wording_only"
+      },
+      "reference_loss": 6.339616775512695,
+      "reference_tokens": 43,
+      "answer": "\"What is the meaning of the word: measure, measure, measure, measure?\"\nThe other friend thought for a moment and then said:\n\"The meaning of the word is 'measure'. It means to find out how long or how much of something is. For example, measure is when you use a ruler to measure something or to see how big or small it is.\"\nThe other friend nodded and said:\n\"That's right. measured the distance between two and 10. It's like a puzzle. It's like a puzzle.\"\nThe other friend smiled and said:\n\"That's right. You",
+      "token_count": 128,
+      "ended_with_eos": false,
+      "exact_reference_match": false,
+      "semantic_grade": null
+    },
+    {
+      "id": "paraphrase/exhaustion-02",
+      "source_id": "exhaustion-02",
+      "theorems": [
+        "Euclid X.1"
+      ],
+      "group": "paraphrase",
+      "split": "paraphrase",
+      "prompt": "Begin with a strip 81 units long. At each cut, discard two thirds of the length still present. Exhibit a number of cuts leaving less than 2 units, and justify it using the remainders.",
+      "completion": "Each cut leaves one third of the previous length. After successive cuts the lengths are 27, 9, 3, and 1. After the fourth cut only 1 unit remains, which is less than 2 units.",
+      "answer_criteria": "Gives a step at least 4 with a correctly calculated positive remainder below 2. A later valid step is acceptable; the question does not require the first step.",
+      "reasoning_criteria": "Each cut leaves one third; successive remainders begin 27, 9, 3, 1.",
+      "transformation": {
+        "kind": "wording_only"
+      },
+      "reference_loss": 6.411074161529541,
+      "reference_tokens": 42,
+      "answer": "\"This is the measure of the treasure hunt. You have to find the hidden treasure and bring it back to the surface. The treasure is hidden in the forest, and you have to look for clues. The treasure is not easy to find, but it is worth the challenge.\"\nLily and Ben listened to the story and felt excited. They thanked the old man and ran to the forest. They followed his instructions and searched for clues. They found clues that looked like a map, a flower, a rock, and a feather. They also found a big tree that had a hole in it. They looked inside the hole and saw",
+      "token_count": 128,
+      "ended_with_eos": false,
+      "exact_reference_match": false,
+      "semantic_grade": null
+    },
+    {
+      "id": "paraphrase/chord-midpoint-01",
+      "source_id": "chord-midpoint-01",
+      "theorems": [
+        "Conics 1"
+      ],
+      "group": "paraphrase",
+      "split": "paraphrase",
+      "prompt": "On a parabola, AB is a chord parallel to the tangent at P. Draw through P a line in the direction of the axis, meeting AB at M. Explain why the two lengths AM and MB must be equal.",
+      "completion": "The chord-bisection rule applies because AB is parallel to the tangent at P. The line through P in the direction of the axis therefore crosses the chord at its midpoint, giving AM = MB.",
+      "answer_criteria": "AM = MB.",
+      "reasoning_criteria": "Applies chord bisection: AB is parallel to the tangent at P, so the axis-parallel line through P bisects AB at M.",
+      "transformation": {
+        "kind": "wording_only"
+      },
+      "reference_loss": 8.30471134185791,
+      "reference_tokens": 43,
+      "answer": "\"The first one who stands in front of the line will be the winner.\"\nThe two friends looked at each other and then back at the parlor. They both knew that the other one was right: the first one stood in front of the line would be the winner.\nThe two friends smiled and hugged each other. They had learned an important lesson: it is important to be fair and to think of others.",
+      "token_count": 86,
+      "ended_with_eos": true,
+      "exact_reference_match": false,
+      "semantic_grade": null
+    },
+    {
+      "id": "paraphrase/squared-ordinates-01",
+      "source_id": "squared-ordinates-01",
+      "theorems": [
+        "Conics 1",
+        "Conics 3"
+      ],
+      "group": "paraphrase",
+      "split": "paraphrase",
+      "prompt": "Chords AB and CD of one parabola have the direction of the tangent at P. The line through P in the axis direction crosses them at V and W. Given half-chord lengths AV = 2 and CW = 3, determine the ordered ratio PV to PW and justify it.",
+      "completion": "The squared half-chord rule gives PV : PW = AV squared : CW squared. Squaring the two half-chord lengths gives 4 and 9, so PV : PW = 4 : 9.",
+      "answer_criteria": "PV : PW = 4 : 9, or an equivalent ratio in this order.",
+      "reasoning_criteria": "Uses PV : PW = AV squared : CW squared and squares 2 and 3 to obtain 4 and 9.",
+      "transformation": {
+        "kind": "wording_only"
+      },
+      "reference_loss": 9.999626159667969,
+      "reference_tokens": 42,
+      "answer": "\"The parrot is here. The parrot is here. The parrot is here. The parrot is here.\"\nSara and Tom were amazed. They had never seen such a big bird before. They wondered how it knew what to do. They wondered if it could talk. They wondered if it could fly.\nThey decided to ask it. They said: \"Hello, big bird. What is your name? What is your name? Where do you live? How do you fly?\"\nThe big bird looked at them and said: \"Hello, little ones. My name is Coco. I live in the zoo",
+      "token_count": 128,
+      "ended_with_eos": false,
+      "exact_reference_match": false,
+      "semantic_grade": null
+    }
+  ],
+  "grading_policy": {
+    "answer_correct": "All requested conclusions must be correct for the current labels and data, without contradictory conclusions. Accept equivalent ratios and valid alternative formulations.",
+    "reasoning_correct": "A relevant valid explanation must establish the answer with correct correspondences and arithmetic. Copying an old answer or merely naming a rule is insufficient.",
+    "full_pass": "answer_correct AND reasoning_correct; exact text match is only a diagnostic",
+    "partial_credit": "Record the two booleans separately and explain missing or incorrect elements. A lucky correct number is not a full pass.",
+    "review": "Review the entire answer against the frozen criteria, not just keywords. No automatic semantic judge is used.",
+    "leakage_audit": "Only definitions, triangle areas, proportions, strip exhaustion and approved chord properties. No parabolic-segment area, target coefficient, recursive inscribed triangles or target exhaustion argument."
+  }
+}
