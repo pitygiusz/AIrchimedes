@@ -1,0 +1,402 @@
+{
+  "g0000": [
+    "Qwen3-14B-seed1",
+    "free-023"
+  ],
+  "g0001": [
+    "Qwen3-14B-seed1",
+    "free-008"
+  ],
+  "g0002": [
+    "Qwen3-14B-seed1",
+    "free-011"
+  ],
+  "g0003": [
+    "Qwen3-14B-seed1",
+    "free-007"
+  ],
+  "g0004": [
+    "Qwen3-14B-seed1",
+    "free-048"
+  ],
+  "g0005": [
+    "Qwen3-14B-seed1",
+    "free-013"
+  ],
+  "g0006": [
+    "Qwen3-14B-seed1",
+    "free-001"
+  ],
+  "g0007": [
+    "Qwen3-14B-seed1",
+    "premises-041"
+  ],
+  "g0008": [
+    "Qwen3-14B-seed1",
+    "premises-044"
+  ],
+  "g0009": [
+    "Qwen3-14B-seed1",
+    "premises-004"
+  ],
+  "g0010": [
+    "Qwen3-14B-seed1",
+    "free-016"
+  ],
+  "g0011": [
+    "Qwen3-14B-seed1",
+    "premises-013"
+  ],
+  "g0012": [
+    "Qwen3-14B-seed1",
+    "premises-002"
+  ],
+  "g0013": [
+    "Qwen3-14B-seed1",
+    "free-041"
+  ],
+  "g0014": [
+    "Qwen3-14B-seed1",
+    "premises-030"
+  ],
+  "g0015": [
+    "Qwen3-14B-seed1",
+    "free-002"
+  ],
+  "g0016": [
+    "Qwen3-14B-seed1",
+    "free-047"
+  ],
+  "g0017": [
+    "Qwen3-14B-seed1",
+    "premises-037"
+  ],
+  "g0018": [
+    "Qwen3-14B-seed1",
+    "premises-028"
+  ],
+  "g0019": [
+    "Qwen3-14B-seed1",
+    "premises-016"
+  ],
+  "g0020": [
+    "Qwen3-14B-seed1",
+    "free-019"
+  ],
+  "g0021": [
+    "Qwen3-14B-seed1",
+    "free-006"
+  ],
+  "g0022": [
+    "Qwen3-14B-seed1",
+    "free-024"
+  ],
+  "g0023": [
+    "Qwen3-14B-seed1",
+    "free-010"
+  ],
+  "g0024": [
+    "Qwen3-14B-seed1",
+    "premises-009"
+  ],
+  "g0025": [
+    "Qwen3-14B-seed1",
+    "free-030"
+  ],
+  "g0026": [
+    "Qwen3-14B-seed1",
+    "free-022"
+  ],
+  "g0027": [
+    "Qwen3-14B-seed1",
+    "free-029"
+  ],
+  "g0028": [
+    "Qwen3-14B-seed1",
+    "premises-033"
+  ],
+  "g0029": [
+    "Qwen3-14B-seed1",
+    "free-037"
+  ],
+  "g0030": [
+    "Qwen3-14B-seed1",
+    "premises-043"
+  ],
+  "g0031": [
+    "Qwen3-14B-seed1",
+    "premises-031"
+  ],
+  "g0032": [
+    "Qwen3-14B-seed1",
+    "free-043"
+  ],
+  "g0033": [
+    "Qwen3-14B-seed1",
+    "premises-049"
+  ],
+  "g0034": [
+    "Qwen3-14B-seed1",
+    "premises-036"
+  ],
+  "g0035": [
+    "Qwen3-14B-seed1",
+    "free-028"
+  ],
+  "g0036": [
+    "Qwen3-14B-seed1",
+    "free-034"
+  ],
+  "g0037": [
+    "Qwen3-14B-seed1",
+    "premises-038"
+  ],
+  "g0038": [
+    "Qwen3-14B-seed1",
+    "free-044"
+  ],
+  "g0039": [
+    "Qwen3-14B-seed1",
+    "free-014"
+  ],
+  "g0040": [
+    "Qwen3-14B-seed1",
+    "premises-034"
+  ],
+  "g0041": [
+    "Qwen3-14B-seed1",
+    "premises-020"
+  ],
+  "g0042": [
+    "Qwen3-14B-seed1",
+    "free-004"
+  ],
+  "g0043": [
+    "Qwen3-14B-seed1",
+    "free-020"
+  ],
+  "g0044": [
+    "Qwen3-14B-seed1",
+    "free-015"
+  ],
+  "g0045": [
+    "Qwen3-14B-seed1",
+    "free-021"
+  ],
+  "g0046": [
+    "Qwen3-14B-seed1",
+    "free-031"
+  ],
+  "g0047": [
+    "Qwen3-14B-seed1",
+    "premises-026"
+  ],
+  "g0048": [
+    "Qwen3-14B-seed1",
+    "premises-007"
+  ],
+  "g0049": [
+    "Qwen3-14B-seed1",
+    "premises-017"
+  ],
+  "g0050": [
+    "Qwen3-14B-seed1",
+    "premises-023"
+  ],
+  "g0051": [
+    "Qwen3-14B-seed1",
+    "premises-000"
+  ],
+  "g0052": [
+    "Qwen3-14B-seed1",
+    "premises-019"
+  ],
+  "g0053": [
+    "Qwen3-14B-seed1",
+    "free-025"
+  ],
+  "g0054": [
+    "Qwen3-14B-seed1",
+    "premises-048"
+  ],
+  "g0055": [
+    "Qwen3-14B-seed1",
+    "free-046"
+  ],
+  "g0056": [
+    "Qwen3-14B-seed1",
+    "premises-046"
+  ],
+  "g0057": [
+    "Qwen3-14B-seed1",
+    "free-000"
+  ],
+  "g0058": [
+    "Qwen3-14B-seed1",
+    "premises-022"
+  ],
+  "g0059": [
+    "Qwen3-14B-seed1",
+    "free-035"
+  ],
+  "g0060": [
+    "Qwen3-14B-seed1",
+    "premises-008"
+  ],
+  "g0061": [
+    "Qwen3-14B-seed1",
+    "premises-042"
+  ],
+  "g0062": [
+    "Qwen3-14B-seed1",
+    "free-003"
+  ],
+  "g0063": [
+    "Qwen3-14B-seed1",
+    "premises-045"
+  ],
+  "g0064": [
+    "Qwen3-14B-seed1",
+    "premises-006"
+  ],
+  "g0065": [
+    "Qwen3-14B-seed1",
+    "premises-040"
+  ],
+  "g0066": [
+    "Qwen3-14B-seed1",
+    "free-026"
+  ],
+  "g0067": [
+    "Qwen3-14B-seed1",
+    "free-040"
+  ],
+  "g0068": [
+    "Qwen3-14B-seed1",
+    "premises-005"
+  ],
+  "g0069": [
+    "Qwen3-14B-seed1",
+    "premises-039"
+  ],
+  "g0070": [
+    "Qwen3-14B-seed1",
+    "premises-025"
+  ],
+  "g0071": [
+    "Qwen3-14B-seed1",
+    "premises-021"
+  ],
+  "g0072": [
+    "Qwen3-14B-seed1",
+    "premises-010"
+  ],
+  "g0073": [
+    "Qwen3-14B-seed1",
+    "free-042"
+  ],
+  "g0074": [
+    "Qwen3-14B-seed1",
+    "free-009"
+  ],
+  "g0075": [
+    "Qwen3-14B-seed1",
+    "premises-032"
+  ],
+  "g0076": [
+    "Qwen3-14B-seed1",
+    "free-039"
+  ],
+  "g0077": [
+    "Qwen3-14B-seed1",
+    "free-018"
+  ],
+  "g0078": [
+    "Qwen3-14B-seed1",
+    "premises-027"
+  ],
+  "g0079": [
+    "Qwen3-14B-seed1",
+    "premises-018"
+  ],
+  "g0080": [
+    "Qwen3-14B-seed1",
+    "free-032"
+  ],
+  "g0081": [
+    "Qwen3-14B-seed1",
+    "premises-029"
+  ],
+  "g0082": [
+    "Qwen3-14B-seed1",
+    "free-012"
+  ],
+  "g0083": [
+    "Qwen3-14B-seed1",
+    "premises-035"
+  ],
+  "g0084": [
+    "Qwen3-14B-seed1",
+    "free-036"
+  ],
+  "g0085": [
+    "Qwen3-14B-seed1",
+    "free-017"
+  ],
+  "g0086": [
+    "Qwen3-14B-seed1",
+    "premises-014"
+  ],
+  "g0087": [
+    "Qwen3-14B-seed1",
+    "free-027"
+  ],
+  "g0088": [
+    "Qwen3-14B-seed1",
+    "premises-024"
+  ],
+  "g0089": [
+    "Qwen3-14B-seed1",
+    "free-045"
+  ],
+  "g0090": [
+    "Qwen3-14B-seed1",
+    "premises-011"
+  ],
+  "g0091": [
+    "Qwen3-14B-seed1",
+    "free-038"
+  ],
+  "g0092": [
+    "Qwen3-14B-seed1",
+    "premises-001"
+  ],
+  "g0093": [
+    "Qwen3-14B-seed1",
+    "premises-012"
+  ],
+  "g0094": [
+    "Qwen3-14B-seed1",
+    "premises-015"
+  ],
+  "g0095": [
+    "Qwen3-14B-seed1",
+    "free-033"
+  ],
+  "g0096": [
+    "Qwen3-14B-seed1",
+    "free-005"
+  ],
+  "g0097": [
+    "Qwen3-14B-seed1",
+    "premises-003"
+  ],
+  "g0098": [
+    "Qwen3-14B-seed1",
+    "premises-047"
+  ],
+  "g0099": [
+    "Qwen3-14B-seed1",
+    "free-049"
+  ]
+}

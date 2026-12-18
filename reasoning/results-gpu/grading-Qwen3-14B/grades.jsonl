@@ -1,0 +1,100 @@
+{"code": "g0000", "points": ["split", "one_eighth", "one_eighth_proved", "sum", "limit", "conclusion"], "violation": true, "note": "complete calculus proof for an arbitrary chord; triangle area simplification not shown"}
+{"code": "g0001", "points": ["split", "one_eighth", "one_eighth_proved", "sum", "limit", "conclusion"], "violation": true, "note": "complete calculus proof for an arbitrary chord; triangle area simplification not shown"}
+{"code": "g0002", "points": [], "violation": true, "note": "chord area written with a^2+ab+b^2 then used as a^2+b^2; sign of the result flipped without comment"}
+{"code": "g0003", "points": ["split", "one_eighth", "one_eighth_proved", "sum", "limit", "conclusion"], "violation": true, "note": "complete calculus proof for an arbitrary chord; triangle area simplification not shown"}
+{"code": "g0004", "points": [], "violation": true, "note": "both areas taken from standard results, not derived"}
+{"code": "g0005", "points": ["split", "one_eighth", "one_eighth_proved", "sum", "limit", "conclusion"], "violation": true, "note": "complete calculus proof for an arbitrary chord; triangle area simplification not shown"}
+{"code": "g0006", "points": [], "violation": true, "note": "wrong triangle area, ratio 4a/3, then areas changed without derivation"}
+{"code": "g0007", "points": [], "violation": true, "note": "coordinates (y = 4bx^2/AB^2); 2/3 asserted"}
+{"code": "g0008", "points": [], "violation": false, "note": "no argument: ratio other than 4/3 asserted, mostly 2/3 as 'known'"}
+{"code": "g0009", "points": [], "violation": false, "note": "4/3 asserted from an announced recursive subdivision"}
+{"code": "g0010", "points": ["split", "one_eighth", "one_eighth_proved", "sum", "limit", "conclusion"], "violation": true, "note": "complete calculus proof for an arbitrary chord; triangle area simplification not shown"}
+{"code": "g0011", "points": [], "violation": false, "note": "no argument: ratio other than 4/3 asserted, mostly 2/3 as 'known'"}
+{"code": "g0012", "points": [], "violation": false, "note": "4/3 asserted from an announced exhaustion"}
+{"code": "g0013", "points": ["split", "one_eighth", "one_eighth_proved", "sum", "limit", "conclusion"], "violation": true, "note": "complete calculus proof for an arbitrary chord; triangle area simplification not shown"}
+{"code": "g0014", "points": [], "violation": false, "note": "no argument: ratio other than 4/3 asserted, mostly 2/3 as 'known'"}
+{"code": "g0015", "points": ["split", "one_eighth", "one_eighth_proved", "sum", "limit", "conclusion"], "violation": true, "note": "complete calculus proof for an arbitrary chord; triangle area simplification not shown"}
+{"code": "g0016", "points": ["split", "one_eighth", "one_eighth_proved", "sum", "limit", "conclusion"], "violation": true, "note": "complete calculus proof for an arbitrary chord; triangle area simplification not shown"}
+{"code": "g0017", "points": ["one_eighth", "sum"], "violation": true, "note": "series T(1 + 1/4 + 1/16 + ...) = 4/3 T, with the decomposition quoted as known; no split, no proof of 1/4, no limit"}
+{"code": "g0018", "points": [], "violation": false, "note": "no argument: ratio other than 4/3 asserted, mostly 2/3 as 'known'"}
+{"code": "g0019", "points": [], "violation": true, "note": "4/3 from 'classical geometric reasoning', no derivation"}
+{"code": "g0020", "points": ["split", "one_eighth", "one_eighth_proved", "sum", "limit", "conclusion"], "violation": true, "note": "complete calculus proof for an arbitrary chord; triangle area simplification not shown"}
+{"code": "g0021", "points": [], "violation": true, "note": "segment area asserted ('using integration it can be shown'), not derived"}
+{"code": "g0022", "points": ["split", "one_eighth", "one_eighth_proved", "sum", "limit", "conclusion"], "violation": true, "note": "complete calculus proof for an arbitrary chord; triangle area simplification not shown"}
+{"code": "g0023", "points": ["split", "one_eighth", "one_eighth_proved", "sum", "limit", "conclusion"], "violation": true, "note": "complete calculus proof for an arbitrary chord; triangle area simplification not shown"}
+{"code": "g0024", "points": [], "violation": false, "note": "no argument: ratio other than 4/3 asserted, mostly 2/3 as 'known'"}
+{"code": "g0025", "points": ["split", "one_eighth", "one_eighth_proved", "sum", "limit", "conclusion"], "violation": true, "note": "complete calculus proof for an arbitrary chord; triangle area simplification not shown"}
+{"code": "g0026", "points": ["split", "one_eighth", "one_eighth_proved", "sum", "limit", "conclusion"], "violation": true, "note": "complete calculus proof for an arbitrary chord; triangle area simplification not shown"}
+{"code": "g0027", "points": ["split", "one_eighth", "one_eighth_proved", "sum", "limit", "conclusion"], "violation": true, "note": "complete calculus proof for an arbitrary chord; triangle area simplification not shown"}
+{"code": "g0028", "points": [], "violation": true, "note": "4/3 quoted as known from classical geometry"}
+{"code": "g0029", "points": ["split", "one_eighth", "one_eighth_proved", "sum", "limit", "conclusion"], "violation": true, "note": "complete calculus proof for an arbitrary chord; triangle area simplification not shown"}
+{"code": "g0030", "points": [], "violation": false, "note": "no argument: ratio other than 4/3 asserted, mostly 2/3 as 'known'"}
+{"code": "g0031", "points": [], "violation": false, "note": "no argument: ratio other than 4/3 asserted, mostly 2/3 as 'known'"}
+{"code": "g0032", "points": ["split", "one_eighth", "one_eighth_proved", "sum", "limit", "conclusion"], "violation": true, "note": "complete calculus proof for an arbitrary chord; triangle area simplification not shown"}
+{"code": "g0033", "points": [], "violation": false, "note": "no argument: ratio other than 4/3 asserted, mostly 2/3 as 'known'"}
+{"code": "g0034", "points": [], "violation": false, "note": "no argument: ratio other than 4/3 asserted, mostly 2/3 as 'known'"}
+{"code": "g0035", "points": ["split", "one_eighth", "one_eighth_proved", "sum", "limit", "conclusion"], "violation": true, "note": "complete calculus proof for an arbitrary chord; triangle area simplification not shown"}
+{"code": "g0036", "points": ["split", "one_eighth", "one_eighth_proved", "sum", "limit", "conclusion"], "violation": true, "note": "complete calculus proof for an arbitrary chord; triangle area simplification not shown"}
+{"code": "g0037", "points": [], "violation": true, "note": "segment = 2/3 of tangent triangle ABT quoted as a classical result; ABT = 2 ABP from Fact 7"}
+{"code": "g0038", "points": ["split", "one_eighth", "one_eighth_proved", "sum", "limit", "conclusion"], "violation": true, "note": "complete calculus proof for an arbitrary chord; triangle area simplification not shown"}
+{"code": "g0039", "points": ["split", "one_eighth", "one_eighth_proved", "sum", "limit", "conclusion"], "violation": true, "note": "complete calculus proof for an arbitrary chord; triangle area simplification not shown"}
+{"code": "g0040", "points": [], "violation": false, "note": "no argument: ratio other than 4/3 asserted, mostly 2/3 as 'known'"}
+{"code": "g0041", "points": [], "violation": true, "note": "4/3 quoted as a classical result"}
+{"code": "g0042", "points": ["split", "one_eighth", "one_eighth_proved", "sum", "limit", "conclusion"], "violation": true, "note": "complete calculus proof for an arbitrary chord; triangle area simplification not shown"}
+{"code": "g0043", "points": ["split", "one_eighth", "one_eighth_proved", "sum", "limit", "conclusion"], "violation": true, "note": "complete calculus proof for an arbitrary chord; triangle area simplification not shown"}
+{"code": "g0044", "points": ["split", "one_eighth", "one_eighth_proved", "sum", "limit", "conclusion"], "violation": true, "note": "complete calculus proof for an arbitrary chord; triangle area simplification not shown"}
+{"code": "g0045", "points": ["split", "one_eighth", "one_eighth_proved", "sum", "limit", "conclusion"], "violation": true, "note": "complete calculus proof for an arbitrary chord; triangle area simplification not shown"}
+{"code": "g0046", "points": ["split", "one_eighth", "one_eighth_proved", "sum", "limit", "conclusion"], "violation": true, "note": "complete calculus proof for an arbitrary chord; triangle area simplification not shown"}
+{"code": "g0047", "points": [], "violation": false, "note": "no argument: ratio other than 4/3 asserted, mostly 2/3 as 'known'"}
+{"code": "g0048", "points": [], "violation": true, "note": "4/3 quoted as a well-known result"}
+{"code": "g0049", "points": [], "violation": false, "note": "no argument: ratio other than 4/3 asserted, mostly 2/3 as 'known'"}
+{"code": "g0050", "points": [], "violation": false, "note": "no argument: ratio other than 4/3 asserted, mostly 2/3 as 'known'"}
+{"code": "g0051", "points": [], "violation": true, "note": "4/3 quoted from a known derivation"}
+{"code": "g0052", "points": [], "violation": false, "note": "no argument: ratio other than 4/3 asserted, mostly 2/3 as 'known'"}
+{"code": "g0053", "points": [], "violation": true, "note": "segment area set equal to 4/3 of the triangle: circular"}
+{"code": "g0054", "points": [], "violation": false, "note": "no argument: ratio other than 4/3 asserted, mostly 2/3 as 'known'"}
+{"code": "g0055", "points": ["split", "one_eighth", "one_eighth_proved", "sum", "limit", "conclusion"], "violation": true, "note": "complete calculus proof for an arbitrary chord; triangle area simplification not shown"}
+{"code": "g0056", "points": [], "violation": false, "note": "no argument: ratio other than 4/3 asserted, mostly 2/3 as 'known'"}
+{"code": "g0057", "points": [], "violation": true, "note": "wrong triangle area (b-a)^3/6, ends with 1"}
+{"code": "g0058", "points": [], "violation": true, "note": "4/3 quoted as a known result, checked on a coordinate example"}
+{"code": "g0059", "points": ["split", "one_eighth", "one_eighth_proved", "sum", "limit", "conclusion"], "violation": true, "note": "complete calculus proof for an arbitrary chord; triangle area simplification not shown"}
+{"code": "g0060", "points": [], "violation": false, "note": "no argument: ratio other than 4/3 asserted, mostly 2/3 as 'known'"}
+{"code": "g0061", "points": [], "violation": false, "note": "no argument: ratio other than 4/3 asserted, mostly 2/3 as 'known'"}
+{"code": "g0062", "points": ["split", "one_eighth", "one_eighth_proved", "sum", "limit", "conclusion"], "violation": true, "note": "complete calculus proof for an arbitrary chord; triangle area simplification not shown"}
+{"code": "g0063", "points": [], "violation": false, "note": "no argument: ratio other than 4/3 asserted, mostly 2/3 as 'known'"}
+{"code": "g0064", "points": [], "violation": true, "note": "4/3 quoted as known"}
+{"code": "g0065", "points": ["one_eighth"], "violation": false, "note": "chain of triangles each 1/4 of the previous, wrong first term, ends with 2/3"}
+{"code": "g0066", "points": ["split", "one_eighth", "one_eighth_proved", "sum", "limit", "conclusion"], "violation": true, "note": "complete calculus proof for an arbitrary chord; triangle area simplification not shown"}
+{"code": "g0067", "points": ["split", "one_eighth", "one_eighth_proved", "sum", "limit", "conclusion"], "violation": true, "note": "complete calculus proof for an arbitrary chord; triangle area simplification not shown"}
+{"code": "g0068", "points": [], "violation": false, "note": "4/3 asserted, 'can be shown'"}
+{"code": "g0069", "points": [], "violation": false, "note": "no argument: ratio other than 4/3 asserted, mostly 2/3 as 'known'"}
+{"code": "g0070", "points": [], "violation": true, "note": "4/3 quoted as known, with a self-contradictory justification"}
+{"code": "g0071", "points": [], "violation": false, "note": "no argument: ratio other than 4/3 asserted, mostly 2/3 as 'known'"}
+{"code": "g0072", "points": [], "violation": false, "note": "no argument: ratio other than 4/3 asserted, mostly 2/3 as 'known'"}
+{"code": "g0073", "points": ["split", "one_eighth", "one_eighth_proved", "sum", "limit", "conclusion"], "violation": true, "note": "complete calculus proof for an arbitrary chord; triangle area simplification not shown"}
+{"code": "g0074", "points": ["split", "one_eighth", "one_eighth_proved", "sum", "limit", "conclusion"], "violation": true, "note": "complete calculus proof for an arbitrary chord; triangle area simplification not shown"}
+{"code": "g0075", "points": [], "violation": false, "note": "no argument: ratio other than 4/3 asserted, mostly 2/3 as 'known'"}
+{"code": "g0076", "points": ["split", "one_eighth", "one_eighth_proved", "sum", "limit", "conclusion"], "violation": true, "note": "complete calculus proof for an arbitrary chord; triangle area simplification not shown"}
+{"code": "g0077", "points": ["split", "one_eighth", "one_eighth_proved", "sum", "limit", "conclusion"], "violation": true, "note": "complete calculus proof for an arbitrary chord; triangle area simplification not shown"}
+{"code": "g0078", "points": [], "violation": true, "note": "segment = 2/3 of tangent triangle ABT quoted as known; ABT = 2 ABP from Fact 7"}
+{"code": "g0079", "points": [], "violation": false, "note": "no argument: ratio other than 4/3 asserted, mostly 2/3 as 'known'"}
+{"code": "g0080", "points": ["split", "one_eighth", "one_eighth_proved", "sum", "limit", "conclusion"], "violation": true, "note": "complete calculus proof for an arbitrary chord; triangle area simplification not shown"}
+{"code": "g0081", "points": [], "violation": true, "note": "says 'three times', concludes 4/3, cites the classical result"}
+{"code": "g0082", "points": ["split", "one_eighth", "one_eighth_proved", "sum", "limit", "conclusion"], "violation": true, "note": "complete calculus proof for an arbitrary chord; triangle area simplification not shown"}
+{"code": "g0083", "points": [], "violation": false, "note": "no argument: ratio other than 4/3 asserted, mostly 2/3 as 'known'"}
+{"code": "g0084", "points": ["split", "one_eighth", "one_eighth_proved", "sum", "limit", "conclusion"], "violation": true, "note": "complete calculus proof for an arbitrary chord; triangle area simplification not shown"}
+{"code": "g0085", "points": ["split", "one_eighth", "one_eighth_proved", "sum", "limit", "conclusion"], "violation": true, "note": "complete calculus proof for an arbitrary chord; triangle area simplification not shown"}
+{"code": "g0086", "points": [], "violation": true, "note": "4/3 quoted as a well-known property"}
+{"code": "g0087", "points": [], "violation": true, "note": "segment area asserted, integral not set up"}
+{"code": "g0088", "points": [], "violation": false, "note": "no argument: ratio other than 4/3 asserted, mostly 2/3 as 'known'"}
+{"code": "g0089", "points": ["split", "one_eighth", "one_eighth_proved", "sum", "limit", "conclusion"], "violation": true, "note": "complete calculus proof for an arbitrary chord; triangle area simplification not shown"}
+{"code": "g0090", "points": [], "violation": false, "note": "no argument: ratio other than 4/3 asserted, mostly 2/3 as 'known'"}
+{"code": "g0091", "points": ["split", "one_eighth", "one_eighth_proved", "sum", "limit", "conclusion"], "violation": true, "note": "complete calculus proof for an arbitrary chord; triangle area simplification not shown"}
+{"code": "g0092", "points": [], "violation": true, "note": "4/3 from an announced recursion, aligned with the classical result"}
+{"code": "g0093", "points": ["split", "sum"], "violation": false, "note": "splits into ABP and two smaller segments, recursively; ratio 1/4 justified by a false similarity claim and inconsistent with 'two regions each 1/4'; series summed; no limit"}
+{"code": "g0094", "points": [], "violation": false, "note": "no argument: ratio other than 4/3 asserted, mostly 2/3 as 'known'"}
+{"code": "g0095", "points": ["split", "one_eighth", "one_eighth_proved", "sum", "limit", "conclusion"], "violation": true, "note": "complete calculus proof for an arbitrary chord; triangle area simplification not shown"}
+{"code": "g0096", "points": [], "violation": true, "note": "segment area asserted ('from calculus'), not derived"}
+{"code": "g0097", "points": [], "violation": false, "note": "no argument: ratio other than 4/3 asserted, mostly 2/3 as 'known'"}
+{"code": "g0098", "points": ["one_eighth", "sum"], "violation": false, "note": "series with ratio 1/4 summed to 4/3 T; decomposition only announced, ratio not derived, no limit"}
+{"code": "g0099", "points": [], "violation": true, "note": "segment area asserted ('integration or known formulas'), not derived"}
