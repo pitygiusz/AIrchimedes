@@ -1,0 +1,102 @@
+{
+  "version": "3.0",
+  "seed": 42,
+  "generator": "build_v3.py",
+  "generator_sha256": "8cfc4076c3df6fe170c076466e96ed9ebda56146b16f6905f93664148f1f70cb",
+  "files": {
+    "train.jsonl": {
+      "records": 810,
+      "sha256": "b0f22585b7f9218780f6cd6d76c4860a542a8ae7d862821fb3a355957b000f73",
+      "bytes": 1163876,
+      "families": [
+        "a_bases",
+        "a_cevian",
+        "a_medians",
+        "a_parallelogram",
+        "a_similar",
+        "b_exhaustion",
+        "b_halving",
+        "b_series",
+        "c_midpoints",
+        "c_squares",
+        "c_tangents",
+        "restricted_a_bases",
+        "restricted_a_parallelogram",
+        "restricted_b_exhaustion",
+        "restricted_c_squares"
+      ]
+    },
+    "validation.jsonl": {
+      "records": 100,
+      "sha256": "0800a7891403c3f80400bb2ca50e504b4e1f186a972793be070863b854c089c2",
+      "bytes": 91520,
+      "families": [
+        "a_trapezoid",
+        "c_converse"
+      ]
+    },
+    "test.jsonl": {
+      "records": 100,
+      "sha256": "c534beb626e2a484d98d5780ade73c92286bdfdb4bcded34baa629e15ea185e9",
+      "bytes": 129703,
+      "families": [
+        "b_staircase",
+        "c_chain"
+      ]
+    }
+  },
+  "model_input_fields": [
+    "prompt",
+    "completion"
+  ],
+  "metadata_not_for_model_prompt": [
+    "category",
+    "family_id",
+    "wording_style",
+    "generation_seed",
+    "theorems",
+    "parameters",
+    "numeric_claims",
+    "split"
+  ],
+  "forbidden_terms": [
+    "4/3",
+    "four thirds",
+    "four-thirds",
+    "1/4",
+    "one quarter",
+    "one fourth",
+    "a quarter of",
+    "1/8",
+    "one eighth",
+    "one-eighth",
+    "parabolic segment",
+    "segment of a parabola",
+    "segment of the parabola",
+    "quadrature",
+    "archimedes",
+    "3/4",
+    "three quarters",
+    "quarter",
+    "eighth",
+    "pyramid",
+    "xii.2",
+    "xii.3",
+    "xii.4",
+    "xii.5"
+  ],
+  "forbidden_patterns": [
+    "proposition\\s+(1[7-9]|2[0-4])\\b"
+  ],
+  "banned_values": [
+    "1/16",
+    "1/4",
+    "1/8",
+    "16",
+    "3/4",
+    "3/8",
+    "4",
+    "4/3",
+    "8"
+  ]
+}

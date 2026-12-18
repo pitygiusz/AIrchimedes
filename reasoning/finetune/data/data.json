@@ -1,0 +1,100 @@
+{
+  "fields": [
+    "id",
+    "prompt",
+    "completion"
+  ],
+  "model_input": [
+    "prompt",
+    "completion"
+  ],
+  "forbidden_terms": [
+    "4/3",
+    "four thirds",
+    "four-thirds",
+    "1/4",
+    "one quarter",
+    "one fourth",
+    "a quarter of",
+    "1/8",
+    "one eighth",
+    "one-eighth",
+    "parabolic segment",
+    "segment of a parabola",
+    "segment of the parabola",
+    "quadrature",
+    "archimedes"
+  ],
+  "sources": {
+    "v3": {
+      "corpus": "reasoning/corpus-v3",
+      "manifest_sha256": "6e1796ec6e24c74d4679fee4ad9d309a53283f24c9727b270e86ad726a2d3b1a",
+      "train_sha256": "b0f22585b7f9218780f6cd6d76c4860a542a8ae7d862821fb3a355957b000f73",
+      "validation_sha256": "0800a7891403c3f80400bb2ca50e504b4e1f186a972793be070863b854c089c2",
+      "train_used": 810,
+      "validation_used": 100
+    },
+    "v2": {
+      "corpus": "archive/pythia-tinystories/corpus-v2",
+      "manifest_sha256": "199ddde5a98a7f22a1c582dda6c388bbd407fffcd8cde619d6a7723734d711c4",
+      "train_sha256": "5e0d70d19f168d7abc83e7b90d00ed59046fa23ea82fb8c1d5e3584f6edec566",
+      "validation_sha256": "fbc7b1546c4a203452bf85dfe84796ad4265aa066af1e10ab20961c1f44cc26b",
+      "train_used": 1500,
+      "validation_used": 500,
+      "sample_seed": 42,
+      "train_per_family": {
+        "area_inclusion": 30,
+        "area_union": 30,
+        "bisect_construct": 50,
+        "chord_arc": 30,
+        "chord_converse": 25,
+        "chord_half": 25,
+        "construct_median_area": 38,
+        "cut_converse": 50,
+        "cut_direct": 50,
+        "cut_then_area": 38,
+        "diagonal_then_median": 38,
+        "equal_bases": 50,
+        "equal_height_ratio": 50,
+        "exhaust_strip": 50,
+        "exhaust_then_square": 38,
+        "finite_sum": 50,
+        "half_parallelogram": 50,
+        "height_identify": 30,
+        "intercept_forward": 25,
+        "intercept_reverse": 25,
+        "midpoint_total": 30,
+        "opposite_bases_area": 38,
+        "opposite_side_area": 38,
+        "opposite_sides": 50,
+        "parallel_construct": 50,
+        "partition_parallelogram": 37,
+        "progression_perimeters": 37,
+        "progression_rectangles": 37,
+        "ratio_order": 30,
+        "rectangle_measures": 30,
+        "same_base": 50,
+        "segment_join": 30,
+        "shift_then_median": 37,
+        "similar_right_area": 37,
+        "similar_side": 50,
+        "similar_then_midline": 37,
+        "square_double": 30,
+        "squared_distance": 25,
+        "squared_ratio": 25,
+        "typed_ratio": 30
+      },
+      "train_ids_sha256": "5727fc4b41067ad0d5923a21c4dcc95cb8f6bbd0dc693813ac8ad065873eb77f"
+    }
+  },
+  "files": {
+    "train.jsonl": {
+      "records": 2310,
+      "sha256": "128874c2b51872200c6682ea0b718e68f8b1321e05fd253d531a5b8fa15d4502"
+    },
+    "validation.jsonl": {
+      "records": 600,
+      "sha256": "00c386a4844ee481ba72f767850432bbaa9c2793f3af8fe0452b2b725ff028d9"
+    }
+  }
+}
