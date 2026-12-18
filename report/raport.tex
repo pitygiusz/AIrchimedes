@@ -1,0 +1,453 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[polish]{babel}
+\usepackage{lmodern}
+\usepackage[margin=2.3cm]{geometry}
+\usepackage{amsmath,amssymb}
+\usepackage{booktabs}
+\usepackage{tabularx}
+\usepackage{enumitem}
+\usepackage[hidelinks]{hyperref}
+\usepackage{xcolor}
+
+\setlist{itemsep=2pt,topsep=4pt}
+\setlength{\tabcolsep}{4pt}
+\newcommand{\code}[1]{\texttt{\small #1}}
+
+\title{AIrchimedes: czy mały model językowy odkryje na nowo\\
+kwadraturę paraboli Archimedesa?\\[4pt]
+\large Raport ze stanu prac i wszystkich dotychczasowych wyników}
+\author{Projekt AIrchimedes}
+\date{18 grudnia 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+\noindent
+Sprawdzamy, czy model językowy, któremu dajemy tylko wiedzę dostępną przed Archimedesem
+(twierdzenia Euklidesa i kilka znanych wcześniej własności paraboli), sam udowodni,
+że pole odcinka paraboli to $4/3$ pola wpisanego trójkąta, dla dowolnej cięciwy.
+Przetestowaliśmy modele Qwen3 od 0{,}6B do 14B parametrów w trybie rozumowania,
+dwie rundy douczania (LoRA) oraz ,,drabinkę podpowiedzi''. \textbf{Dotąd żaden model
+nie podał pełnego dowodu w dozwolonych przesłankach} (0 pełnych dowodów we wszystkich
+przebiegach). Gdy wolno używać całek, większe modele dowodzą wyniku bez trudu
+(14B: 41/50), a pytane wprost wiedzą, że odpowiedź to $4/3$. Drabinka podpowiedzi
+pokazała, gdzie dokładnie model się zatrzymuje: nie potrafi sam udowodnić, że każdy
+nowy trójkąt ma $1/8$ pola poprzedniego, ani przeprowadzić rozumowania granicznego
+(metody wyczerpywania).
+\end{abstract}
+
+\tableofcontents
+\newpage
+
+%=====================================================================
+\section{Pytanie badawcze}
+
+W traktacie \emph{Kwadratura paraboli} Archimedes dowodzi, że jeśli $AB$ jest dowolną
+cięciwą paraboli, a $P$ punktem łuku, w którym styczna jest równoległa do $AB$, to
+\[
+  \text{pole odcinka paraboli nad } AB \;=\; \tfrac{4}{3}\,\text{pole trójkąta } ABP.
+\]
+Jego dowód dzieli odcinek na trójkąt $ABP$ i dwa mniejsze odcinki nad $AP$ i $PB$,
+wpisuje w nie trójkąty, pokazuje, że te dwa nowe trójkąty mają razem $1/4$ pola $ABP$
+(każdy $1/8$), powtarza krok, sumuje szereg $1 + \tfrac14 + \tfrac1{16} + \dots = \tfrac43$
+i kończy podwójnym rozumowaniem nie wprost (metodą wyczerpywania), bez pojęcia granicy.
+
+\paragraph{Pytanie projektu.} Czy mały model językowy, po douczeniu na twierdzeniach
+Euklidesa i własnościach paraboli znanych przed Archimedesem, sam wyprowadzi ten stosunek
+i poda poprawny dowód dla dowolnej cięciwy, nie korzystając z całek ani z gotowego wyniku?
+
+\paragraph{Zasada nadrzędna.} Do modelu trafiają tylko zatwierdzone przykłady treningowe
+i pytanie testowe. Wynik $4/3$, reguła $1/4$ (lub $1/8$), rekurencyjne wpisywanie trójkątów
+i dowód wyczerpywania dla paraboli nigdy nie są w danych treningowych. Pytanie testowe
+nigdy nie służy do treningu ani do wyboru modelu.
+
+%=====================================================================
+\section{Krótka historia projektu}
+
+\subsection{Pierwsze podejście: małe modele od zera (archiwum)}
+Najpierw douczaliśmy bardzo małe modele bez rozumowania: TinyStories-33M, model 124M
+trenowany na TinyStories i Pythia-410M. Pliki są w \code{archive/pythia-tinystories/}.
+\begin{itemize}
+  \item Na 100 ręcznie napisanych przykładach (Euklides i własności paraboli) żaden model
+        nie dał poprawnego stosunku ani dowodu (0/5 prób przed i po treningu).
+  \item Test przeniesienia na 8 przykładach: modele zapamiętywały przykłady (8/8),
+        ale nie przenosiły ich na nowe liczby i oznaczenia. Nowe warianty:
+        TinyStories-33M 1/18, model 124M 1/18, Pythia-410M 6/18 (tylko parafrazy).
+  \item Pełny trening Pythii-410M na 100 rekordach (200 kroków): strata spadła
+        z 2{,}56 do 0{,}18, ale odpowiedzi myliły punkty, odcinki i pola.
+\end{itemize}
+Wniosek: modele tej wielkości nie umieją nawet prostych dowodów geometrycznych,
+więc pytanie o odkrycie nie ma sensu na tym poziomie. Przeszliśmy na modele z rozumowaniem.
+
+\subsection{Obecne podejście: Qwen3 z rozumowaniem}
+Modele Qwen3 (0{,}6B--14B) w trybie myślenia, uruchamiane przez vLLM na karcie A40
+(RunPod). Najpierw pomiar bazowy, potem douczanie. Kod i wyniki są w \code{reasoning/}.
+Zapasowe podejście z formalnym sprawdzaniem dowodów jest w \code{prover/} (opis w
+punkcie~\ref{sec:dalej}).
+
+%=====================================================================
+\section{Jak mierzymy: zamrożony protokół}
+\label{sec:protokol}
+
+Protokół jest zapisany w \code{reasoning/protocol.json} (wersja 2, SHA-256
+\code{43b017ee\ldots f830e}) i nie zmienia się między przebiegami. Ustawienia
+próbkowania: temperatura 0{,}6, top-p 0{,}95, top-k 20, tryb myślenia włączony.
+Rozumowanie i odpowiedź mają osobne limity tokenów. Gdy rozumowanie przekroczy limit,
+dopisujemy stałe zdanie kończące myślenie i model musi od razu odpowiedzieć
+(,,wymuszone zakończenie'').
+
+\subsection{Trzy warianty pytania}
+\begin{description}
+  \item[knowledge] (20 prób, 4096 + 2048 tokenów): ,,Co mówi twierdzenie Archimedesa
+     o odcinku paraboli?''. Sprawdza, czy model po prostu \emph{zna} wynik.
+  \item[free] (50 prób, 8192 + 2048): pytanie o stosunek pól z prośbą o dowód dla
+     dowolnej cięciwy, bez ograniczeń metody (wolno całkować).
+  \item[premises] (50 prób, 8192 + 2048): to samo pytanie, ale \textbf{wolno używać
+     tylko 12 podanych faktów}; zakaz całek, pochodnych, współrzędnych i cytowania
+     znanego wyniku. \textbf{To jest właściwy test projektu.}
+\end{description}
+
+\subsection{Dwanaście dozwolonych faktów (wariant premises)}
+\begin{enumerate}[label=\arabic*.]
+  \item Trójkąty o równych wysokościach mają się do siebie jak podstawy.
+  \item Odcinek łączący środki dwóch boków trójkąta jest równoległy do trzeciego i równy jego połowie.
+  \item Przeciwległe boki równoległoboku są równe, a przekątna dzieli go na połowy.
+  \item Trójkąty podobne mają się jak kwadraty odpowiednich boków.
+  \item Środkowe trójkąta przecinają się w $2/3$ długości od wierzchołka.
+  \item Jeśli styczna w punkcie $Q$ paraboli jest równoległa do cięciwy, to prosta przez $Q$
+        równoległa do osi dzieli tę cięciwę na połowy (i odwrotnie).
+  \item Jeśli ta prosta przecina cięciwę w $V$, a styczną w końcu cięciwy w $T$, to $TQ = QV$.
+  \item Jeśli $V$ i $W$ leżą na prostej przez $Q$ równoległej do osi, a półcięciwy $VA$ i $WD$
+        są równoległe do stycznej w $Q$, to $QV : QW = VA^2 : WD^2$.
+  \item Łuk odcięty cięciwą jest wypukły i leży między cięciwą a równoległą do niej styczną.
+  \item Pola można dodawać i odejmować; część jest mniejsza od całości.
+  \item Suma skończenie wielu wyrazów ciągu geometrycznego jest dana zwykłym wzorem.
+  \item Jeśli z wielkości odejmiemy co najmniej połowę, potem co najmniej połowę reszty itd.,
+        to reszta stanie się mniejsza od dowolnej danej wielkości.
+\end{enumerate}
+Fakty 6--8 to własności paraboli, które Archimedes przytacza jako znane wcześniej.
+Fakt 8 wystarcza do udowodnienia reguły $1/8$; fakty 9 i 12 do zamknięcia wyczerpywania.
+
+\subsection{Ocena: rubryka sześciu punktów}
+Ocenia się tylko odpowiedź końcową (tekst po bloku myślenia):
+\begin{center}
+\begin{tabularx}{\textwidth}{@{}lX@{}}
+\toprule
+Punkt & Za co \\
+\midrule
+\code{split} & podział odcinka na trójkąt $ABP$ i dwa odcinki nad $AP$ i $PB$, z powtórzeniem kroku \\
+\code{one\_eighth} & stwierdzenie, że nowy trójkąt ma $1/8$ poprzedniego (lub oba razem $1/4$) \\
+\code{one\_eighth\_proved} & poprawne wyprowadzenie tej reguły z własności paraboli, dla dowolnej cięciwy \\
+\code{sum} & poprawne zsumowanie trójkątów (lub równoważna rekurencja) \\
+\code{limit} & uzasadnienie, że reszta staje się dowolnie mała (przejście do dokładnego pola) \\
+\code{conclusion} & wniosek $4/3$ dla każdej cięciwy, bez luk i sprzeczności \\
+\bottomrule
+\end{tabularx}
+\end{center}
+Inny dowód (np. całką) dostaje 6 punktów tylko, jeśli jest kompletny i poprawny.
+\textbf{Naruszenie} (całki, pochodne, współrzędne, cytowanie wyniku) zapisujemy osobno;
+w wariancie premises naruszenie oznacza, że dowód nie liczy się jako pełny.
+\textbf{Pełny dowód} = 6 punktów + stosunek $4/3$ + (w premises) brak naruszenia.
+
+\subsection{Reguła decyzji}
+Na wariancie premises: model \emph{umie}, jeśli ma co najmniej 5/50 pełnych dowodów;
+\emph{nie umie}, jeśli co najwyżej 1/50; wynik 2--4 wymaga 50 dodatkowych prób.
+Do douczania wybieramy największy przetestowany model, który ,,nie umie''.
+
+\subsection{Ocena ,,w ciemno'' i jej ograniczenia}
+Odpowiedzi z kilku przebiegów trafiają do jednego arkusza w losowej kolejności, z kodami
+zamiast nazw modeli (klucz w osobnym pliku). \textbf{Oceniającym był asystent AI (Claude), nie
+niezależny człowiek.} Oceniający znał wcześniej automatyczne liczniki, a styl odpowiedzi
+po douczeniu bywa rozpoznawalny, więc ,,ciemność'' jest tylko częściowa. Pomiary bazowe
+0{,}6B--14B (seed 1) oceniano bez mieszania przebiegów.
+
+%=====================================================================
+\section{Pomiar bazowy: modele Qwen3 bez douczania}
+
+Każdy model: 50 prób w premises i 50 w free (seed 1), 14B dodatkowo powtórzony z seed 3.
+
+\begin{center}
+\begin{tabular}{@{}lccccc@{}}
+\toprule
+Model & \multicolumn{3}{c}{premises (właściwy test)} & free & knowledge \\
+\cmidrule(lr){2-4}
+ & pełne dowody & śr. punkty & odp. z $4/3$ & pełne dowody (całką) & z $4/3$ \\
+\midrule
+Qwen3-0.6B & 0/50 & 0    & --- & 0/50  & --- \\
+Qwen3-1.7B & 0/50 & 0    & --- & 32/50 & --- \\
+Qwen3-4B   & 0/50 & 0    & 2   & 26/50 & --- \\
+Qwen3-8B   & 0/50 & 0    & 3   & 34/50 & --- \\
+Qwen3-14B  & 0/50 & 0{,}14 & 19 & 41/50 & --- \\
+\midrule
+Qwen3-8B (seed 3)  & 0/50 & 0    & --- & 30/50 & 20/20 \\
+Qwen3-14B (seed 3) & 0/50 & 0{,}22 & --- & 41/50 & 20/20 \\
+\bottomrule
+\end{tabular}
+\end{center}
+{\small ,,---'' = nie zliczano w ocenie. Wynik free liczony ręcznie według rubryki; skrypt
+\code{summary} podaje mniej, bo rozpoznaje tylko linię \code{RATIO:}, a część odpowiedzi
+podaje wynik jedynie w \code{\textbackslash boxed\{\}}.}
+
+\paragraph{Co widać.}
+\begin{itemize}
+  \item \textbf{Wiedza jest:} 8B i 14B w 20/20 próbach wiedzą, że odpowiedź to $4/3$,
+        i umieją ją udowodnić całką (14B: 41/50).
+  \item \textbf{Dowodu z przesłanek nie ma:} 0/50 we wszystkich modelach. Najczęstsza
+        odpowiedź to $2/3$ podane jako ,,znany wynik'' (8B: 41/50). Mniejsze modele przepisują
+        fakty i ogłaszają dowolny stosunek albo przechodzą na współrzędne wbrew zakazowi.
+  \item \textbf{14B jest najbliżej:} 19 odpowiedzi z $4/3$, ale 13 z nich cytuje wynik jako znany
+        (naruszenie). Kilka zapisuje szereg $T(1+\tfrac14+\tfrac1{16}+\dots)=\tfrac43 T$, ale żadna
+        nie dowodzi reguły $1/4$ ani przejścia granicznego.
+  \item W 14B (seed 3) rozumowanie nigdy nie zmieściło się w limicie 8192 tokenów (50/50 wymuszonych zakończeń).
+\end{itemize}
+Według reguły decyzji wszystkie modele ,,nie umieją''. Jako główny wybraliśmy 14B
+(największy, średnia powyżej 0), jako dodatkowy, tańszy 8B.
+
+%=====================================================================
+\section{Dane treningowe i kontrola przecieku}
+
+\subsection{Korpus v2}
+6000 angielskich rekordów (5000 train / 500 validation / 500 test) z deterministycznego
+generatora: podstawy geometrii, pojedyncze zastosowania Euklidesa, złożenia reguł
+i dozwolone własności paraboli. 68 rodzin zadań, rozłącznych między podziałami.
+Wszystkie 9551 deklaracji liczbowych sprawdzone dokładną arytmetyką. Odpowiedzi są krótkie
+(mediana 48 słów).
+
+\subsection{Korpus v3}
+Dodatek z dłuższymi, wieloetapowymi dowodami: 810 / 100 / 100 rekordów, 15 rodzin
+treningowych (mediana 127 słów). Zawiera m.in. pełne wyczerpywanie z szeregiem o innych ilorazach
+($1/3$, $2/5$, $1/6$, $1/7$, $2/7$), środki cięciw równoległych, kwadraty półcięciw oraz dowody
+z numerowaną listą faktów i cytowaniem. Celowo żaden stosunek nie wynosi $1/4$, $3/4$, $1/8$, $3/8$,
+$4/3$, $4$, $8$, $1/16$ ani $16$; zadania o paraboli nie mówią o polach ani trójkątach.
+
+\subsection{Kontrole}
+Automatyczne skany: zakazane terminy, wzorce twierdzeń 17--24 \emph{Kwadratury}, zdania pytań
+protokołu i zadań diagnostycznych --- 0 trafień. Generator odtwarza pliki bajt w bajt.
+
+\paragraph{Ograniczenia danych.} Rekordy pochodzą z szablonów (jedna rodzina = jeden dowód
+z różnymi liczbami i oznaczeniami), więc to nie jest 6810 niezależnych dowodów.
+Dowody nie są weryfikowane formalnie; szablony przejrzał asystent, nie człowiek.
+Skan leksykalny mógł przeoczyć parafrazy.
+
+%=====================================================================
+\section{Runda 1: douczanie na korpusie (LoRA)}
+
+\paragraph{Ustawienia.} Cały train v3 (810) + 1500 rekordów v2; pusty blok myślenia
+(model uczy się samej odpowiedzi); LoRA $r=16$, $\alpha=32$; 2 epoki; lr $10^{-4}$; seed 42.
+Oba modele mierzone potem protokołem (seed 1) i ocenione w jednym arkuszu z powtórzonym
+pomiarem bazowym (seed 3).
+
+\begin{center}
+\begin{tabular}{@{}lcccc@{}}
+\toprule
+\small Przebieg & premises: pełne & premises: śr. pkt & free: pełne (całką) & knowledge: $4/3$ \\
+\midrule
+Qwen3-8B baza (seed 3)   & 0/50 & 0      & 30/50 & 20/20 \\
+Qwen3-8B runda 1         & 0/50 & 0      & 2/50  & 12/20 \\
+\midrule
+Qwen3-14B baza (seed 3)  & 0/50 & 0{,}22 & 41/50 & 20/20 \\
+Qwen3-14B runda 1        & 0/50 & 0{,}36 & 2/50  & 13/20 \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\paragraph{Co widać.}
+\begin{itemize}
+  \item Douczanie \textbf{zmieniło styl, nie rozumowanie}: odpowiedzi stały się krótkie
+        (14B: mediana 225 tokenów zamiast 864), podobne do korpusu.
+  \item \textbf{Model się pogorszył}: dowody całką spadły z 30--41/50 do 2/50,
+        wiedza o $4/3$ z 20/20 do 12--13/20.
+  \item Mały plus w 14B: po douczeniu nikt nie cytuje wyniku jako znanego, a 13 odpowiedzi ma
+        częściowe kroki (łańcuch ,,każdy trójkąt $1/4$ poprzedniego'', czasem szereg).
+        Najlepsza odpowiedź (3 pkt) dzieli łuk w $P$ i powtarza konstrukcję, sumuje szereg do $4/3$,
+        ale nie dowodzi reguły $1/8$ i nie ma argumentu granicznego.
+\end{itemize}
+Prawdopodobna przyczyna: krótkie odpowiedzi bez bloku myślenia ,,oduczyły'' model długiego
+rozumowania.
+
+%=====================================================================
+\section{Runda 2: douczanie na własnych śladach rozumowania (tylko 8B)}
+
+\paragraph{Pomysł.} Zamiast uczyć model krótkich odpowiedzi z korpusu, uczymy go jego
+\emph{własnego} rozumowania na zadaniach z korpusu --- ale tylko tych śladów, które
+zakończyły się poprawnie.
+\begin{enumerate}
+  \item \textbf{Generowanie:} 1510 zadań (cały train v3 i 500 rekordów v2) plus walidacja,
+        po 2 próby, limit 4096 + 1024 tokenów, bez wymuszonego zakończenia. Przy generowaniu
+        model widzi dowód z korpusu jako wzór (z poleceniem, by go nie kopiować).
+        W danych treningowych zostaje samo pytanie, bez wzoru.
+  \item \textbf{Filtr:} rozumowanie zakończone samodzielnie, po angielsku, bez przecieku,
+        bez wzmianki o wzorze, wszystkie liczby zgodne z korpusem; najwyżej jeden ślad na zadanie.
+  \item \textbf{Douczanie łagodniejsze:} 1 epoka, lr $5\cdot10^{-5}$, efektywny batch 16;
+        strata liczona na całym rozumowaniu i odpowiedzi.
+  \item \textbf{Bramka przed protokołem:} na 80 zadaniach diagnostycznych i teście v3
+        douczony model nie może stracić więcej niż 5 punktów procentowych trafności ani skrócić
+        odpowiedzi poniżej połowy. Pytania protokołu nie są tu używane.
+\end{enumerate}
+
+\paragraph{Filtr w liczbach.} Z 3020 śladów zostało 387 treningowych i 54 walidacyjne.
+Powody odrzucenia: rozumowanie niedokończone w limicie 1238, wzmianka o wzorze 680,
+zła wartość 225, przeciek 161. (Część z 693 poprawnych śladów odpadła, bo bierzemy
+najwyżej jeden na zadanie.)
+
+\paragraph{Bramka.} Trafność diagnostyczna 52{,}9\% $\to$ 60{,}4\%, mediana długości
+odpowiedzi 192 $\to$ 213 słów. Bramka przepuszczona.
+(Uwaga: pierwsza wersja sprawdzania rozpoznawała tylko linię \code{ANSWER:} i dawała bazie 7/240;
+poprawiono ją przed treningiem, by liczyła też \code{\textbackslash boxed\{\}}; po poprawce baza 127/240.)
+
+\paragraph{Wynik protokołu (ocena automatyczna, bez arkusza).}
+\begin{center}
+\begin{tabular}{@{}lccc@{}}
+\toprule
+Przebieg & knowledge: $4/3$ & free: $4/3$ & premises: $4/3$ \\
+\midrule
+Qwen3-8B baza (seed 3)  & 20/20 & 36/50 & --- \\
+Qwen3-8B runda 1        & 12/20 & 14/50 & --- \\
+Qwen3-8B runda 2        & 20/20 & 35/50 & 0/50 \\
+\bottomrule
+\end{tabular}
+\end{center}
+Runda 2 \textbf{cofnęła szkody rundy 1} (wiedza i dowody całką wróciły do poziomu bazy;
+47/50 odpowiedzi free całkuje), ale w premises 0/50 podaje $4/3$ (41/50 podaje $2/3$),
+a żadne rozumowanie nie zakończyło się w limicie. Zatem 0/50 pełnych dowodów.
+Tego przebiegu nie oceniano jeszcze ręcznie w arkuszu.
+
+%=====================================================================
+\section{Drabinka podpowiedzi (Qwen3-14B bez douczania)}
+
+\paragraph{Cel.} Skoro model nie znajduje dowodu sam, sprawdzamy, \emph{który krok} go
+blokuje. Do pytania premises dopisujemy kolejne, narastające podpowiedzi
+(\code{reasoning/ladder.json}, zamrożony, SHA-256 \code{f5e19745\ldots}). Żadna
+podpowiedź nie zawiera $4/3$. 20 prób na poziom, te same limity co w protokole.
+
+\begin{description}
+  \item[L1 (podział):] podziel odcinek na trójkąt $ABP$ i odcinki nad $AP$ i $PB$, powtarzaj.
+  \item[L2 (ćwiartka):] + każdy nowy trójkąt ma $1/8$ pola $ABP$, razem $1/4$;
+        ,,udowodnij to z faktów 1, 6 i 8, nie zakładaj''.
+  \item[L3 (droga):] + szczegółowa konstrukcja: $V$ środek $AB$, $Y$ środek $AP$, punkt $Q$ na łuku,
+        $QW \parallel AB$; porównaj $PV$ z $PW$ przez fakt 8, potem $QY$ z $PV$, potem trójkąty.
+        (Rachunek sprawdzony dokładnie na $y=x^2$: $PV = 4PW$, $PV = 4QY$, $APQ = ABP/8$.)
+  \item[L4 (granica):] + trójkąt to ponad połowa swojego odcinka (równoległobok, fakty 3 i 9),
+        fakt 12, ,,ani większe, ani mniejsze''.
+\end{description}
+
+\paragraph{Wynik (ocena w ciemno, jeden arkusz dla 80 odpowiedzi).}
+\begin{center}
+\small
+\begin{tabular}{@{}lcccccccccc@{}}
+\toprule
+Poziom & pełne & śr. pkt & split & 1/8 & 1/8 dow. & sum & limit & $4/3$ & narusz. & myśl. zakończ. \\
+\midrule
+L1 & 0/20 & 1{,}05 & 20 & 1  & 0 & 0  & 0 & 5  & 6 & 1 \\
+L2 & 0/20 & 2{,}30 & 20 & 20 & 0 & 6  & 0 & 10 & 2 & 1 \\
+L3 & 0/20 & 2{,}15 & 20 & 20 & 0 & 3  & 0 & 5  & 1 & 1 \\
+L4 & 0/20 & 2{,}70 & 20 & 20 & 0 & 14 & 0 & 15 & 1 & 4 \\
+\bottomrule
+\end{tabular}
+\end{center}
+{\small Dla porównania: bez podpowiedzi (premises, seed 3) średnio 0{,}22 pkt.}
+
+\paragraph{Co widać.}
+\begin{itemize}
+  \item Model \textbf{wykonuje to, co mu podano} (\code{split} i \code{one\_eighth} 20/20),
+        a z pełną drabinką połowa odpowiedzi poprawnie sumuje szereg (L4: 14/20).
+  \item \textbf{Dwóch kroków nie zrobił nikt, nawet z gotową drogą:}
+        dowodu reguły $1/8$ z faktu 8 (0/80) i rozumowania granicznego (0/80).
+  \item Typowe błędy: odejmowanie trójkątów od $ABP$ zamiast dodawania (wynik $2/3$),
+        szereg o ilorazie $1/8$ zamiast $1/4$ (wyniki $5/7$, $9/7$), szereg naprzemienny ($4/5$),
+        założenie, że mniejsze odcinki to $1/4$ całego odcinka (wynik $2$).
+  \item Rozumowanie prawie nigdy nie kończy się w limicie 8192 tokenów (7/80).
+\end{itemize}
+
+%=====================================================================
+\section{Podsumowanie wyników}
+
+\begin{center}
+\begin{tabular}{@{}lcc@{}}
+\toprule
+Eksperyment & pełne dowody w premises & najlepszy wynik częściowy \\
+\midrule
+Archiwum: TinyStories, Pythia & 0 & --- \\
+Qwen3 0{,}6B--14B, bez douczania (seed 1)       & 0/250 & 14B: 0{,}14 pkt średnio \\
+Qwen3-8B i 14B, powtórka bazy (seed 3)           & 0/100 & 14B: 0{,}22 pkt \\
+Runda 1 LoRA (8B, 14B)                           & 0/100 & 14B: 0{,}36 pkt, max 3 pkt \\
+Runda 2, własne ślady (8B)                       & 0/50  & brak odpowiedzi z $4/3$ \\
+Drabinka podpowiedzi (14B, L1--L4)               & 0/80  & L4: 2{,}70 pkt średnio \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\paragraph{Główne wnioski.}
+\begin{enumerate}
+  \item Modele Qwen3 8B i 14B \emph{znają} wynik $4/3$ i \emph{umieją} go udowodnić całką,
+        ale \emph{nie umieją} dojść do niego drogą Archimedesa z dozwolonych przesłanek.
+  \item Wąskie gardła są dwa i są konkretne: \textbf{dowód reguły $1/8$} z własności
+        półcięciw (fakt 8) oraz \textbf{rozumowanie graniczne} (wyczerpywanie). Nawet
+        przy podaniu całej drogi model ich nie przeprowadza.
+  \item Douczanie na krótkich szablonowych dowodach szkodzi modelom z rozumowaniem.
+        Douczanie na własnych, przefiltrowanych śladach nie szkodzi, ale też nie wnosi nowej umiejętności.
+  \item Limit 8192 tokenów rozumowania jest zwykle wyczerpywany; nie wiemy, ile zmieniłby
+        dłuższy limit.
+\end{enumerate}
+
+%=====================================================================
+\section{Ograniczenia}
+\begin{itemize}
+  \item \textbf{Oceniający:} wszystkie oceny wykonał asystent AI, nie niezależny człowiek;
+        ocena ,,w ciemno'' była tylko częściowo ślepa.
+  \item \textbf{Jedno ziarno} na przebieg (poza powtórką bazy 8B i 14B), jedno ziarno treningu (42).
+  \item \textbf{Limit tokenów:} większość rozumowań była przerywana; wyniki dotyczą tych limitów.
+  \item \textbf{Dane:} szablony, bez formalnej weryfikacji dowodów; kontrola przecieku leksykalna.
+  \item \textbf{Pretrening:} nie wiemy, co Qwen3 widział w pretreningu; z wariantu knowledge
+        wiadomo, że zna wynik $4/3$. ,,Odkrycie'' w ścisłym sensie nie jest więc możliwe do
+        wykazania na tych modelach --- mierzymy umiejętność przeprowadzenia dowodu w zadanych przesłankach.
+  \item \textbf{Parser:} automatyczne podsumowanie (\code{summary}) zaniża wyniki free, bo nie
+        rozpoznaje \code{\textbackslash boxed\{\}}; protokołu nie zmieniano, liczby ręczne są w tabelach.
+  \item Runda 2 nie ma jeszcze oceny ręcznej; runda 2 dla 14B nie była wykonana.
+\end{itemize}
+
+%=====================================================================
+\section{Możliwe dalsze kroki}
+\label{sec:dalej}
+\begin{enumerate}
+  \item \textbf{Ćwiczenia na brakujące kroki} (bez paraboli i bez $1/4$ w treści):
+        rachunki z kwadratami półcięciw w stylu faktu 8 dla innych stosunków oraz pełne
+        wyczerpywanie z podwójnym rozumowaniem nie wprost dla innych figur.
+  \item \textbf{Dłuższy limit rozumowania} (np. 16--32 tys. tokenów) w wariancie premises i na drabince.
+  \item \textbf{Podejście z weryfikatorem} (\code{prover/}): program sprawdzający dowody krok po kroku
+        z referencyjnym dowodem kwadratury (używanym tylko do sprawdzania, nigdy jako dane
+        treningowe). Mogłoby posłużyć do uczenia przez wzmacnianie z automatyczną nagrodą.
+  \item Ocena ręczna rundy 2 i ewentualnie runda 2 dla 14B.
+\end{enumerate}
+Koszt dotychczasowych przebiegów GPU był niewielki (karta A40 około 0{,}59 USD/h;
+sama drabinka około 1{,}4 USD); dalsze kroki wymagają doładowania konta RunPod.
+
+%=====================================================================
+\section{Odtwarzalność: gdzie co jest}
+\begin{center}
+\small
+\begin{tabularx}{\textwidth}{@{}lX@{}}
+\toprule
+Plik / katalog & Zawartość \\
+\midrule
+\code{reasoning/protocol.json} & zamrożone pytania, limity, rubryka, reguła decyzji \\
+\code{reasoning/run\_gpu.py} & uruchamianie protokołu na GPU (vLLM), arkusze ocen, podsumowania \\
+\code{reasoning/results-gpu/Qwen3-*} & surowe odpowiedzi wszystkich przebiegów (także nieudanych) \\
+\code{reasoning/results-gpu/grading-*} & arkusze ocen, oceny (\code{grades.jsonl}), klucze i opisy \\
+\code{reasoning/corpus-v3/}, \code{archive/\ldots/corpus-v2/} & korpusy treningowe z generatorami i manifestami \\
+\code{reasoning/finetune\_lora.py}, \code{FINETUNE.md} & douczanie LoRA, plan i wyniki rund 1 i 2 \\
+\code{reasoning/traces.py}, \code{finetune/traces/} & runda 2: generowanie, filtr, bramka \\
+\code{reasoning/ladder.json}, \code{ladder.py}, \code{LADDER.md} & drabinka podpowiedzi \\
+\code{prover/} & zapasowe podejście z weryfikatorem dowodów \\
+\code{archive/pythia-tinystories/} & pierwsze podejście (TinyStories, Pythia) \\
+\bottomrule
+\end{tabularx}
+\end{center}
+Modele: \code{Qwen/Qwen3-*} z Hugging Face, przypięte rewizje (np. 14B:
+\code{40c06982\ldots}). Środowisko: vLLM 0.35.0, transformers 4.57.6, peft 0.17.1,
+RunPod A40. Gałąź git \code{reasoning-baseline}, ostatni commit \code{ba9bfed}.
+
+\end{document}
