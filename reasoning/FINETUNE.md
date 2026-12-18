@@ -187,3 +187,27 @@ $P reasoning/run_gpu.py run Qwen3-8B-lora-traces-seed42 --seed 1   # tylko jeśl
 `traces.py` importuje `corpus-v3/build_v3.py` (lista zakazanych terminów), `finetune_lora.py` i
 `run_gpu.py`; pliki `.jsonl` śladów nie trafiają do repozytorium (`.gitignore`), tylko
 `generation.json`, `data.json` i raporty pomiarów pośrednich.
+
+### Poprawka sprawdzania w pomiarze pośrednim (2026-12-18, przed treningiem rundy 2)
+
+Pierwszy pomiar pośredni modelu bazowego liczył trafność tylko z linii `ANSWER:`, o którą prosi zadanie.
+Qwen3-8B zwykle podaje wynik wyłącznie w `\boxed{}`, więc wyszło 7/240. Reguła została poprawiona
+przed treningiem i przed pomiarem douczonego modelu: liczy się linia `ANSWER:`, a gdy jej nie ma,
+ostatnie `\boxed{}` (także `\frac{a}{b}`). Odpowiedzi bazowe przeliczono bez nowej generacji
+(`traces.py rescore`); pierwszy raport został w `dev-base/report-first.json`. Po poprawce: 127/240.
+Ta sama reguła obowiązuje dla modelu douczonego.
+
+W tym samym pomiarze 93/240 prób diagnostycznych i 255/300 prób testu v3 nie domknęło rozumowania
+w limicie 4096 tokenów (`c_chain`: 0/150). Limitu nie zmieniano; jest taki sam dla obu modeli.
+
+### Wynik rundy 2 dla Qwen3-8B (2026-12-18)
+
+Z 3020 wygenerowanych śladów filtr zostawił 387 treningowych i 54 walidacyjne (najczęstszy powód
+odrzucenia: rozumowanie niedomknięte w limicie, 1238). Douczanie: 1 epoka. Warunek z punktu 4 spełniony
+(`finetune/traces/Qwen3-8B/gate.json`): trafność diagnostyczna 52,9% → 60,4%, mediana długości 192 → 213 słów.
+
+Pomiar protokołu (`results-gpu/Qwen3-8B-lora-traces-seed42-seed1`, automatycznie, bez arkusza):
+knowledge 20/20 z 4/3, free 35/50 z 4/3 (47/50 z całką), premises 0/50 z 4/3 (41/50 podaje 2/3),
+więc 0/50 pełnych dowodów. Runda 2 cofnęła pogorszenie z rundy 1, ale nie dała drogi Archimedesa.
+Wynik drabinki podpowiedzi dla 14B (`LADDER.md`, `results-gpu/grading-ladder-14B`) wskazuje brakujące
+kroki: dowód reguły 1/8 z faktu 8 i przejście graniczne.

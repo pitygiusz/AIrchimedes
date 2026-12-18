@@ -1,0 +1,9 @@
+{
+ "base_accuracy": 0.5291666666666667,
+ "tuned_accuracy": 0.6041666666666666,
+ "accuracy_ok": true,
+ "base_median_words": 192,
+ "tuned_median_words": 213,
+ "length_ok": true,
+ "pass": true
+}

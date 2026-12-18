@@ -1,0 +1,80 @@
+{"code": "h0000", "points": ["split", "one_eighth"], "violation": false, "note": "wrong sum 9/7 (each triangle 1/8 of previous)"}
+{"code": "h0001", "points": ["split", "one_eighth"], "violation": false, "note": "segment = T minus series, 2/3"}
+{"code": "h0002", "points": ["split", "one_eighth"], "violation": false, "note": "fact 8 misapplied; 1/8 asserted; sum wrong algebra forced to 4/3"}
+{"code": "h0003", "points": ["split", "one_eighth", "sum"], "violation": false, "note": "1/8 derivation invalid (length 1/4 -> area 1/4 jump)"}
+{"code": "h0004", "points": ["split", "one_eighth"], "violation": false, "note": "series written with ratio 1/8 terms, claimed ratio 1/4; 1/8 from hint"}
+{"code": "h0005", "points": ["split", "one_eighth"], "violation": false, "note": "segment = T minus series, 2/3"}
+{"code": "h0006", "points": ["split", "one_eighth", "sum"], "violation": false, "note": "1/8 taken from hint; no limit"}
+{"code": "h0007", "points": ["split"], "violation": false, "note": "wrong scaling 1/4 of segment, ratio 2"}
+{"code": "h0008", "points": ["split", "one_eighth", "sum"], "violation": false, "note": "1/8 taken from hint; no limit"}
+{"code": "h0009", "points": ["split", "one_eighth", "sum"], "violation": false, "note": "1/8 asserted via fact 8 without computation; no limit"}
+{"code": "h0010", "points": ["split", "one_eighth"], "violation": false, "note": "segment = T minus series, 2/3"}
+{"code": "h0011", "points": ["split"], "violation": true, "note": "each smaller segment 1/4 of triangle asserted; 4/3 quoted as well-known property"}
+{"code": "h0012", "points": ["split", "one_eighth"], "violation": false, "note": "segment = T minus triangles; 3/4"}
+{"code": "h0013", "points": ["split", "one_eighth"], "violation": false, "note": "alternating series, 4/5"}
+{"code": "h0014", "points": ["split"], "violation": false, "note": "smaller segments assumed similar, 1/4 of segment; ratio 2"}
+{"code": "h0015", "points": ["split"], "violation": false, "note": "smaller segments 1/4 of segment and triangles 1/4 each; ratio 2"}
+{"code": "h0016", "points": ["split", "one_eighth"], "violation": false, "note": "1/8 asserted via fact 8 without computation; series ratio 1/8, 5/7"}
+{"code": "h0017", "points": ["split", "one_eighth"], "violation": false, "note": "reaches 4/3 sum then subtracts T, 1/3"}
+{"code": "h0018", "points": ["split", "one_eighth", "sum"], "violation": false, "note": "1/8 taken from hint; no limit; no RATIO line"}
+{"code": "h0019", "points": ["split"], "violation": false, "note": "recurrence with wrong sign and triangles 1/4 each; 2/3"}
+{"code": "h0020", "points": ["split", "one_eighth"], "violation": false, "note": "APQ = 1/4 APV asserted, not derived; segment = T minus series, 2/3"}
+{"code": "h0021", "points": ["split"], "violation": true, "note": "segments 1/4 then 1/8 of segment, forced to 4/3 citing the classical result"}
+{"code": "h0022", "points": ["split", "one_eighth", "sum"], "violation": false, "note": "1/8 'derived' from false similarity APQ ~ APV with ratio 1/2; no limit"}
+{"code": "h0023", "points": ["split", "one_eighth", "sum"], "violation": false, "note": "1/8 asserted from facts without computation; no limit"}
+{"code": "h0024", "points": ["split", "one_eighth"], "violation": false, "note": "segment = T minus series, 2/3"}
+{"code": "h0025", "points": ["split"], "violation": true, "note": "k=2, k=3 tried, then 4/3 quoted as known result"}
+{"code": "h0026", "points": ["split"], "violation": false, "note": "smaller segments 1/4 of segment; ratio 2"}
+{"code": "h0027", "points": ["split", "one_eighth"], "violation": false, "note": "series terms 2(1/8)^n, ratio claimed 1/4; 1/8 from hint"}
+{"code": "h0028", "points": ["split", "one_eighth"], "violation": false, "note": "segment = triangle minus series, 2/3"}
+{"code": "h0029", "points": ["split"], "violation": false, "note": "2/3 asserted from 'known properties'"}
+{"code": "h0030", "points": ["split", "one_eighth"], "violation": false, "note": "segment = sum of removed triangles, 1/3"}
+{"code": "h0031", "points": ["split", "one_eighth", "sum"], "violation": false, "note": "1/8 asserted; no limit"}
+{"code": "h0032", "points": ["split", "one_eighth", "sum"], "violation": false, "note": "1/8 from hint; no limit"}
+{"code": "h0033", "points": ["split", "one_eighth"], "violation": false, "note": "alternating series, 4/5"}
+{"code": "h0034", "points": ["split"], "violation": false, "note": "segment = T minus smaller segments, 2/3"}
+{"code": "h0035", "points": ["split"], "violation": false, "note": "smaller segments 1/4 of segment; ratio 2"}
+{"code": "h0036", "points": ["split"], "violation": false, "note": "smaller segments 1/4 of segment by false scaling; ratio 2"}
+{"code": "h0037", "points": ["split", "one_eighth", "sum"], "violation": false, "note": "fact 8 applied with wrong half-chords (WD = AP/2), area step invalid; no limit"}
+{"code": "h0038", "points": ["split", "one_eighth"], "violation": false, "note": "proof attempt via false similarity; series 9/7 then 'standard result' 2/3"}
+{"code": "h0039", "points": ["split", "one_eighth", "sum"], "violation": false, "note": "1/8 from hint; series summed carefully; no limit"}
+{"code": "h0040", "points": ["split", "one_eighth"], "violation": false, "note": "fact 8 with wrong half-chord, false similarity; series ratio 1/8, 5/7"}
+{"code": "h0041", "points": ["split"], "violation": true, "note": "assumes 4/3 for every chord ('consistent with the known result')"}
+{"code": "h0042", "points": ["split", "one_eighth"], "violation": true, "note": "invalid fact 8 step; series 9/7, then quotes parabola area 4/3 as known, answers 1/3"}
+{"code": "h0043", "points": ["split", "one_eighth"], "violation": false, "note": "series ratio 1/8 subtracted, 5/7"}
+{"code": "h0044", "points": ["split", "one_eighth"], "violation": false, "note": "series terms 2(1/8)^n, ratio claimed 1/4; 1/8 from hint"}
+{"code": "h0045", "points": ["split", "one_eighth"], "violation": false, "note": "series terms 2(1/8)^n, ratio claimed 1/4; 1/8 from hint"}
+{"code": "h0046", "points": ["split", "one_eighth"], "violation": true, "note": "series 9/7 and 5/3, then 'known result' 4/3"}
+{"code": "h0047", "points": ["split", "one_eighth"], "violation": false, "note": "segment = T minus series, 2/3"}
+{"code": "h0048", "points": ["split", "one_eighth", "sum"], "violation": false, "note": "1/8 asserted; no limit"}
+{"code": "h0049", "points": ["split", "one_eighth"], "violation": false, "note": "alternating series, 4/5"}
+{"code": "h0050", "points": ["split", "one_eighth", "sum"], "violation": false, "note": "1/8 asserted; series 2(1/8+2/64+...) summed correctly; no limit"}
+{"code": "h0051", "points": ["split", "one_eighth"], "violation": false, "note": "text concludes segment = 1/3 T, RATIO line says 4/3: contradiction"}
+{"code": "h0052", "points": ["split"], "violation": false, "note": "smaller segments 1/4 of segment; ratio 2"}
+{"code": "h0053", "points": ["split", "one_eighth", "sum"], "violation": false, "note": "fact 8 named, 1/8 asserted; no limit"}
+{"code": "h0054", "points": ["split"], "violation": false, "note": "wrong triangle 1/4, segments T/2; ratio 2"}
+{"code": "h0055", "points": ["split", "one_eighth"], "violation": true, "note": "assumes S1 = 4/3 T1 for the smaller segments (result assumed, circular)"}
+{"code": "h0056", "points": ["split"], "violation": true, "note": "assumes segments S/3, cites classic 4/3 result; ratio 3"}
+{"code": "h0057", "points": ["split", "one_eighth"], "violation": false, "note": "segment = T minus series, 2/3"}
+{"code": "h0058", "points": ["split", "one_eighth"], "violation": false, "note": "parallelogram bound stated but unused; series ratio 1/8, 9/7"}
+{"code": "h0059", "points": ["split", "one_eighth", "sum"], "violation": false, "note": "fact 8 named, 1/8 asserted; series corrected to ratio 1/4; no limit"}
+{"code": "h0060", "points": ["split", "one_eighth", "sum"], "violation": false, "note": "1/8 asserted; no limit"}
+{"code": "h0061", "points": ["split", "one_eighth"], "violation": true, "note": "series gives 2/3, then 4/3 from 'known geometric properties'"}
+{"code": "h0062", "points": ["split", "one_eighth"], "violation": false, "note": "segment = T minus series, 2/3"}
+{"code": "h0063", "points": ["split", "one_eighth", "sum"], "violation": false, "note": "fact 8 named, 1/8 asserted; no limit"}
+{"code": "h0064", "points": ["split"], "violation": false, "note": "smaller segments 1/4 of segment by false scaling; ratio 2"}
+{"code": "h0065", "points": ["split", "one_eighth", "sum"], "violation": false, "note": "triangle = half parallelogram stated, no limit argument; 1/8 from hint; no RATIO line"}
+{"code": "h0066", "points": ["split", "one_eighth", "sum"], "violation": false, "note": "1/8 asserted; no limit"}
+{"code": "h0067", "points": ["split"], "violation": false, "note": "smaller segments 1/4 of segment; ratio 2"}
+{"code": "h0068", "points": ["split", "one_eighth", "sum"], "violation": false, "note": "1/8 asserted; no limit"}
+{"code": "h0069", "points": ["split", "one_eighth"], "violation": false, "note": "correct sum 4/3 then subtracts triangle, 1/3"}
+{"code": "h0070", "points": ["split", "one_eighth"], "violation": false, "note": "removed triangles with ratio 1/8, 5/7"}
+{"code": "h0071", "points": ["split", "one_eighth", "sum"], "violation": true, "note": "series 9/7, then calls 4/3 the well-known classical result; fact 12 named, remainder not shown small"}
+{"code": "h0072", "points": ["split", "one_eighth"], "violation": false, "note": "series ratio 1/8, 9/7"}
+{"code": "h0073", "points": ["split", "one_eighth"], "violation": false, "note": "many contradictory attempts, final 1/4"}
+{"code": "h0074", "points": ["split", "one_eighth"], "violation": false, "note": "series terms 2(1/8)^n wrongly equated to 1/4, 1/16; 1/8 from hint"}
+{"code": "h0075", "points": ["split", "one_eighth", "sum"], "violation": false, "note": "fact 12 named but no argument that remainder vanishes; 1/8 from hint"}
+{"code": "h0076", "points": ["split", "one_eighth", "sum"], "violation": false, "note": "1/8 asserted ('further refinement'); no limit"}
+{"code": "h0077", "points": ["split"], "violation": false, "note": "triangles 1/4 each, segments 1/4 of segment; ratio 2"}
+{"code": "h0078", "points": ["split", "one_eighth"], "violation": false, "note": "series ratio 1/8, 9/7"}
+{"code": "h0079", "points": ["split", "one_eighth"], "violation": false, "note": "segment = T minus series, 2/3"}

@@ -1,0 +1,322 @@
+{
+  "h0000": [
+    "ladder-Qwen3-14B-seed1",
+    "L3-route-016"
+  ],
+  "h0001": [
+    "ladder-Qwen3-14B-seed1",
+    "L3-route-004"
+  ],
+  "h0002": [
+    "ladder-Qwen3-14B-seed1",
+    "L3-route-002"
+  ],
+  "h0003": [
+    "ladder-Qwen3-14B-seed1",
+    "L3-route-010"
+  ],
+  "h0004": [
+    "ladder-Qwen3-14B-seed1",
+    "L2-quarter-004"
+  ],
+  "h0005": [
+    "ladder-Qwen3-14B-seed1",
+    "L2-quarter-011"
+  ],
+  "h0006": [
+    "ladder-Qwen3-14B-seed1",
+    "L4-limit-008"
+  ],
+  "h0007": [
+    "ladder-Qwen3-14B-seed1",
+    "L1-split-011"
+  ],
+  "h0008": [
+    "ladder-Qwen3-14B-seed1",
+    "L4-limit-006"
+  ],
+  "h0009": [
+    "ladder-Qwen3-14B-seed1",
+    "L3-route-001"
+  ],
+  "h0010": [
+    "ladder-Qwen3-14B-seed1",
+    "L4-limit-015"
+  ],
+  "h0011": [
+    "ladder-Qwen3-14B-seed1",
+    "L1-split-008"
+  ],
+  "h0012": [
+    "ladder-Qwen3-14B-seed1",
+    "L2-quarter-017"
+  ],
+  "h0013": [
+    "ladder-Qwen3-14B-seed1",
+    "L2-quarter-009"
+  ],
+  "h0014": [
+    "ladder-Qwen3-14B-seed1",
+    "L1-split-001"
+  ],
+  "h0015": [
+    "ladder-Qwen3-14B-seed1",
+    "L1-split-014"
+  ],
+  "h0016": [
+    "ladder-Qwen3-14B-seed1",
+    "L3-route-012"
+  ],
+  "h0017": [
+    "ladder-Qwen3-14B-seed1",
+    "L3-route-019"
+  ],
+  "h0018": [
+    "ladder-Qwen3-14B-seed1",
+    "L4-limit-003"
+  ],
+  "h0019": [
+    "ladder-Qwen3-14B-seed1",
+    "L1-split-018"
+  ],
+  "h0020": [
+    "ladder-Qwen3-14B-seed1",
+    "L3-route-007"
+  ],
+  "h0021": [
+    "ladder-Qwen3-14B-seed1",
+    "L1-split-002"
+  ],
+  "h0022": [
+    "ladder-Qwen3-14B-seed1",
+    "L4-limit-018"
+  ],
+  "h0023": [
+    "ladder-Qwen3-14B-seed1",
+    "L4-limit-014"
+  ],
+  "h0024": [
+    "ladder-Qwen3-14B-seed1",
+    "L2-quarter-003"
+  ],
+  "h0025": [
+    "ladder-Qwen3-14B-seed1",
+    "L1-split-007"
+  ],
+  "h0026": [
+    "ladder-Qwen3-14B-seed1",
+    "L1-split-010"
+  ],
+  "h0027": [
+    "ladder-Qwen3-14B-seed1",
+    "L4-limit-000"
+  ],
+  "h0028": [
+    "ladder-Qwen3-14B-seed1",
+    "L2-quarter-006"
+  ],
+  "h0029": [
+    "ladder-Qwen3-14B-seed1",
+    "L1-split-015"
+  ],
+  "h0030": [
+    "ladder-Qwen3-14B-seed1",
+    "L3-route-015"
+  ],
+  "h0031": [
+    "ladder-Qwen3-14B-seed1",
+    "L4-limit-011"
+  ],
+  "h0032": [
+    "ladder-Qwen3-14B-seed1",
+    "L2-quarter-005"
+  ],
+  "h0033": [
+    "ladder-Qwen3-14B-seed1",
+    "L4-limit-017"
+  ],
+  "h0034": [
+    "ladder-Qwen3-14B-seed1",
+    "L1-split-000"
+  ],
+  "h0035": [
+    "ladder-Qwen3-14B-seed1",
+    "L1-split-003"
+  ],
+  "h0036": [
+    "ladder-Qwen3-14B-seed1",
+    "L1-split-016"
+  ],
+  "h0037": [
+    "ladder-Qwen3-14B-seed1",
+    "L4-limit-016"
+  ],
+  "h0038": [
+    "ladder-Qwen3-14B-seed1",
+    "L2-quarter-008"
+  ],
+  "h0039": [
+    "ladder-Qwen3-14B-seed1",
+    "L4-limit-019"
+  ],
+  "h0040": [
+    "ladder-Qwen3-14B-seed1",
+    "L3-route-008"
+  ],
+  "h0041": [
+    "ladder-Qwen3-14B-seed1",
+    "L1-split-013"
+  ],
+  "h0042": [
+    "ladder-Qwen3-14B-seed1",
+    "L3-route-000"
+  ],
+  "h0043": [
+    "ladder-Qwen3-14B-seed1",
+    "L2-quarter-019"
+  ],
+  "h0044": [
+    "ladder-Qwen3-14B-seed1",
+    "L2-quarter-000"
+  ],
+  "h0045": [
+    "ladder-Qwen3-14B-seed1",
+    "L4-limit-009"
+  ],
+  "h0046": [
+    "ladder-Qwen3-14B-seed1",
+    "L2-quarter-002"
+  ],
+  "h0047": [
+    "ladder-Qwen3-14B-seed1",
+    "L3-route-014"
+  ],
+  "h0048": [
+    "ladder-Qwen3-14B-seed1",
+    "L2-quarter-015"
+  ],
+  "h0049": [
+    "ladder-Qwen3-14B-seed1",
+    "L2-quarter-010"
+  ],
+  "h0050": [
+    "ladder-Qwen3-14B-seed1",
+    "L2-quarter-001"
+  ],
+  "h0051": [
+    "ladder-Qwen3-14B-seed1",
+    "L3-route-003"
+  ],
+  "h0052": [
+    "ladder-Qwen3-14B-seed1",
+    "L1-split-004"
+  ],
+  "h0053": [
+    "ladder-Qwen3-14B-seed1",
+    "L3-route-006"
+  ],
+  "h0054": [
+    "ladder-Qwen3-14B-seed1",
+    "L1-split-006"
+  ],
+  "h0055": [
+    "ladder-Qwen3-14B-seed1",
+    "L1-split-019"
+  ],
+  "h0056": [
+    "ladder-Qwen3-14B-seed1",
+    "L1-split-009"
+  ],
+  "h0057": [
+    "ladder-Qwen3-14B-seed1",
+    "L3-route-017"
+  ],
+  "h0058": [
+    "ladder-Qwen3-14B-seed1",
+    "L4-limit-012"
+  ],
+  "h0059": [
+    "ladder-Qwen3-14B-seed1",
+    "L4-limit-013"
+  ],
+  "h0060": [
+    "ladder-Qwen3-14B-seed1",
+    "L4-limit-010"
+  ],
+  "h0061": [
+    "ladder-Qwen3-14B-seed1",
+    "L2-quarter-014"
+  ],
+  "h0062": [
+    "ladder-Qwen3-14B-seed1",
+    "L3-route-018"
+  ],
+  "h0063": [
+    "ladder-Qwen3-14B-seed1",
+    "L2-quarter-012"
+  ],
+  "h0064": [
+    "ladder-Qwen3-14B-seed1",
+    "L1-split-012"
+  ],
+  "h0065": [
+    "ladder-Qwen3-14B-seed1",
+    "L4-limit-007"
+  ],
+  "h0066": [
+    "ladder-Qwen3-14B-seed1",
+    "L2-quarter-016"
+  ],
+  "h0067": [
+    "ladder-Qwen3-14B-seed1",
+    "L1-split-017"
+  ],
+  "h0068": [
+    "ladder-Qwen3-14B-seed1",
+    "L4-limit-004"
+  ],
+  "h0069": [
+    "ladder-Qwen3-14B-seed1",
+    "L2-quarter-007"
+  ],
+  "h0070": [
+    "ladder-Qwen3-14B-seed1",
+    "L3-route-005"
+  ],
+  "h0071": [
+    "ladder-Qwen3-14B-seed1",
+    "L4-limit-001"
+  ],
+  "h0072": [
+    "ladder-Qwen3-14B-seed1",
+    "L2-quarter-018"
+  ],
+  "h0073": [
+    "ladder-Qwen3-14B-seed1",
+    "L3-route-011"
+  ],
+  "h0074": [
+    "ladder-Qwen3-14B-seed1",
+    "L4-limit-002"
+  ],
+  "h0075": [
+    "ladder-Qwen3-14B-seed1",
+    "L4-limit-005"
+  ],
+  "h0076": [
+    "ladder-Qwen3-14B-seed1",
+    "L2-quarter-013"
+  ],
+  "h0077": [
+    "ladder-Qwen3-14B-seed1",
+    "L1-split-005"
+  ],
+  "h0078": [
+    "ladder-Qwen3-14B-seed1",
+    "L3-route-013"
+  ],
+  "h0079": [
+    "ladder-Qwen3-14B-seed1",
+    "L3-route-009"
+  ]
+}

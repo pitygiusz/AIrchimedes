@@ -1,0 +1,30 @@
+{
+  "model": "Qwen/Qwen3-8B",
+  "revision": "b968826d9c46dd6066d109eabc6255188de91218",
+  "k": 3,
+  "seed": 7,
+  "limits": {
+    "reasoning": 4096,
+    "answer": 1024
+  },
+  "report": {
+    "diagnostic": {
+      "samples": 240,
+      "correct": 7,
+      "closed_reasoning": 147,
+      "median_answer_words": 192
+    },
+    "v3-test b_staircase": {
+      "samples": 150,
+      "correct": 0,
+      "closed_reasoning": 45,
+      "median_answer_words": 0
+    },
+    "v3-test c_chain": {
+      "samples": 150,
+      "correct": 0,
+      "closed_reasoning": 0,
+      "median_answer_words": 0
+    }
+  }
+}

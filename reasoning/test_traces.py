@@ -122,6 +122,34 @@ class Pipeline(unittest.TestCase):
         self.assertLess(report["diagnostic"]["correct"], 80)
         self.assertEqual(report["v3-test c_chain"]["samples"], 50)
 
+    def test_boxed_answer_counts_and_rescore_keeps_first_report(self):
+        task = {"kind": "diagnostic", "answer": "20"}
+        self.assertTrue(tr.score(task, "<think>\nx\n</think>\n\nSo $\\boxed{20}$.<|im_end|>"))
+        self.assertTrue(tr.score({"kind": "diagnostic", "answer": "5/3"}, "<think>\nx\n</think>\n\n$\\boxed{\\frac{5}{3}}$"))
+        self.assertTrue(tr.score(task, "<think>\nx\n</think>\n\n\\boxed{7}\nANSWER: 20"))     # ANSWER line wins
+        self.assertFalse(tr.score(task, "<think>\nx\n</think>\n\nThe area is 20."))           # neither form
+
+        class Fake:
+            revision = "abc"
+
+            def __init__(self, model):
+                pass
+
+            def __call__(self, prompts, k, seed):
+                return [[sample("<think>\nok\n</think>\n\n$\\boxed{20}$<|im_end|>")] * k for _ in prompts]
+
+        out = self.tmp / "dev"
+        tr.devcheck(argparse.Namespace(model="m", k=1, seed=1, out=out), make=Fake)
+        report = json.loads((out / "report.json").read_text())
+        report["report"]["diagnostic"]["correct"] = 0          # as if scored by the old rule
+        (out / "report.json").write_text(json.dumps(report))
+        tr.rescore(argparse.Namespace(out=out))
+        self.assertEqual(json.loads((out / "report-first.json").read_text())["report"]["diagnostic"]["correct"], 0)
+        new = json.loads((out / "report.json").read_text())
+        self.assertGreater(new["report"]["diagnostic"]["correct"], 0)
+        self.assertEqual(new["revision"], "abc")
+        self.assertIn("rescored", new)
+
 
 @unittest.skipUnless(TOKENIZER, "set AIRCHIMEDES_TOKENIZER to a Qwen3 tokenizer directory")
 class TraceEncoding(unittest.TestCase):

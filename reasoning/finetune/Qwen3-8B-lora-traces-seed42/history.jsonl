@@ -1,0 +1,5 @@
+{"epoch": 0, "validation_loss": 0.20199994202398544}
+{"step": 10, "epoch": 1, "loss": 0.16633633178126894, "grad_norm": 0.0721750259399414, "lr": 3.125e-05, "minutes": 8.8}
+{"step": 20, "epoch": 1, "loss": 0.17469395621267095, "grad_norm": 0.06376706063747406, "lr": 1.0416666666666668e-05, "minutes": 17.97}
+{"step": 25, "epoch": 1, "loss": 0.1346099880808719, "grad_norm": 0.12984684109687805, "lr": 0.0, "minutes": 21.71}
+{"epoch": 1, "validation_loss": 0.17280719606795655, "adapter_sha256": "493a618bf88cb1027726bfe22e320c5a47488260ad51d9e4a73c427df6ff75ac", "minutes": 22.54}

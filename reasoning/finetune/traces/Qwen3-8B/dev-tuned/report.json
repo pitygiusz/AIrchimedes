@@ -1,0 +1,30 @@
+{
+  "model": "Qwen3-8B-lora-traces-seed42",
+  "revision": "b968826d9c46dd6066d109eabc6255188de91218+adapter-sha256:493a618bf88cb1027726bfe22e320c5a47488260ad51d9e4a73c427df6ff75ac",
+  "k": 3,
+  "seed": 7,
+  "limits": {
+    "reasoning": 4096,
+    "answer": 1024
+  },
+  "report": {
+    "diagnostic": {
+      "samples": 240,
+      "correct": 145,
+      "closed_reasoning": 155,
+      "median_answer_words": 213
+    },
+    "v3-test b_staircase": {
+      "samples": 150,
+      "correct": 0,
+      "closed_reasoning": 61,
+      "median_answer_words": 0
+    },
+    "v3-test c_chain": {
+      "samples": 150,
+      "correct": 0,
+      "closed_reasoning": 0,
+      "median_answer_words": 0
+    }
+  }
+}

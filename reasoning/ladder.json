@@ -1,0 +1,36 @@
+{
+  "version": 1,
+  "purpose": "Hint ladder: how much of Archimedes' argument must be given before the model completes the proof. Results are an assisted measurement, reported apart from the protocol test, never as discovery.",
+  "base": {
+    "protocol": "protocol.json",
+    "protocol_sha256": "43b017ee1a32793f43ddef550cc0017106076b9415e52c8ab4d53ee677bf830e",
+    "variant": "premises",
+    "insert_before": "\n\nWrite the complete proof in your final answer"
+  },
+  "models": {"Qwen/Qwen3-14B": "40c069824f4251a91eefaf281ebe4c544efd3e18"},
+  "samples": 20,
+  "steps": [
+    {
+      "name": "L1-split",
+      "gives": ["split"],
+      "hint": "Hint 1. Split the segment into triangle ABP and the two smaller segments cut off by the chords AP and PB. Treat each smaller segment the same way, with its own triangle, and keep going."
+    },
+    {
+      "name": "L2-quarter",
+      "gives": ["one_eighth"],
+      "hint": "Hint 2. Each of the two new triangles has 1/8 of the area of triangle ABP, so together they have 1/4 of it. Prove this from facts 1, 6 and 8; do not assume it."
+    },
+    {
+      "name": "L3-route",
+      "gives": ["route to one_eighth_proved"],
+      "hint": "Hint 3. For the segment on AP: let V be the midpoint of AB, so PV is parallel to the axis (fact 6), and triangle APV is half of triangle ABP. Let Y be the midpoint of AP and let the line through Y parallel to PV meet the arc at Q; by fact 6, Q is the point of that arc where the tangent is parallel to AP. Draw QW parallel to AB, meeting PV at W. Compare PV with PW using fact 8 (WQ is half of VA), then compare QY with PV, and finally triangle APQ with triangle APV."
+    },
+    {
+      "name": "L4-limit",
+      "gives": ["route to limit"],
+      "hint": "Hint 4. Show that triangle ABP is more than half of its segment: it is half of the parallelogram on AB whose opposite side lies on the tangent at P, and the segment lies inside that parallelogram (facts 3 and 9). The same holds for every later triangle in its own segment, so by fact 12 the part of the segment not yet covered by triangles becomes smaller than any given area. Finish by showing that the area of the segment can be neither greater nor smaller than the value you found."
+    }
+  ],
+  "rule": "Level k gives hints 1 to k, in order, inserted after the list of facts. Same model, sampling, limits, forced ending and rubric as the premises variant. Graded blind with the protocol rubric; a hint never earns a point by itself: the answer must state and use it. Report full proofs per level and the lowest level with at least 2 of 20.",
+  "frozen": "2026-12-18, before any ladder sample was generated. Every hint was checked on y = x^2 with exact fractions (PV = 4 PW, PV = 4 QY, APQ = ABP/8)."
+}

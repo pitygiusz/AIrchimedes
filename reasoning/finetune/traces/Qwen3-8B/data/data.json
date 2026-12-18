@@ -1,0 +1,40 @@
+{
+  "tasks_sha256": "6a9a8b6a834857a468161e162062d507fd1e146f2cbda9738c00b88023d39f62",
+  "raw_sha256": "ebcbaffdd2a06053559057308e9f4d431fdc9b1f1e208be34d33da802d96d83f",
+  "verdicts": {
+    "wrong or missing value": 225,
+    "mentions the reference": 680,
+    "ok": 693,
+    "unfinished": 1238,
+    "leak": 161,
+    "unverified": 23
+  },
+  "fields": [
+    "id",
+    "prompt",
+    "reasoning",
+    "completion"
+  ],
+  "files": {
+    "train.jsonl": {
+      "records": 387,
+      "sha256": "a3273d7af7dfde40f5aa9e0099f7a4b512472845d29991b858a6a21f927144f8",
+      "checked": 365,
+      "tasks": 1310,
+      "by_source": {
+        "v2": 308,
+        "v3": 79
+      }
+    },
+    "validation.jsonl": {
+      "records": 54,
+      "sha256": "f6530ef00e03072bdcdedb6b57c5709fdcfaa08450a8818d8db06d93b3ce42c6",
+      "checked": 53,
+      "tasks": 200,
+      "by_source": {
+        "v2": 53,
+        "v3": 1
+      }
+    }
+  }
+}

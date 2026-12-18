@@ -142,6 +142,11 @@ def numbers(text):
     return found
 
 
+def latex_fractions(text):
+    """\\frac{a}{b} and \\dfrac{a}{b} as a/b, so numbers() reads them."""
+    return re.sub(r"\\d?frac\{([^{}]*)\}\{([^{}]*)\}", r"\1/\2", text)
+
+
 def split_trace(text):
     """(reasoning, answer) of one sample, or None if it did not close its reasoning itself."""
     if text.count("</think>") != 1:
@@ -220,31 +225,55 @@ def score(task, text):
     parts = split_trace(text)
     answer = parts[1] if parts else ""
     if task["kind"] == "diagnostic":
-        lines = re.findall(r"ANSWER\b.*", answer)
-        got = numbers(lines[-1]) if lines else set()
+        # The ANSWER line the task asks for; Qwen3 often gives only \boxed{...}, which counts too.
+        lines = re.findall(r"ANSWER\b.*", answer) or re.findall(r"\\boxed\{([^{}]*(?:\{[^{}]*\}[^{}]*)*)\}", answer)
+        got = numbers(latex_fractions(lines[-1])) if lines else set()
         return Fraction(task["answer"]) in got
     return bool(task["claims"]) and all(Fraction(v) in numbers(answer) for v in task["claims"])
+
+
+def scored(rows, tasks):
+    """Mark each sample correct or not and sum up per task kind (v3 test: per family)."""
+    by_id = {t["id"]: t for t in tasks}
+    out, report = [], {}
+    for row in rows:
+        t = by_id[row["id"]]
+        parts = split_trace(row["text"])
+        ok = score(t, row["text"])
+        out.append({"id": row["id"], "sample": row["sample"], "correct": ok,
+                    **{k: v for k, v in row.items() if k not in ("id", "sample", "correct")}})
+        key = t["kind"] if t["kind"] == "diagnostic" else f"v3-test {t['family']}"
+        r = report.setdefault(key, {"samples": 0, "correct": 0, "closed_reasoning": 0, "answer_words": []})
+        r["samples"] += 1
+        r["correct"] += ok
+        r["closed_reasoning"] += parts is not None
+        r["answer_words"].append(len(parts[1].split()) if parts else 0)
+    for r in report.values():
+        words = sorted(r.pop("answer_words"))
+        r["median_answer_words"] = words[len(words) // 2]
+    return out, report
+
+
+def rescore(args):
+    """Score a finished devcheck again with the current rules; the first report is kept as report-first.json."""
+    rows = fl.read_jsonl(args.out / "answers.jsonl")
+    rows, report = scored(rows, dev_tasks())
+    first = args.out / "report-first.json"
+    if not first.exists():
+        first.write_bytes((args.out / "report.json").read_bytes())
+    record = json.loads(first.read_text())
+    record.update(report=report, rescored=time.strftime("%Y-%m-%d %H:%M:%S"))
+    (args.out / "answers.jsonl").write_text("".join(json.dumps(r, ensure_ascii=False) + "\n" for r in rows))
+    fl.write_json(args.out / "report.json", record)
+    print(json.dumps(report, indent=1))
 
 
 def devcheck(args, make=Generator):
     tasks = dev_tasks()
     gen = make(args.model)
     samples = gen([t["prompt"] for t in tasks], args.k, args.seed)
-    rows, report = [], {}
-    for t, ss in zip(tasks, samples):
-        for j, s in enumerate(ss):
-            parts = split_trace(s["text"])
-            ok = score(t, s["text"])
-            rows.append({"id": t["id"], "sample": j, "correct": ok, **s})
-            key = t["kind"] if t["kind"] == "diagnostic" else f"v3-test {t['family']}"
-            r = report.setdefault(key, {"samples": 0, "correct": 0, "closed_reasoning": 0, "answer_words": []})
-            r["samples"] += 1
-            r["correct"] += ok
-            r["closed_reasoning"] += parts is not None
-            r["answer_words"].append(len(parts[1].split()) if parts else 0)
-    for r in report.values():
-        words = sorted(r.pop("answer_words"))
-        r["median_answer_words"] = words[len(words) // 2]
+    rows = [{"id": t["id"], "sample": j, **s} for t, ss in zip(tasks, samples) for j, s in enumerate(ss)]
+    rows, report = scored(rows, tasks)
     args.out.mkdir(parents=True, exist_ok=True)
     (args.out / "answers.jsonl").write_text("".join(json.dumps(r, ensure_ascii=False) + "\n" for r in rows))
     fl.write_json(args.out / "report.json", {"model": args.model, "revision": gen.revision, "k": args.k,
@@ -279,6 +308,9 @@ def main():
     q.add_argument("--seed", type=int, default=7)
     q.add_argument("--out", type=Path, required=True)
     q.set_defaults(fn=devcheck)
+    q = sub.add_parser("rescore", help="score a finished devcheck again (answers.jsonl in --out)")
+    q.add_argument("--out", type=Path, required=True)
+    q.set_defaults(fn=rescore)
     args = p.parse_args()
     args.fn(args)
 

@@ -1,0 +1,18 @@
+{
+  "model": "Qwen/Qwen3-8B",
+  "revision": "b968826d9c46dd6066d109eabc6255188de91218",
+  "tasks_sha256": "6a9a8b6a834857a468161e162062d507fd1e146f2cbda9738c00b88023d39f62",
+  "k": 2,
+  "seed": 42,
+  "sampling": {
+    "temperature": 0.6,
+    "top_p": 0.95,
+    "top_k": 20
+  },
+  "limits": {
+    "reasoning": 4096,
+    "answer": 1024
+  },
+  "minutes": 262.2,
+  "raw_sha256": "ebcbaffdd2a06053559057308e9f4d431fdc9b1f1e208be34d33da802d96d83f"
+}
