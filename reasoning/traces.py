@@ -1,0 +1,287 @@
+#!/usr/bin/env python3
+"""Reasoning traces written by the model itself, as training data (plan in FINETUNE.md, round 2).
+
+  tasks     (Mac) choose the prompts and write finetune/traces/tasks.jsonl
+  generate  (GPU) sample k answers per task with thinking on, with vLLM, into <out>/raw.jsonl
+  filter    (any) keep at most one checked trace per task; write <out>/data/{train,validation}.jsonl
+            and data.json in the format finetune_lora.py loads
+  devcheck  (GPU) development measurement of a model: diagnostic tasks and the test split of
+            corpus v3, never the protocol question
+
+Tasks:
+  v2  records with numeric claims; the model gets the plain question. A trace is kept only if
+      every claimed value appears in its final answer.
+  v3  every record; the model also gets the corpus proof as a reference and is asked to work the
+      problem itself. The trace is trained with the plain question only. Values are checked where
+      the record has claims; traces of records without claims are kept unverified (marked).
+Every kept trace passes the leak check on reasoning and answer, has no mention of the reference,
+finished its reasoning and answer on its own, and is in English.
+"""
+import argparse
+import hashlib
+import json
+import random
+import re
+import sys
+import time
+from fractions import Fraction
+from pathlib import Path
+
+HERE = Path(__file__).resolve().parent
+sys.path.insert(0, str(HERE))
+sys.path.insert(0, str(HERE / "corpus-v3"))
+import build_v3 as v3  # noqa: E402
+import finetune_lora as fl  # noqa: E402
+
+TRACES = HERE / "finetune" / "traces"
+TASKS = TRACES / "tasks.jsonl"
+COUNTS = {"train": {"v3": None, "v2": 500}, "validation": {"v3": None, "v2": 100}}   # None: all records
+HINT = ("\n\nA reference solution is given below. Do not copy it and do not mention it: think the problem through "
+        "yourself, then write a complete proof in your final answer.\n\nReference solution:\n{reference}")
+FINAL = "\n\nGive the full reasoning in your final answer."
+MENTIONS = ["reference", "hint", "given solution", "provided solution", "solution above", "solution below"]
+LIMITS = {"reasoning": 4096, "answer": 1024}
+SAMPLING = {"temperature": 0.6, "top_p": 0.95, "top_k": 20}   # the protocol's sampling settings
+
+
+# ---------- tasks (Mac) ----------
+
+def claim_values(row):
+    return [c["value"] for c in row.get("numeric_claims", [])]
+
+
+def tasks(args):
+    held_out = fl.held_out_texts(fl.ROOT)
+    out = []
+    for split, counts in COUNTS.items():
+        v3_rows, _ = fl.checked_rows(args.v3, "v3", split, held_out)
+        v2_rows, _ = fl.checked_rows(args.v2, "v2", split, held_out)
+        v2_pool = [r for r in v2_rows if r["numeric_claims"]]
+        v2_rows, _ = fl.stratified(v2_pool, counts["v2"], args.seed)
+        for r in v3_rows:
+            out.append({"id": r["id"], "split": split, "source": "v3", "mode": "hint",
+                        "prompt": r["prompt"] + FINAL,
+                        "gen_prompt": r["prompt"] + FINAL + HINT.format(reference=r["completion"]),
+                        "claims": claim_values(r), "reference_words": len(r["completion"].split())})
+        for r in v2_rows:
+            out.append({"id": r["id"], "split": split, "source": "v2", "mode": "plain",
+                        "prompt": r["prompt"] + FINAL, "gen_prompt": r["prompt"] + FINAL,
+                        "claims": claim_values(r), "reference_words": len(r["completion"].split())})
+    for t in out:
+        if leak_terms(t["gen_prompt"]):
+            sys.exit(f"{t['id']}: leak in a task prompt")
+    args.out.parent.mkdir(parents=True, exist_ok=True)
+    args.out.write_text("".join(json.dumps(t, ensure_ascii=False) + "\n" for t in out))
+    print(f"{len(out)} tasks in {args.out}: " + ", ".join(
+        f"{s} {sum(t['split'] == s for t in out)}" for s in COUNTS))
+
+
+def leak_terms(text):
+    return v3.leak_terms(text)
+
+
+# ---------- generation (GPU) ----------
+
+class Generator:
+    """One vLLM engine; every prompt in one batch, k samples each, thinking on, one phase."""
+
+    def __init__(self, model):
+        import run_gpu as rg
+        from vllm import LLM, SamplingParams
+        path = rg.local_model(model)
+        self.revision = json.loads((path / "complete.json").read_text())["revision"]
+        self.params = SamplingParams
+        self.llm = LLM(model=str(path), dtype="bfloat16", max_model_len=8192, gpu_memory_utilization=0.9,
+                       generation_config="vllm")
+        self.tokenizer = self.llm.get_tokenizer()
+        eos = json.loads((path / "generation_config.json").read_text())["eos_token_id"]
+        self.eos = sorted({eos} if isinstance(eos, int) else set(eos))
+
+    def __call__(self, prompts, k, seed):
+        ids = [self.tokenizer.apply_chat_template([{"role": "user", "content": p}], add_generation_prompt=True,
+                                                  tokenize=True, return_dict=False, enable_thinking=True)
+               for p in prompts]
+        params = [self.params(n=k, max_tokens=LIMITS["reasoning"] + LIMITS["answer"], seed=seed + i,
+                              stop_token_ids=self.eos, **SAMPLING) for i in range(len(prompts))]
+        outs = self.llm.generate([{"prompt_token_ids": x} for x in ids], params, use_tqdm=True)
+        return [[{"text": self.tokenizer.decode(o.token_ids, skip_special_tokens=False),
+                  "tokens": len(o.token_ids), "finish": o.finish_reason} for o in out.outputs] for out in outs]
+
+
+def generate(args, make=Generator):
+    rows = fl.read_jsonl(args.tasks)
+    args.out.mkdir(parents=True, exist_ok=True)
+    gen = make(args.model)
+    start = time.time()
+    samples = gen([t["gen_prompt"] for t in rows], args.k, args.seed)
+    raw = [{"id": t["id"], "sample": j, **s} for t, ss in zip(rows, samples) for j, s in enumerate(ss)]
+    (args.out / "raw.jsonl").write_text("".join(json.dumps(r, ensure_ascii=False) + "\n" for r in raw))
+    fl.write_json(args.out / "generation.json", {
+        "model": args.model, "revision": gen.revision, "tasks_sha256": fl.sha256(args.tasks), "k": args.k,
+        "seed": args.seed, "sampling": SAMPLING, "limits": LIMITS, "minutes": round((time.time() - start) / 60, 1),
+        "raw_sha256": fl.sha256(args.out / "raw.jsonl")})
+    print(f"{len(raw)} samples in {args.out / 'raw.jsonl'}")
+
+
+# ---------- filter (any machine) ----------
+
+NUMBER = re.compile(r"(?<![\w.])-?\d+(?:\.\d+)?(?:\s*(?:/|:)\s*\d+(?:\.\d+)?)?")
+
+
+def numbers(text):
+    """Every number in the text as a Fraction; a/b and a : b count as one number."""
+    found = set()
+    for m in NUMBER.finditer(text.replace(",", "")):
+        parts = re.split(r"\s*[/:]\s*", m.group())
+        try:
+            value = Fraction(parts[0]) / (Fraction(parts[1]) if len(parts) == 2 else 1)
+        except (ZeroDivisionError, ValueError):
+            continue
+        found.add(value)
+        found.update(Fraction(p) for p in parts)
+    return found
+
+
+def split_trace(text):
+    """(reasoning, answer) of one sample, or None if it did not close its reasoning itself."""
+    if text.count("</think>") != 1:
+        return None
+    head, tail = text.split("</think>", 1)
+    reasoning = head.replace("<think>", "").strip()
+    answer = tail.replace("<|im_end|>", "").replace("<|endoftext|>", "").strip()
+    return (reasoning, answer) if reasoning and answer else None
+
+
+def verdict(task, sample):
+    """'ok', 'unverified' or the reason for rejection."""
+    if sample["finish"] != "stop":
+        return "unfinished"
+    parts = split_trace(sample["text"])
+    if parts is None:
+        return "no closed reasoning"
+    reasoning, answer = parts
+    text = (reasoning + " " + answer).lower()
+    if re.search(r"[　-鿿]", text):
+        return "not English"
+    if leak_terms(reasoning + " " + answer):
+        return "leak"
+    if any(m in text for m in MENTIONS):
+        return "mentions the reference"
+    if len(answer.split()) < max(40, task["reference_words"] // 2):
+        return "answer too short"
+    if task["claims"]:
+        got = numbers(answer)
+        if not all(Fraction(v) in got for v in task["claims"]):
+            return "wrong or missing value"
+        return "ok"
+    return "unverified"
+
+
+def filter_(args):
+    tasks = {t["id"]: t for t in fl.read_jsonl(args.tasks)}
+    raw = fl.read_jsonl(args.raw)
+    kept, reasons = {}, {}
+    for s in sorted(raw, key=lambda r: (r["id"], r["sample"])):
+        v = verdict(tasks[s["id"]], s)
+        reasons[v] = reasons.get(v, 0) + 1
+        if v in ("ok", "unverified") and s["id"] not in kept:
+            reasoning, answer = split_trace(s["text"])
+            kept[s["id"]] = {"id": s["id"], "prompt": tasks[s["id"]]["prompt"], "reasoning": reasoning,
+                             "completion": answer, "checked": v == "ok"}
+    out = args.out
+    out.mkdir(parents=True, exist_ok=True)
+    record = {"tasks_sha256": fl.sha256(args.tasks), "raw_sha256": fl.sha256(args.raw), "verdicts": reasons,
+              "fields": ["id", "prompt", "reasoning", "completion"], "files": {}}
+    for split in COUNTS:
+        rows = [kept[i] for i in sorted(kept) if tasks[i]["split"] == split]
+        path = out / f"{split}.jsonl"
+        path.write_text("".join(json.dumps({k: r[k] for k in record["fields"]}, ensure_ascii=False) + "\n"
+                                for r in rows))
+        record["files"][path.name] = {
+            "records": len(rows), "sha256": fl.sha256(path), "checked": sum(r["checked"] for r in rows),
+            "tasks": sum(t["split"] == split for t in tasks.values()),
+            "by_source": {s: sum(tasks[r["id"]]["source"] == s for r in rows) for s in ("v2", "v3")}}
+    fl.write_json(out / "data.json", record)
+    print(json.dumps({"verdicts": reasons, **{k: v["records"] for k, v in record["files"].items()}}))
+
+
+# ---------- devcheck (GPU) ----------
+
+def dev_tasks():
+    """Diagnostic tasks (final number checked) and the corpus v3 test split (values checked where claimed)."""
+    diag = [{"id": t["id"], "prompt": t["question"], "answer": t["answer"], "kind": "diagnostic"}
+            for t in fl.read_jsonl(HERE / "diagnostic" / "tasks.jsonl")]
+    test = [{"id": r["id"], "prompt": r["prompt"] + FINAL, "claims": claim_values(r), "kind": "v3-test",
+             "family": r["family_id"]} for r in fl.read_jsonl(fl.CORPUS_V3 / "test.jsonl")]
+    return diag + test
+
+
+def score(task, text):
+    parts = split_trace(text)
+    answer = parts[1] if parts else ""
+    if task["kind"] == "diagnostic":
+        lines = re.findall(r"ANSWER\b.*", answer)
+        got = numbers(lines[-1]) if lines else set()
+        return Fraction(task["answer"]) in got
+    return bool(task["claims"]) and all(Fraction(v) in numbers(answer) for v in task["claims"])
+
+
+def devcheck(args, make=Generator):
+    tasks = dev_tasks()
+    gen = make(args.model)
+    samples = gen([t["prompt"] for t in tasks], args.k, args.seed)
+    rows, report = [], {}
+    for t, ss in zip(tasks, samples):
+        for j, s in enumerate(ss):
+            parts = split_trace(s["text"])
+            ok = score(t, s["text"])
+            rows.append({"id": t["id"], "sample": j, "correct": ok, **s})
+            key = t["kind"] if t["kind"] == "diagnostic" else f"v3-test {t['family']}"
+            r = report.setdefault(key, {"samples": 0, "correct": 0, "closed_reasoning": 0, "answer_words": []})
+            r["samples"] += 1
+            r["correct"] += ok
+            r["closed_reasoning"] += parts is not None
+            r["answer_words"].append(len(parts[1].split()) if parts else 0)
+    for r in report.values():
+        words = sorted(r.pop("answer_words"))
+        r["median_answer_words"] = words[len(words) // 2]
+    args.out.mkdir(parents=True, exist_ok=True)
+    (args.out / "answers.jsonl").write_text("".join(json.dumps(r, ensure_ascii=False) + "\n" for r in rows))
+    fl.write_json(args.out / "report.json", {"model": args.model, "revision": gen.revision, "k": args.k,
+                                              "seed": args.seed, "limits": LIMITS, "report": report})
+    print(json.dumps(report, indent=1))
+
+
+def main():
+    p = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
+    sub = p.add_subparsers(required=True)
+    q = sub.add_parser("tasks")
+    q.add_argument("--v2", type=Path, default=fl.CORPUS)
+    q.add_argument("--v3", type=Path, default=fl.CORPUS_V3)
+    q.add_argument("--seed", type=int, default=42)
+    q.add_argument("--out", type=Path, default=TASKS)
+    q.set_defaults(fn=tasks)
+    q = sub.add_parser("generate")
+    q.add_argument("model")
+    q.add_argument("--tasks", type=Path, default=TASKS)
+    q.add_argument("--k", type=int, default=2)
+    q.add_argument("--seed", type=int, default=42)
+    q.add_argument("--out", type=Path, required=True)
+    q.set_defaults(fn=generate)
+    q = sub.add_parser("filter")
+    q.add_argument("--tasks", type=Path, default=TASKS)
+    q.add_argument("--raw", type=Path, required=True)
+    q.add_argument("--out", type=Path, required=True)
+    q.set_defaults(fn=filter_)
+    q = sub.add_parser("devcheck")
+    q.add_argument("model")
+    q.add_argument("--k", type=int, default=3)
+    q.add_argument("--seed", type=int, default=7)
+    q.add_argument("--out", type=Path, required=True)
+    q.set_defaults(fn=devcheck)
+    args = p.parse_args()
+    args.fn(args)
+
+
+if __name__ == "__main__":
+    main()

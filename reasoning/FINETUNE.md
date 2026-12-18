@@ -115,3 +115,75 @@ pomiaru. Gotowego przebiegu `train` nie da się nadpisać.
 
 Testy: `AIRCHIMEDES_TOKENIZER=<katalog tokenizera Qwen3> .venv/bin/python -m unittest reasoning/test_finetune_lora.py`
 (z małym losowym Qwen3 na CPU; bez zmiennej część testów jest pomijana).
+
+## Runda 2: ślady rozumowania modelu (plan zapisany 2026-12-18)
+
+Zapisany po pomiarze 8B z rundy 1, przed jego oceną w ciemno i przed jakimkolwiek treningiem
+rundy 2. Runda 1 jest dokańczana bez zmian (14B) i oceniana zgodnie z planem powyżej.
+
+### Dlaczego
+
+Automatyczny przegląd 8B po rundzie 1 (przed oceną w ciemno):
+- odpowiedzi skróciły się do stylu danych: mediana w premises 114 tokenów zamiast 912,
+  23/50 to sama linia `RATIO:`;
+- model zapomina: 4/3 w knowledge 12/20 zamiast 20/20, w free 14/50 zamiast 36/50;
+- strata walidacyjna najniższa po 1. epoce (1,97), po 2. wyższa (2,20);
+- rozumowanie zmieniło się w dobrą stronę (cytuje fakty, próbuje wyczerpywania), ale się myli.
+
+Przyczyny: krótkie odpowiedzi w danych, pusty blok myślenia (model ćwiczy odpowiadanie bez
+myślenia), zbyt mocny trening.
+
+### Zmiany
+
+1. **Dane: ślady rozumowania samego modelu** (`traces.py`). Generuje je model bazowy danego
+   ramienia, z myśleniem, ustawieniami losowania z protokołu, limitem 4096 + 1024 tokeny w jednej
+   fazie (bez wymuszonego zakończenia), k = 2 próby na zadanie.
+   - Zadania: cały train v3 (810) z dowodem z korpusu jako wzorem w pytaniu przy generowaniu
+     („nie kopiuj, nie wspominaj”); 500 rekordów train v2 z liczbami, bez wzoru, losowanych
+     proporcjonalnie po rodzinach. Walidacja: 100 v3 i 100 v2 w ten sam sposób.
+   - Do treningu idzie samo pytanie (bez wzoru) z dopiskiem „Give the full reasoning in your
+     final answer.”, a celem jest całe rozumowanie i odpowiedź modelu.
+   - Filtr: rozumowanie i odpowiedź zakończone samodzielnie, jedno `</think>`, po angielsku,
+     bez przecieku (lista z `prepare` i z korpusu v3, w rozumowaniu i w odpowiedzi), bez
+     wzmianki o wzorze, odpowiedź co najmniej połowy długości wzoru (min. 40 słów), wszystkie
+     wartości z `numeric_claims` obecne w odpowiedzi. Rekordy v3 bez liczb przechodzą jako
+     niesprawdzone (oznaczone w `data.json`). Najwyżej jeden ślad na zadanie.
+2. **Strata** na bloku myślenia, odpowiedzi i `<|im_end|>`; pytanie zamaskowane.
+3. **Łagodniej**: 1 epoka, lr 5e-5, mikro-batch 1, akumulacja 16, `--max-tokens 6144`;
+   reszta jak w rundzie 1 (r = 16, alpha = 32, ziarno 42). Bez wyboru epoki.
+4. **Pomiar pośredni przed pomiarem protokołem** (`traces.py devcheck`, k = 3): 80 zadań
+   diagnostycznych (sprawdzana liczba) i test korpusu v3 (`c_chain`: wartości;
+   `b_staircase`: tylko domknięcie rozumowania i długość odpowiedzi). Na modelu bazowym i
+   douczonym. Pytania protokołu nie są tu używane.
+   Pełny pomiar protokołem tylko jeśli douczony model: (a) ma trafność diagnostyczną nie
+   niższą od bazowego o więcej niż 5 punktów procentowych i (b) medianę długości odpowiedzi
+   co najmniej połowę bazowej. Inaczej zatrzymujemy się i raportujemy.
+5. **Najpierw tylko 8B.** O rundzie 2 dla 14B decydujemy po ocenie w ciemno 8B z rundy 2.
+6. Pomiar: `run_gpu.py run Qwen3-8B-lora-traces-seed42 --seed 1`; ocena w ciemno w jednym
+   arkuszu z `--seed 3` i z rundą 1.
+
+Szacunek na A40 dla 8B (nie mierzony): generowanie 1–1,5 h, trening 1–2 h, dwa pomiary pośrednie
+po około 15 min, pomiar protokołem około 45 min; łącznie 3,5–4,5 h, około 2–2,7 USD.
+
+### Komendy (8B)
+
+```bash
+# Mac
+python3 reasoning/traces.py tasks                     # finetune/traces/tasks.jsonl (1510 zadań)
+scp ... reasoning/{traces.py,finetune_lora.py,run_gpu.py,run_reasoning.py,protocol.json}
+scp ... reasoning/corpus-v3/{build_v3.py,test.jsonl} reasoning/diagnostic/tasks.jsonl reasoning/finetune/traces/tasks.jsonl
+
+# maszyna
+$P reasoning/traces.py devcheck Qwen/Qwen3-8B --out reasoning/finetune/traces/Qwen3-8B/dev-base
+$P reasoning/traces.py generate Qwen/Qwen3-8B --out reasoning/finetune/traces/Qwen3-8B
+$P reasoning/traces.py filter --raw reasoning/finetune/traces/Qwen3-8B/raw.jsonl --out reasoning/finetune/traces/Qwen3-8B/data
+$T reasoning/finetune_lora.py train Qwen/Qwen3-8B --tag traces --data reasoning/finetune/traces/Qwen3-8B/data \
+   --epochs 1 --lr 5e-5 --micro-batch 1 --accumulation 16 --max-tokens 6144
+$T reasoning/finetune_lora.py merge Qwen/Qwen3-8B --tag traces
+$P reasoning/traces.py devcheck Qwen3-8B-lora-traces-seed42 --out reasoning/finetune/traces/Qwen3-8B/dev-tuned
+$P reasoning/run_gpu.py run Qwen3-8B-lora-traces-seed42 --seed 1   # tylko jeśli warunek z punktu 4
+```
+
+`traces.py` importuje `corpus-v3/build_v3.py` (lista zakazanych terminów), `finetune_lora.py` i
+`run_gpu.py`; pliki `.jsonl` śladów nie trafiają do repozytorium (`.gitignore`), tylko
+`generation.json`, `data.json` i raporty pomiarów pośrednich.

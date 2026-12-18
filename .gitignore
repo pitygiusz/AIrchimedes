@@ -10,3 +10,5 @@ __pycache__/
 **/pythia-*/checkpoint-epoch-*/
 **/pythia-v2-*/checkpoints/
 reasoning/finetune/data/*.jsonl
+reasoning/finetune/traces/**/*.jsonl
+reasoning/finetune/traces/*.jsonl

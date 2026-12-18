@@ -173,28 +173,41 @@ def load_data(data, split):
     if sha256(path) != meta["sha256"]:
         sys.exit(f"{path} does not match data.json: run `prepare` again.")
     rows = read_jsonl(path)
-    if len(rows) != meta["records"] or any(set(r) != {"id", "prompt", "completion"} for r in rows):
+    allowed = ({"id", "prompt", "completion"}, {"id", "prompt", "reasoning", "completion"})
+    if len(rows) != meta["records"] or any(set(r) not in allowed for r in rows):
         sys.exit(f"{path} has unexpected records.")
     return rows, meta["sha256"]
 
 
 # ---------- tokenization ----------
 
-def encode(tokenizer, prompt, completion):
-    """input ids and labels; only the completion and <|im_end|> are targets."""
+def encode(tokenizer, prompt, completion, reasoning=None):
+    """input ids and labels.
+
+    Without reasoning: an empty thinking block as input; only the completion and <|im_end|> are targets.
+    With reasoning (a trace written by the model): the thinking block, completion and <|im_end|> are targets.
+    """
     head = tokenizer.apply_chat_template([{"role": "user", "content": prompt}], add_generation_prompt=True,
                                          tokenize=True, return_dict=False, enable_thinking=True)
-    think = tokenizer.encode(THINK, add_special_tokens=False)
-    answer = tokenizer.encode(completion + END, add_special_tokens=False)
-    ids = list(head) + think + answer
-    return ids, [-100] * (len(head) + len(think)) + answer
+    if reasoning is None:
+        think = tokenizer.encode(THINK, add_special_tokens=False)
+        answer = tokenizer.encode(completion + END, add_special_tokens=False)
+        return list(head) + think + answer, [-100] * (len(head) + len(think)) + answer
+    target = tokenizer.encode(f"<think>\n{reasoning}\n</think>\n\n{completion}{END}", add_special_tokens=False)
+    return list(head) + target, [-100] * len(head) + target
 
 
-def check_encoding(tokenizer, prompt, completion):
+def example(tokenizer, row):
+    return encode(tokenizer, row["prompt"], row["completion"], row.get("reasoning"))
+
+
+def check_encoding(tokenizer, prompt, completion, reasoning=None):
     """The pieces must tokenize exactly as the model's own chat template renders the turn."""
-    ids, _ = encode(tokenizer, prompt, completion)
-    full = tokenizer.apply_chat_template([{"role": "user", "content": prompt},
-                                          {"role": "assistant", "content": completion}], tokenize=True,
+    ids, _ = encode(tokenizer, prompt, completion, reasoning)
+    turn = {"role": "assistant", "content": completion}
+    if reasoning is not None:
+        turn["reasoning_content"] = reasoning
+    full = tokenizer.apply_chat_template([{"role": "user", "content": prompt}, turn], tokenize=True,
                                          return_dict=False)
     if list(full[:len(ids)]) != ids or tokenizer.decode(full[len(ids):]).strip():
         sys.exit("Training tokens differ from the chat template of this tokenizer.")
@@ -242,6 +255,11 @@ def validation_loss(model, examples, size, pad, device):
 
 # ---------- train (GPU) ----------
 
+def run_name(args):
+    tag = f"-{args.tag}" if getattr(args, "tag", None) else ""
+    return f"{args.model.split('/')[-1]}-lora{tag}-seed{args.seed}"
+
+
 def base_model(name):
     path = MODELS / name.split("/")[-1]
     if not (path / "complete.json").exists():
@@ -261,7 +279,7 @@ def train(args):
     from peft import LoraConfig, get_peft_model
     from transformers import AutoModelForCausalLM, AutoTokenizer
 
-    stem = f"{args.model.split('/')[-1]}-lora-seed{args.seed}"
+    stem = run_name(args)
     out, weights = args.runs / stem, MODELS / f"{stem}-adapter"
     if (out / "settings.json").exists():
         sys.exit(f"{out} exists. Use another --seed; finished runs are never overwritten.")
@@ -276,9 +294,10 @@ def train(args):
     random.seed(args.seed)
     torch.manual_seed(args.seed)
     tokenizer = AutoTokenizer.from_pretrained(path)
-    check_encoding(tokenizer, train_rows[0]["prompt"], train_rows[0]["completion"])
-    train_ex = [encode(tokenizer, r["prompt"], r["completion"]) for r in train_rows]
-    val_ex = [encode(tokenizer, r["prompt"], r["completion"]) for r in val_rows]
+    check_encoding(tokenizer, train_rows[0]["prompt"], train_rows[0]["completion"], train_rows[0].get("reasoning"))
+    train_ex = [example(tokenizer, r) for r in train_rows]
+    val_ex = [example(tokenizer, r) for r in val_rows]
+    traces = "reasoning" in train_rows[0]
     longest = max(len(x) for x, _ in train_ex + val_ex)
     if longest > args.max_tokens:
         sys.exit(f"An example has {longest} tokens, above --max-tokens {args.max_tokens}.")
@@ -303,7 +322,9 @@ def train(args):
         "data": {"train_sha256": train_sha, "validation_sha256": val_sha, "train_records": len(train_ex),
                  "validation_records": len(val_ex), "longest_tokens": longest,
                  "target_tokens": sum(sum(t != -100 for t in y) for _, y in train_ex)},
-        "format": "chat turn, empty <think></think> as input, loss on completion and <|im_end|> only",
+        "format": ("chat turn with the model's own reasoning; loss on thinking block, completion and <|im_end|>"
+                   if traces else "chat turn, empty <think></think> as input, loss on completion and <|im_end|> only"),
+        "data_dir": str(args.data), "tag": getattr(args, "tag", None),
         "remeasure_seed3": str(seed3) if seed3 else None,
         "skip_remeasure_check": args.skip_remeasure_check,
         "hyperparameters": {k: getattr(args, k) for k in DEFAULTS}, "optimizer_steps": steps,
@@ -357,7 +378,7 @@ def merge(args):
     from peft import PeftModel
     from transformers import AutoModelForCausalLM
 
-    stem = f"{args.model.split('/')[-1]}-lora-seed{args.seed}"
+    stem = run_name(args)
     settings = json.loads((args.runs / stem / "settings.json").read_text())
     epoch = args.epoch or settings["hyperparameters"]["epochs"]
     adapter = MODELS / f"{stem}-adapter" / f"epoch-{epoch}"
@@ -404,11 +425,13 @@ def main():
     q.add_argument("--runs", type=Path, default=RUNS)
     q.add_argument("--results", type=Path, default=RESULTS)
     q.add_argument("--skip-remeasure-check", action="store_true")
+    q.add_argument("--tag", help="names the run, e.g. traces: <model>-lora-traces-seed42")
     q.set_defaults(fn=train)
     q = sub.add_parser("merge")
     q.add_argument("model")
     q.add_argument("--seed", type=int, default=DEFAULTS["seed"])
     q.add_argument("--epoch", type=int, help="default: the last epoch")
+    q.add_argument("--tag")
     q.add_argument("--runs", type=Path, default=RUNS)
     q.set_defaults(fn=merge)
     args = p.parse_args()
