@@ -1,0 +1,13 @@
+{
+  "model": "Qwen3-14B-lora-seed42",
+  "revision": "40c069824f4251a91eefaf281ebe4c544efd3e18+adapter-sha256:79a9c91ef00e119073db82f3550f84615abf1dd8244a754e6c6409c239128c66",
+  "protocol_sha256": "43b017ee1a32793f43ddef550cc0017106076b9415e52c8ab4d53ee677bf830e",
+  "seed": 1,
+  "batch": 50,
+  "sampling": {
+    "temperature": 0.6,
+    "top_p": 0.95,
+    "top_k": 20,
+    "enable_thinking": true
+  }
+}

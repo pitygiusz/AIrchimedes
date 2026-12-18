@@ -1,0 +1,36 @@
+Loading checkpoint shards:   0%|          | 0/8 [00:00<?, ?it/s]Loading checkpoint shards:  12%|█▎        | 1/8 [00:00<00:02,  2.38it/s]Loading checkpoint shards:  25%|██▌       | 2/8 [00:00<00:03,  1.98it/s]Loading checkpoint shards:  38%|███▊      | 3/8 [00:01<00:02,  1.89it/s]Loading checkpoint shards:  50%|█████     | 4/8 [00:02<00:02,  1.78it/s]Loading checkpoint shards:  62%|██████▎   | 5/8 [00:02<00:01,  1.73it/s]Loading checkpoint shards:  75%|███████▌  | 6/8 [00:03<00:01,  1.68it/s]Loading checkpoint shards:  88%|████████▊ | 7/8 [00:04<00:00,  1.65it/s]Loading checkpoint shards: 100%|██████████| 8/8 [00:04<00:00,  2.05it/s]Loading checkpoint shards: 100%|██████████| 8/8 [00:04<00:00,  1.88it/s]
+/root/train/lib/python3.12/site-packages/triton/knobs.py:504: UserWarning: TRITON_DEFAULT_FP_FUSION is unset: defaulting to FP fusion ENABLED for backward compatibility in Triton 3.9. The default will change to DISABLED in Triton 3.10; set TRITON_DEFAULT_FP_FUSION=1 to keep fusion enabled or =0 to adopt the new default early and silence this warning.
+  warn_once(FP_FUSION_DEFAULT_WARNING)
+{"epoch": 0, "validation_loss": 2.623160627865241}
+{"step": 10, "epoch": 1, "loss": 1.4363927083333334, "grad_norm": 0.8076297640800476, "lr": 9.964412811387901e-05, "minutes": 1.69}
+{"step": 20, "epoch": 1, "loss": 0.8219638327748979, "grad_norm": 0.4524633288383484, "lr": 9.608540925266905e-05, "minutes": 3.84}
+{"step": 30, "epoch": 1, "loss": 0.8370522336074192, "grad_norm": 0.9861222505569458, "lr": 9.252669039145908e-05, "minutes": 5.65}
+{"step": 40, "epoch": 1, "loss": 0.3426078706820721, "grad_norm": 0.9909661412239075, "lr": 8.896797153024912e-05, "minutes": 7.38}
+{"step": 50, "epoch": 1, "loss": 0.06439107325558255, "grad_norm": 0.7868654727935791, "lr": 8.540925266903916e-05, "minutes": 9.15}
+{"step": 60, "epoch": 1, "loss": 0.02368584336905644, "grad_norm": 0.7938272356987, "lr": 8.18505338078292e-05, "minutes": 10.94}
+{"step": 70, "epoch": 1, "loss": 0.04466024370335821, "grad_norm": 1.0372267961502075, "lr": 7.829181494661922e-05, "minutes": 12.89}
+{"step": 80, "epoch": 1, "loss": 0.018797310803710506, "grad_norm": 0.5850147008895874, "lr": 7.473309608540926e-05, "minutes": 14.54}
+{"step": 90, "epoch": 1, "loss": 0.012884479026095998, "grad_norm": 0.4534759223461151, "lr": 7.11743772241993e-05, "minutes": 16.28}
+{"step": 100, "epoch": 1, "loss": 0.01896531024863003, "grad_norm": 0.676016092300415, "lr": 6.761565836298934e-05, "minutes": 18.17}
+{"step": 110, "epoch": 1, "loss": 0.008162338115397683, "grad_norm": 0.14928829669952393, "lr": 6.405693950177936e-05, "minutes": 20.24}
+{"step": 120, "epoch": 1, "loss": 0.008011947948397286, "grad_norm": 0.2959064841270447, "lr": 6.04982206405694e-05, "minutes": 22.02}
+{"step": 130, "epoch": 1, "loss": 0.012936504203701658, "grad_norm": 0.17233842611312866, "lr": 5.693950177935944e-05, "minutes": 23.82}
+{"step": 140, "epoch": 1, "loss": 0.0034851575719899146, "grad_norm": 0.09066540747880936, "lr": 5.338078291814946e-05, "minutes": 25.76}
+{"epoch": 1, "validation_loss": 1.8931302770603486, "adapter_sha256": "f0e114c601a0a315c8460dd2c2c41e18d01fc8874511d782d3d9b6e09427f9f2", "minutes": 27.45}
+{"step": 150, "epoch": 2, "loss": 9.729996253828544e-05, "grad_norm": 0.009838961064815521, "lr": 4.9822064056939506e-05, "minutes": 28.5}
+{"step": 160, "epoch": 2, "loss": 0.00329224311837963, "grad_norm": 0.036495860666036606, "lr": 4.626334519572954e-05, "minutes": 30.31}
+{"step": 170, "epoch": 2, "loss": 0.0010142444928754727, "grad_norm": 0.16076715290546417, "lr": 4.270462633451958e-05, "minutes": 32.08}
+{"step": 180, "epoch": 2, "loss": 0.0026305922670773405, "grad_norm": 0.1104968935251236, "lr": 3.914590747330961e-05, "minutes": 33.73}
+{"step": 190, "epoch": 2, "loss": 0.002811131472012911, "grad_norm": 0.04512063413858414, "lr": 3.558718861209965e-05, "minutes": 35.55}
+{"step": 200, "epoch": 2, "loss": 0.002633496035725588, "grad_norm": 0.18415509164333344, "lr": 3.202846975088968e-05, "minutes": 37.49}
+{"step": 210, "epoch": 2, "loss": 0.002998218959377658, "grad_norm": 0.09044741839170456, "lr": 2.846975088967972e-05, "minutes": 39.22}
+{"step": 220, "epoch": 2, "loss": 0.0028726148047140193, "grad_norm": 0.05998879671096802, "lr": 2.4911032028469753e-05, "minutes": 41.2}
+{"step": 230, "epoch": 2, "loss": 0.0020989498693886866, "grad_norm": 0.07991959154605865, "lr": 2.135231316725979e-05, "minutes": 42.97}
+{"step": 240, "epoch": 2, "loss": 6.46021258362372e-05, "grad_norm": 0.00705689424648881, "lr": 1.7793594306049825e-05, "minutes": 44.9}
+{"step": 250, "epoch": 2, "loss": 0.00013112863444546418, "grad_norm": 0.013575725257396698, "lr": 1.423487544483986e-05, "minutes": 46.82}
+{"step": 260, "epoch": 2, "loss": 0.0023908746716937144, "grad_norm": 0.0495142787694931, "lr": 1.0676156583629894e-05, "minutes": 48.56}
+{"step": 270, "epoch": 2, "loss": 0.003412442621399736, "grad_norm": 0.08746998012065887, "lr": 7.11743772241993e-06, "minutes": 50.37}
+{"step": 280, "epoch": 2, "loss": 0.0011124873953568726, "grad_norm": 0.04996739327907562, "lr": 3.558718861209965e-06, "minutes": 52.23}
+{"step": 290, "epoch": 2, "loss": 5.961042133313191e-05, "grad_norm": 0.0058004665188491344, "lr": 0.0, "minutes": 54.25}
+{"epoch": 2, "validation_loss": 2.0716492146134806, "adapter_sha256": "79a9c91ef00e119073db82f3550f84615abf1dd8244a754e6c6409c239128c66", "minutes": 55.13}
+Adapters in /workspace/models/Qwen3-14B-lora-seed42-adapter; settings and history in /workspace/reasoning/finetune/Qwen3-14B-lora-seed42

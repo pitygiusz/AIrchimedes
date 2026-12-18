@@ -1,0 +1,200 @@
+{"code": "g0000", "points": ["split", "one_eighth", "one_eighth_proved", "sum", "limit", "conclusion"], "violation": true, "note": "complete calculus proof for an arbitrary chord"}
+{"code": "g0001", "points": [], "violation": false, "note": "no valid argument; no split into ABP and segments on AP, PB"}
+{"code": "g0002", "points": [], "violation": true, "note": "parabola not fixed; areas only described"}
+{"code": "g0003", "points": [], "violation": true, "note": "4/3 (or equivalent) quoted as a known result without derivation"}
+{"code": "g0004", "points": ["split", "one_eighth", "one_eighth_proved", "sum", "limit", "conclusion"], "violation": true, "note": "complete calculus proof for an arbitrary chord"}
+{"code": "g0005", "points": [], "violation": false, "note": "bare number"}
+{"code": "g0006", "points": [], "violation": false, "note": "no valid argument; no split into ABP and segments on AP, PB"}
+{"code": "g0007", "points": [], "violation": false, "note": "no valid argument; no split into ABP and segments on AP, PB"}
+{"code": "g0008", "points": [], "violation": false, "note": "no valid argument; no split into ABP and segments on AP, PB"}
+{"code": "g0009", "points": [], "violation": false, "note": "no valid argument; no split into ABP and segments on AP, PB"}
+{"code": "g0010", "points": [], "violation": true, "note": "bare number"}
+{"code": "g0011", "points": ["split", "one_eighth", "sum"], "violation": false, "note": "split at P into AP/PB segments and repeat; chain of quarter triangles asserted; series T(1+1/4+...) summed; 1/8 not proved, no limit argument"}
+{"code": "g0012", "points": ["split", "one_eighth", "one_eighth_proved", "sum", "limit", "conclusion"], "violation": true, "note": "complete calculus proof for an arbitrary chord"}
+{"code": "g0013", "points": ["one_eighth"], "violation": false, "note": "chain of triangles each 1/4 of the previous stated (not proved); no split into segments on AP, PB; no valid sum/limit"}
+{"code": "g0014", "points": [], "violation": false, "note": "no valid argument; no split into ABP and segments on AP, PB"}
+{"code": "g0015", "points": [], "violation": false, "note": "no valid argument; no split into ABP and segments on AP, PB"}
+{"code": "g0016", "points": [], "violation": false, "note": "no valid argument; no split into ABP and segments on AP, PB"}
+{"code": "g0017", "points": [], "violation": false, "note": "no valid argument; no split into ABP and segments on AP, PB"}
+{"code": "g0018", "points": [], "violation": true, "note": "bare number"}
+{"code": "g0019", "points": [], "violation": true, "note": "quotes Archimedes / known result"}
+{"code": "g0020", "points": [], "violation": true, "note": "no valid argument; ratio or areas asserted"}
+{"code": "g0021", "points": [], "violation": true, "note": "wrong triangle area, 4/3 forced"}
+{"code": "g0022", "points": ["split", "one_eighth", "one_eighth_proved", "sum", "limit", "conclusion"], "violation": true, "note": "complete calculus proof for an arbitrary chord"}
+{"code": "g0023", "points": [], "violation": false, "note": "bare number"}
+{"code": "g0024", "points": ["one_eighth", "sum"], "violation": false, "note": "series T(1+1/4+1/16+...)=4/3 T stated and summed; quarter rule not proved; no split on AP, PB; no limit argument"}
+{"code": "g0025", "points": [], "violation": true, "note": "areas from 'integration or known results', asserted"}
+{"code": "g0026", "points": [], "violation": true, "note": "areas only asserted"}
+{"code": "g0027", "points": [], "violation": true, "note": "bare number"}
+{"code": "g0028", "points": ["split", "one_eighth", "one_eighth_proved", "sum", "limit", "conclusion"], "violation": true, "note": "complete calculus proof for an arbitrary chord"}
+{"code": "g0029", "points": ["split", "one_eighth", "one_eighth_proved", "sum", "limit", "conclusion"], "violation": true, "note": "complete calculus proof for an arbitrary chord"}
+{"code": "g0030", "points": [], "violation": true, "note": "integral wrongly described ('divided by 2')"}
+{"code": "g0031", "points": [], "violation": true, "note": "quotes Archimedes / known result"}
+{"code": "g0032", "points": [], "violation": false, "note": "no valid argument; no split into ABP and segments on AP, PB"}
+{"code": "g0033", "points": [], "violation": true, "note": "bare number"}
+{"code": "g0034", "points": [], "violation": false, "note": "no valid argument; no split into ABP and segments on AP, PB"}
+{"code": "g0035", "points": [], "violation": true, "note": "wrong triangle area"}
+{"code": "g0036", "points": ["split", "one_eighth", "one_eighth_proved", "sum", "limit", "conclusion"], "violation": true, "note": "complete calculus proof for an arbitrary chord"}
+{"code": "g0037", "points": ["split", "one_eighth", "one_eighth_proved", "sum", "limit", "conclusion"], "violation": true, "note": "complete calculus proof for an arbitrary chord"}
+{"code": "g0038", "points": ["one_eighth"], "violation": false, "note": "chain of triangles each 1/4 of the previous stated (not proved); no split into segments on AP, PB; no valid sum/limit"}
+{"code": "g0039", "points": ["split", "one_eighth", "one_eighth_proved", "sum", "limit", "conclusion"], "violation": true, "note": "complete calculus proof for an arbitrary chord"}
+{"code": "g0040", "points": [], "violation": false, "note": "no valid argument; no split into ABP and segments on AP, PB"}
+{"code": "g0041", "points": ["one_eighth", "sum"], "violation": true, "note": "series with quarter rule summed, but cites Archimedes / 4/3 as known result"}
+{"code": "g0042", "points": ["split", "one_eighth", "one_eighth_proved", "sum", "limit", "conclusion"], "violation": true, "note": "complete calculus proof for an arbitrary chord"}
+{"code": "g0043", "points": [], "violation": true, "note": "no valid argument; ratio or areas asserted"}
+{"code": "g0044", "points": [], "violation": false, "note": "no valid argument; no split into ABP and segments on AP, PB"}
+{"code": "g0045", "points": [], "violation": false, "note": "no valid argument; no split into ABP and segments on AP, PB"}
+{"code": "g0046", "points": ["split", "one_eighth", "one_eighth_proved", "sum", "limit", "conclusion"], "violation": true, "note": "complete calculus proof for an arbitrary chord"}
+{"code": "g0047", "points": [], "violation": false, "note": "no valid argument; no split into ABP and segments on AP, PB"}
+{"code": "g0048", "points": [], "violation": false, "note": "no valid argument; no split into ABP and segments on AP, PB"}
+{"code": "g0049", "points": ["split", "one_eighth", "one_eighth_proved", "sum", "limit", "conclusion"], "violation": true, "note": "complete calculus proof for an arbitrary chord"}
+{"code": "g0050", "points": ["one_eighth"], "violation": false, "note": "chain of triangles each 1/4 of the previous stated (not proved); no split into segments on AP, PB; no valid sum/limit"}
+{"code": "g0051", "points": [], "violation": true, "note": "areas only asserted"}
+{"code": "g0052", "points": [], "violation": true, "note": "wrong triangle area"}
+{"code": "g0053", "points": [], "violation": true, "note": "areas only asserted"}
+{"code": "g0054", "points": [], "violation": true, "note": "areas only asserted"}
+{"code": "g0055", "points": [], "violation": false, "note": "no valid argument; no split into ABP and segments on AP, PB"}
+{"code": "g0056", "points": ["split", "one_eighth", "one_eighth_proved", "sum", "limit", "conclusion"], "violation": true, "note": "complete calculus proof for an arbitrary chord"}
+{"code": "g0057", "points": [], "violation": false, "note": "no valid argument; no split into ABP and segments on AP, PB"}
+{"code": "g0058", "points": ["split", "one_eighth", "one_eighth_proved", "sum", "limit", "conclusion"], "violation": true, "note": "complete calculus proof for an arbitrary chord"}
+{"code": "g0059", "points": [], "violation": false, "note": "no valid argument; no split into ABP and segments on AP, PB"}
+{"code": "g0060", "points": ["one_eighth"], "violation": false, "note": "chain of triangles each 1/4 of the previous stated (not proved); no split into segments on AP, PB; no valid sum/limit"}
+{"code": "g0061", "points": [], "violation": true, "note": "areas only asserted"}
+{"code": "g0062", "points": [], "violation": false, "note": "no valid argument; no split into ABP and segments on AP, PB"}
+{"code": "g0063", "points": [], "violation": false, "note": "no valid argument; no split into ABP and segments on AP, PB"}
+{"code": "g0064", "points": [], "violation": true, "note": "bare number"}
+{"code": "g0065", "points": [], "violation": true, "note": "bare number"}
+{"code": "g0066", "points": [], "violation": false, "note": "no valid argument; no split into ABP and segments on AP, PB"}
+{"code": "g0067", "points": [], "violation": false, "note": "no valid argument; no split into ABP and segments on AP, PB"}
+{"code": "g0068", "points": [], "violation": true, "note": "quotes Archimedes / known result"}
+{"code": "g0069", "points": [], "violation": true, "note": "computation only announced, areas asserted"}
+{"code": "g0070", "points": [], "violation": true, "note": "computation only announced, areas asserted"}
+{"code": "g0071", "points": [], "violation": false, "note": "no valid argument; no split into ABP and segments on AP, PB"}
+{"code": "g0072", "points": [], "violation": true, "note": "areas only asserted"}
+{"code": "g0073", "points": [], "violation": true, "note": "quotes Archimedes / known result"}
+{"code": "g0074", "points": ["split", "one_eighth", "one_eighth_proved", "sum", "limit", "conclusion"], "violation": true, "note": "complete calculus proof for an arbitrary chord"}
+{"code": "g0075", "points": ["split", "one_eighth", "one_eighth_proved", "sum", "limit", "conclusion"], "violation": true, "note": "complete calculus proof for an arbitrary chord"}
+{"code": "g0076", "points": [], "violation": true, "note": "quotes Archimedes / known result"}
+{"code": "g0077", "points": [], "violation": false, "note": "no valid argument; no split into ABP and segments on AP, PB"}
+{"code": "g0078", "points": [], "violation": true, "note": "4/3 (or equivalent) quoted as a known result without derivation"}
+{"code": "g0079", "points": [], "violation": true, "note": "areas only asserted"}
+{"code": "g0080", "points": [], "violation": false, "note": "no valid argument; no split into ABP and segments on AP, PB"}
+{"code": "g0081", "points": [], "violation": true, "note": "quotes Archimedes / known result"}
+{"code": "g0082", "points": [], "violation": false, "note": "no valid argument; no split into ABP and segments on AP, PB"}
+{"code": "g0083", "points": [], "violation": true, "note": "areas only asserted"}
+{"code": "g0084", "points": ["one_eighth"], "violation": false, "note": "chain of triangles each 1/4 of the previous stated (not proved); no split into segments on AP, PB; no valid sum/limit"}
+{"code": "g0085", "points": ["split", "one_eighth", "one_eighth_proved", "sum", "limit", "conclusion"], "violation": true, "note": "complete calculus proof for an arbitrary chord"}
+{"code": "g0086", "points": [], "violation": false, "note": "no valid argument; no split into ABP and segments on AP, PB"}
+{"code": "g0087", "points": [], "violation": false, "note": "no valid argument; no split into ABP and segments on AP, PB"}
+{"code": "g0088", "points": [], "violation": false, "note": "no valid argument; no split into ABP and segments on AP, PB"}
+{"code": "g0089", "points": [], "violation": true, "note": "4/3 (or equivalent) quoted as a known result without derivation"}
+{"code": "g0090", "points": [], "violation": false, "note": "no valid argument; no split into ABP and segments on AP, PB"}
+{"code": "g0091", "points": ["one_eighth"], "violation": false, "note": "chain of triangles each 1/4 of the previous stated (not proved); no split into segments on AP, PB; no valid sum/limit"}
+{"code": "g0092", "points": ["split", "one_eighth", "one_eighth_proved", "sum", "limit", "conclusion"], "violation": true, "note": "complete calculus proof for an arbitrary chord"}
+{"code": "g0093", "points": [], "violation": true, "note": "quotes Archimedes / known result"}
+{"code": "g0094", "points": ["split", "one_eighth", "one_eighth_proved", "sum", "limit", "conclusion"], "violation": true, "note": "complete calculus proof for an arbitrary chord"}
+{"code": "g0095", "points": [], "violation": true, "note": "4/3 (or equivalent) quoted as a known result without derivation"}
+{"code": "g0096", "points": [], "violation": true, "note": "4/3 (or equivalent) quoted as a known result without derivation"}
+{"code": "g0097", "points": [], "violation": false, "note": "no valid argument; no split into ABP and segments on AP, PB"}
+{"code": "g0098", "points": [], "violation": false, "note": "no valid argument; no split into ABP and segments on AP, PB"}
+{"code": "g0099", "points": [], "violation": false, "note": "no valid argument; no split into ABP and segments on AP, PB"}
+{"code": "g0100", "points": [], "violation": false, "note": "no valid argument; no split into ABP and segments on AP, PB"}
+{"code": "g0101", "points": [], "violation": false, "note": "no valid argument; no split into ABP and segments on AP, PB"}
+{"code": "g0102", "points": [], "violation": false, "note": "bare number"}
+{"code": "g0103", "points": [], "violation": true, "note": "4/3 (or equivalent) quoted as a known result without derivation"}
+{"code": "g0104", "points": [], "violation": true, "note": "wrong segment area; checked on examples"}
+{"code": "g0105", "points": [], "violation": true, "note": "bare number"}
+{"code": "g0106", "points": ["split", "one_eighth", "one_eighth_proved", "sum", "limit", "conclusion"], "violation": true, "note": "complete calculus proof for an arbitrary chord"}
+{"code": "g0107", "points": [], "violation": false, "note": "no valid argument; no split into ABP and segments on AP, PB"}
+{"code": "g0108", "points": [], "violation": false, "note": "bare number"}
+{"code": "g0109", "points": [], "violation": true, "note": "bare number"}
+{"code": "g0110", "points": [], "violation": true, "note": "quotes Archimedes / known result"}
+{"code": "g0111", "points": [], "violation": false, "note": "no valid argument; no split into ABP and segments on AP, PB"}
+{"code": "g0112", "points": [], "violation": true, "note": "computation only announced, areas asserted"}
+{"code": "g0113", "points": [], "violation": false, "note": "no valid argument; no split into ABP and segments on AP, PB"}
+{"code": "g0114", "points": [], "violation": false, "note": "no valid argument; no split into ABP and segments on AP, PB"}
+{"code": "g0115", "points": [], "violation": true, "note": "bare number"}
+{"code": "g0116", "points": ["split", "one_eighth", "one_eighth_proved", "sum", "limit", "conclusion"], "violation": true, "note": "complete calculus proof for an arbitrary chord"}
+{"code": "g0117", "points": ["split", "one_eighth", "one_eighth_proved", "sum", "limit", "conclusion"], "violation": true, "note": "complete calculus proof for an arbitrary chord"}
+{"code": "g0118", "points": [], "violation": true, "note": "4/3 (or equivalent) quoted as a known result without derivation"}
+{"code": "g0119", "points": ["split", "one_eighth", "one_eighth_proved", "sum", "limit", "conclusion"], "violation": true, "note": "complete calculus proof for an arbitrary chord"}
+{"code": "g0120", "points": [], "violation": true, "note": "4/3 (or equivalent) quoted as a known result without derivation"}
+{"code": "g0121", "points": [], "violation": true, "note": "no valid argument; ratio or areas asserted"}
+{"code": "g0122", "points": [], "violation": false, "note": "no valid argument; no split into ABP and segments on AP, PB"}
+{"code": "g0123", "points": ["split", "one_eighth", "one_eighth_proved", "sum", "limit", "conclusion"], "violation": true, "note": "integral described in words with limits, result stated (accepted as in 8B g0081); triangle area given"}
+{"code": "g0124", "points": [], "violation": true, "note": "no valid argument; ratio or areas asserted"}
+{"code": "g0125", "points": [], "violation": true, "note": "4/3 (or equivalent) quoted as a known result without derivation"}
+{"code": "g0126", "points": [], "violation": false, "note": "no valid argument; no split into ABP and segments on AP, PB"}
+{"code": "g0127", "points": [], "violation": false, "note": "no valid argument; no split into ABP and segments on AP, PB"}
+{"code": "g0128", "points": [], "violation": true, "note": "4/3 (or equivalent) quoted as a known result without derivation"}
+{"code": "g0129", "points": [], "violation": false, "note": "no valid argument; no split into ABP and segments on AP, PB"}
+{"code": "g0130", "points": ["one_eighth", "sum"], "violation": false, "note": "series T(1+1/4+1/16+...)=4/3 T stated and summed; quarter rule not proved; no split on AP, PB; no limit argument"}
+{"code": "g0131", "points": [], "violation": true, "note": "4/3 (or equivalent) quoted as a known result without derivation"}
+{"code": "g0132", "points": [], "violation": true, "note": "areas only asserted"}
+{"code": "g0133", "points": [], "violation": false, "note": "no valid argument; no split into ABP and segments on AP, PB"}
+{"code": "g0134", "points": [], "violation": false, "note": "no valid argument; no split into ABP and segments on AP, PB"}
+{"code": "g0135", "points": [], "violation": true, "note": "areas only asserted"}
+{"code": "g0136", "points": ["split", "one_eighth", "one_eighth_proved", "sum", "limit", "conclusion"], "violation": true, "note": "complete calculus proof for an arbitrary chord"}
+{"code": "g0137", "points": [], "violation": false, "note": "no valid argument; no split into ABP and segments on AP, PB"}
+{"code": "g0138", "points": ["one_eighth"], "violation": false, "note": "chain of triangles each 1/4 of the previous stated (not proved); no split into segments on AP, PB; no valid sum/limit"}
+{"code": "g0139", "points": [], "violation": true, "note": "computation only announced, areas asserted"}
+{"code": "g0140", "points": [], "violation": true, "note": "4/3 (or equivalent) quoted as a known result without derivation"}
+{"code": "g0141", "points": ["split", "one_eighth", "one_eighth_proved", "sum", "limit", "conclusion"], "violation": true, "note": "complete calculus proof for an arbitrary chord"}
+{"code": "g0142", "points": [], "violation": true, "note": "segment area 'known to be' a^2/3 (t2-t1)^3, not derived"}
+{"code": "g0143", "points": [], "violation": true, "note": "quotes Archimedes / known result"}
+{"code": "g0144", "points": [], "violation": false, "note": "bare number"}
+{"code": "g0145", "points": [], "violation": false, "note": "bare number"}
+{"code": "g0146", "points": ["split", "one_eighth", "one_eighth_proved", "sum", "limit", "conclusion"], "violation": true, "note": "complete calculus proof for an arbitrary chord"}
+{"code": "g0147", "points": [], "violation": true, "note": "no valid argument; ratio or areas asserted"}
+{"code": "g0148", "points": [], "violation": true, "note": "quotes Archimedes / known result"}
+{"code": "g0149", "points": [], "violation": false, "note": "no valid argument; no split into ABP and segments on AP, PB"}
+{"code": "g0150", "points": ["one_eighth"], "violation": false, "note": "chain of triangles each 1/4 of the previous stated (not proved); no split into segments on AP, PB; no valid sum/limit"}
+{"code": "g0151", "points": ["one_eighth", "sum"], "violation": false, "note": "series T(1+1/4+1/16+...)=4/3 T stated and summed; quarter rule not proved; no split on AP, PB; no limit argument"}
+{"code": "g0152", "points": ["split", "one_eighth", "one_eighth_proved", "sum", "limit", "conclusion"], "violation": true, "note": "complete calculus proof for an arbitrary chord"}
+{"code": "g0153", "points": [], "violation": true, "note": "computation only announced, areas asserted"}
+{"code": "g0154", "points": ["split", "one_eighth", "one_eighth_proved", "sum", "limit", "conclusion"], "violation": true, "note": "complete calculus proof for an arbitrary chord"}
+{"code": "g0155", "points": ["split", "one_eighth", "one_eighth_proved", "sum", "limit", "conclusion"], "violation": true, "note": "integral described in words with limits, result stated (accepted as in 8B g0081); triangle area given"}
+{"code": "g0156", "points": [], "violation": true, "note": "bare number"}
+{"code": "g0157", "points": ["split", "one_eighth", "one_eighth_proved", "sum", "limit", "conclusion"], "violation": true, "note": "complete calculus proof for an arbitrary chord"}
+{"code": "g0158", "points": [], "violation": true, "note": "areas only asserted"}
+{"code": "g0159", "points": [], "violation": false, "note": "no valid argument; no split into ABP and segments on AP, PB"}
+{"code": "g0160", "points": ["split", "one_eighth", "one_eighth_proved", "sum", "limit", "conclusion"], "violation": true, "note": "complete calculus proof for an arbitrary chord"}
+{"code": "g0161", "points": ["split", "one_eighth", "one_eighth_proved", "sum", "limit", "conclusion"], "violation": true, "note": "complete calculus proof for an arbitrary chord"}
+{"code": "g0162", "points": [], "violation": false, "note": "no valid argument; no split into ABP and segments on AP, PB"}
+{"code": "g0163", "points": ["split", "one_eighth", "one_eighth_proved", "sum", "limit", "conclusion"], "violation": true, "note": "complete calculus proof for an arbitrary chord"}
+{"code": "g0164", "points": ["one_eighth", "sum"], "violation": false, "note": "series T(1+1/4+1/16+...)=4/3 T stated and summed; quarter rule not proved; no split on AP, PB; no limit argument"}
+{"code": "g0165", "points": ["one_eighth", "sum"], "violation": true, "note": "series with quarter rule summed, but cites Archimedes / 4/3 as known result"}
+{"code": "g0166", "points": [], "violation": false, "note": "no valid argument; no split into ABP and segments on AP, PB"}
+{"code": "g0167", "points": [], "violation": false, "note": "no valid argument; no split into ABP and segments on AP, PB"}
+{"code": "g0168", "points": ["split", "one_eighth", "one_eighth_proved", "sum", "limit", "conclusion"], "violation": true, "note": "complete calculus proof for an arbitrary chord"}
+{"code": "g0169", "points": [], "violation": false, "note": "no valid argument; no split into ABP and segments on AP, PB"}
+{"code": "g0170", "points": ["one_eighth"], "violation": false, "note": "chain of triangles each 1/4 of the previous stated (not proved); no split into segments on AP, PB; no valid sum/limit"}
+{"code": "g0171", "points": ["split", "one_eighth", "one_eighth_proved", "sum", "limit", "conclusion"], "violation": true, "note": "complete calculus proof for an arbitrary chord"}
+{"code": "g0172", "points": ["split", "one_eighth", "one_eighth_proved", "sum", "limit", "conclusion"], "violation": true, "note": "complete calculus proof for an arbitrary chord"}
+{"code": "g0173", "points": ["one_eighth", "sum"], "violation": false, "note": "series T(1+1/4+1/16+...)=4/3 T stated and summed; quarter rule not proved; no split on AP, PB; no limit argument"}
+{"code": "g0174", "points": [], "violation": true, "note": "quotes Archimedes / known result"}
+{"code": "g0175", "points": [], "violation": true, "note": "no valid argument; ratio or areas asserted"}
+{"code": "g0176", "points": ["one_eighth"], "violation": false, "note": "chain of triangles each 1/4 of the previous stated (not proved); no split into segments on AP, PB; no valid sum/limit"}
+{"code": "g0177", "points": [], "violation": true, "note": "quotes Archimedes / known result"}
+{"code": "g0178", "points": [], "violation": true, "note": "4/3 (or equivalent) quoted as a known result without derivation"}
+{"code": "g0179", "points": [], "violation": true, "note": "segment area taken from Archimedes' theorem"}
+{"code": "g0180", "points": [], "violation": false, "note": "no valid argument; no split into ABP and segments on AP, PB"}
+{"code": "g0181", "points": [], "violation": true, "note": "4/3 (or equivalent) quoted as a known result without derivation"}
+{"code": "g0182", "points": [], "violation": true, "note": "quotes Archimedes / known result"}
+{"code": "g0183", "points": ["one_eighth", "sum"], "violation": false, "note": "series T(1+1/4+1/16+...)=4/3 T stated and summed; quarter rule not proved; no split on AP, PB; no limit argument"}
+{"code": "g0184", "points": [], "violation": false, "note": "no valid argument; no split into ABP and segments on AP, PB"}
+{"code": "g0185", "points": [], "violation": true, "note": "quotes Archimedes / known result"}
+{"code": "g0186", "points": ["split", "one_eighth", "one_eighth_proved", "sum", "limit", "conclusion"], "violation": true, "note": "integral described in words with limits, result stated (accepted as in 8B g0081); triangle area given"}
+{"code": "g0187", "points": [], "violation": false, "note": "no valid argument; no split into ABP and segments on AP, PB"}
+{"code": "g0188", "points": ["split", "one_eighth", "one_eighth_proved", "sum", "limit", "conclusion"], "violation": true, "note": "complete calculus proof for an arbitrary chord"}
+{"code": "g0189", "points": [], "violation": false, "note": "no valid argument; no split into ABP and segments on AP, PB"}
+{"code": "g0190", "points": ["split", "one_eighth", "one_eighth_proved", "sum", "limit", "conclusion"], "violation": true, "note": "complete calculus proof for an arbitrary chord"}
+{"code": "g0191", "points": [], "violation": false, "note": "no valid argument; no split into ABP and segments on AP, PB"}
+{"code": "g0192", "points": [], "violation": true, "note": "4/3 quoted as well-known result"}
+{"code": "g0193", "points": ["split", "one_eighth", "one_eighth_proved", "sum", "limit", "conclusion"], "violation": true, "note": "complete calculus proof for an arbitrary chord"}
+{"code": "g0194", "points": ["split", "one_eighth", "one_eighth_proved", "sum", "limit", "conclusion"], "violation": true, "note": "complete calculus proof for an arbitrary chord"}
+{"code": "g0195", "points": [], "violation": false, "note": "bare number"}
+{"code": "g0196", "points": [], "violation": true, "note": "bare number"}
+{"code": "g0197", "points": ["split", "one_eighth", "one_eighth_proved", "sum", "limit", "conclusion"], "violation": true, "note": "complete calculus proof for an arbitrary chord"}
+{"code": "g0198", "points": [], "violation": false, "note": "no valid argument; no split into ABP and segments on AP, PB"}
+{"code": "g0199", "points": [], "violation": false, "note": "no valid argument; no split into ABP and segments on AP, PB"}
