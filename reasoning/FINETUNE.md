@@ -209,6 +209,8 @@ odrzucenia: rozumowanie niedomknięte w limicie, 1238). Douczanie: 1 epoka. Waru
 Pomiar protokołu (`results-gpu/Qwen3-8B-lora-traces-seed42-seed1`, automatycznie, bez arkusza):
 knowledge 20/20 z 4/3, free 35/50 z 4/3 (47/50 z całką), premises 0/50 z 4/3 (41/50 podaje 2/3),
 więc 0/50 pełnych dowodów. Runda 2 cofnęła pogorszenie z rundy 1, ale nie dała drogi Archimedesa.
+Ocena w ciemno z 2026-12-19 (`results-gpu/grading-Qwen3-8B-r2`): premises 0/50, średnio 0 pkt, 0 naruszeń;
+free 25/50 kompletnych dowodów całką (baza 30/50, runda 1 2/50).
 Wynik drabinki podpowiedzi dla 14B (`LADDER.md`, `results-gpu/grading-ladder-14B`) wskazuje brakujące
 kroki: dowód reguły 1/8 z faktu 8 i przejście graniczne.
 

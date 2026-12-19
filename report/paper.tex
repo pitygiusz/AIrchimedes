@@ -31,7 +31,7 @@ We freeze a protocol with three question variants (recall, unrestricted proof, a
 pre-Archimedean premises), a six-point rubric and a decision rule, and evaluate Qwen3 reasoning models
 from 0.6B to 14B parameters, two rounds of LoRA fine-tuning (on synthetic Euclidean proofs and on filtered
 self-generated reasoning traces), a cumulative hint ladder, and a doubled reasoning budget. Across
-690 blind-graded attempts in the restricted setting (and 50 more checked automatically), no model produced a
+740 blind-graded attempts in the restricted setting, no model produced a
 complete proof. The larger models
 recall the result ($20/20$) and prove it by integration ($41/50$ for 14B), so the failure is not one of
 knowledge but of derivation under constraints. The hint ladder isolates two missing steps: no answer
@@ -282,9 +282,11 @@ Qwen3-8B base (seed 3)   & 0/50 & 0    & 30/50 & 20/20 \\
 Qwen3-8B round 1         & 0/50 & 0    & 2/50  & 12/20 \\
 Qwen3-14B base (seed 3)  & 0/50 & 0.22 & 41/50 & 20/20 \\
 Qwen3-14B round 1        & 0/50 & 0.36 & 2/50  & 13/20 \\
+\midrule
+Qwen3-8B round 2         & 0/50 & 0    & 25/50 & 20/20 \\
 \bottomrule
 \end{tabular}
-\caption{Round 1, graded blind together with the seed-3 base runs.}
+\caption{Round 1, graded blind together with the seed-3 base runs; round 2 (Section~\ref{sec:round2}) graded blind in a separate sheet.}
 \label{tab:round1}
 \end{table}
 
@@ -296,6 +298,7 @@ degradation to training a reasoning model on targets without reasoning, despite 
 \citep{biderman2024lora}.
 
 \subsection{Round 2: self-training on filtered traces (8B)}
+\label{sec:round2}
 Following STaR and rejection-sampling fine-tuning \citep{zelikman2022star,yuan2023rft,singh2023restem}, the model
 generated its own reasoning for 1510 corpus tasks (two samples each; 4096 + 1024 tokens). For v3 tasks the reference
 proof was shown at generation time with an instruction not to copy or mention it, and removed from the training prompt.
@@ -306,9 +309,10 @@ learning rate $5\cdot10^{-5}$, effective batch 16, loss on thinking block and an
 
 A pre-registered gate on held-out diagnostic tasks (accuracy may not drop by more than 5 points; median answer length
 at least half of the base) was passed: accuracy $52.9\% \to 60.4\%$, median answer $192 \to 213$ words. On the protocol
-(automatic counts), the round-2 model recovered recall (20/20) and calculus proofs ($35/50$ answers with $4/3$, 47 of them
-by integration), but gave $4/3$ in $0/50$ premises answers ($2/3$ in 41) and never finished its reasoning, hence 0/50 full
-proofs. Self-training thus undid the damage of round 1 without adding the missing capability.
+(graded blind, Table~\ref{tab:round1}), the round-2 model recovered recall (20/20) and calculus proofs (25/50 complete, vs.\
+30/50 for the base and 2/50 after round 1), but gave $4/3$ in $0/50$ premises answers ($2/3$ in 41, mostly asserted as known)
+and never finished its reasoning. No premises answer splits the segment, and none earns a rubric point. Several compute a
+different value and then replace it with $2/3$ as the ``expected'' result, the same overwriting seen later in round 3b. Self-training thus undid the damage of round 1 without adding the missing capability.
 
 \subsection{Hint ladder (14B, no fine-tuning)}
 To locate the failure, we inserted cumulative hints after the premises list (\code{reasoning/ladder.json}, frozen;
@@ -471,7 +475,7 @@ it from coordinates, and none earns a rubric point.
 \section{Conclusion and future work}
 \label{sec:future}
 Under a pre-registered protocol, no Qwen3 model up to 14B parameters proved the quadrature of the parabola from
-pre-Archimedean premises in 690 blind-graded attempts, although the larger models recall the result and prove it by calculus.
+pre-Archimedean premises in 740 blind-graded attempts, although the larger models recall the result and prove it by calculus.
 A hint ladder localises the failure to the proof of the $1/8$ rule and to the exhaustion argument. Self-training on
 filtered traces, including the analogous chain on the circle, reduced quoting of the result and improved the summation
 under hints, but did not supply these steps. Next steps are: (i) a fourth round with a corpus (v5) that works the

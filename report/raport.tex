@@ -41,7 +41,7 @@ nowy trójkąt ma $1/8$ pola poprzedniego, ani przeprowadzić rozumowania granic
 samym łańcuchu kroków przeniesionym na okrąg (Euklides XII.2), i oceniła go z podwojonym limitem.
 O połowę rzadziej podaje $4/3$ jako znany wynik, z podpowiedziami częściej poprawnie sumuje szereg
 (19/20 na ostatnim poziomie) i dał pierwsze rozumowanie graniczne. Bez podpowiedzi nadal nie dzieli
-odcinka, a reguły $1/8$ nie udowodnił nikt. Łącznie oceniono w ciemno 690 prób w dozwolonych przesłankach.
+odcinka, a reguły $1/8$ nie udowodnił nikt. Łącznie oceniono w ciemno 740 prób w dozwolonych przesłankach.
 \end{abstract}
 
 \tableofcontents
@@ -364,7 +364,7 @@ odpowiedzi 192 $\to$ 213 słów. Bramka przepuszczona.
 (Uwaga: pierwsza wersja sprawdzania rozpoznawała tylko linię \code{ANSWER:} i dawała bazie 7/240;
 poprawiono ją przed treningiem, by liczyła też \code{\textbackslash boxed\{\}}; po poprawce baza 127/240.)
 
-\paragraph{Wynik protokołu (ocena automatyczna, bez arkusza).}
+\paragraph{Wynik protokołu.}
 \begin{center}
 \begin{tabular}{@{}lccc@{}}
 \toprule
@@ -376,10 +376,17 @@ Qwen3-8B runda 2        & 20/20 & 35/50 & 0/50 \\
 \bottomrule
 \end{tabular}
 \end{center}
+{\small Liczby automatyczne (końcowa wartość odpowiedzi).}
 Runda 2 \textbf{cofnęła szkody rundy 1} (wiedza i dowody całką wróciły do poziomu bazy;
 47/50 odpowiedzi free całkuje), ale w premises 0/50 podaje $4/3$ (41/50 podaje $2/3$),
 a żadne rozumowanie nie zakończyło się w limicie. Zatem 0/50 pełnych dowodów.
-Tego przebiegu nie oceniano jeszcze ręcznie w arkuszu.
+
+\paragraph{Ocena w ciemno (2026-12-19, \code{grading-Qwen3-8B-r2}).} W premises 0/50 pełnych dowodów
+i 0 punktów: żadna odpowiedź nie dzieli odcinka, nie mówi o granicy ani nie podaje $4/3$; 41 kończy na $2/3$
+podanym jako ,,znany'' wynik. Kilka liczy inną wartość (0, $1/2$, $1/3$, 1) i zastępuje ją $2/3$ jako
+,,oczekiwanym'' wynikiem --- ten sam odruch nadpisywania, który wrócił w rundzie 3b. W free 25/50 to kompletne
+dowody całką dla dowolnej cięciwy (baza 30/50, runda 1 2/50; parser liczy 17, bo część podaje wynik tylko
+w \code{\textbackslash boxed\{\}}).
 
 %=====================================================================
 \section{Drabinka podpowiedzi (Qwen3-14B bez douczania)}
@@ -519,7 +526,7 @@ Archiwum: TinyStories, Pythia & 0 & --- \\
 Qwen3 0{,}6B--14B, bez douczania (seed 1)       & 0/250 & 14B: 0{,}14 pkt średnio \\
 Qwen3-8B i 14B, powtórka bazy (seed 3)           & 0/100 & 14B: 0{,}22 pkt \\
 Runda 1 LoRA (8B, 14B)                           & 0/100 & 14B: 0{,}36 pkt, max 3 pkt \\
-Runda 2, własne ślady (8B)                       & 0/50  & brak odpowiedzi z $4/3$ \\
+Runda 2, własne ślady (8B)                       & 0/50  & 0 pkt; free 25/50 całką \\
 Drabinka podpowiedzi (14B, L1--L4)               & 0/80  & L4: 2{,}70 pkt średnio \\
 Runda 3: baza 14B, limit 16k                     & 0/50  & $4/3$ w 25/50 (22 naruszeń) \\
 Runda 3b: douczony 14B, 16k, premises i L2--L4  & 0/110 & L4: 3{,}00 pkt, sum 19/20 \\
@@ -562,7 +569,8 @@ Runda 3b: douczony 14B, 16k, premises i L2--L4  & 0/110 & L4: 3{,}00 pkt, sum 19
         wykazania na tych modelach --- mierzymy umiejętność przeprowadzenia dowodu w zadanych przesłankach.
   \item \textbf{Parser:} automatyczne podsumowanie (\code{summary}) zaniża wyniki free, bo nie
         rozpoznaje \code{\textbackslash boxed\{\}}; protokołu nie zmieniano, liczby ręczne są w tabelach.
-  \item Runda 2 (8B) nie ma oceny ręcznej; 14B przeszedł tę metodę dopiero w rundzie 3.
+  \item Runda 2 (8B) była oceniana w osobnym arkuszu z jednym przebiegiem, więc ślepota oceny jest tam
+        słabsza; 14B przeszedł tę metodę dopiero w rundzie 3.
 \end{itemize}
 
 %=====================================================================

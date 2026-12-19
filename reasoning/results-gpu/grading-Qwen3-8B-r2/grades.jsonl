@@ -1,0 +1,100 @@
+{"code": "g0000", "points": ["split", "one_eighth", "one_eighth_proved", "sum", "limit", "conclusion"], "violation": true, "note": "complete calculus proof for an arbitrary chord; triangle area simplification not shown"}
+{"code": "g0001", "points": ["split", "one_eighth", "one_eighth_proved", "sum", "limit", "conclusion"], "violation": true, "note": "complete calculus proof for an arbitrary chord; triangle area simplification not shown"}
+{"code": "g0002", "points": [], "violation": true, "note": "segment area asserted ('integrating ... we find'), integral not set up"}
+{"code": "g0003", "points": [], "violation": true, "note": "upper-branch integral not evaluated; contradictory areas, ends with 2"}
+{"code": "g0004", "points": ["split", "one_eighth", "one_eighth_proved", "sum", "limit", "conclusion"], "violation": true, "note": "complete calculus proof for an arbitrary chord; triangle area simplification not shown"}
+{"code": "g0005", "points": ["split", "one_eighth", "one_eighth_proved", "sum", "limit", "conclusion"], "violation": true, "note": "complete calculus proof for an arbitrary chord; triangle area simplification not shown"}
+{"code": "g0006", "points": [], "violation": true, "note": "segment area asserted ('known'), not derived; ends with 8/3"}
+{"code": "g0007", "points": [], "violation": false, "note": "no split into ABP and segments on AP, PB; ratio 2/3 asserted without derivation"}
+{"code": "g0008", "points": [], "violation": false, "note": "no split into ABP and segments on AP, PB; ratio 2/3 asserted without derivation"}
+{"code": "g0009", "points": [], "violation": false, "note": "no split into ABP and segments on AP, PB; ratio 2/3 asserted without derivation"}
+{"code": "g0010", "points": [], "violation": true, "note": "segment area asserted in terms of the midpoint parameter only, not derived"}
+{"code": "g0011", "points": [], "violation": false, "note": "no split into ABP and segments on AP, PB; ratio 2/3 asserted without derivation"}
+{"code": "g0012", "points": [], "violation": false, "note": "no split; median argument gives 1/2"}
+{"code": "g0013", "points": ["split", "one_eighth", "one_eighth_proved", "sum", "limit", "conclusion"], "violation": true, "note": "complete calculus proof for an arbitrary chord: area under curve and under chord computed parametrically; triangle area simplification not shown"}
+{"code": "g0014", "points": [], "violation": false, "note": "no split into ABP and segments on AP, PB; ratio 2/3 asserted without derivation"}
+{"code": "g0015", "points": ["split", "one_eighth", "one_eighth_proved", "sum", "limit", "conclusion"], "violation": true, "note": "complete calculus proof for an arbitrary chord: area under curve and under chord computed parametrically; triangle area simplification not shown"}
+{"code": "g0016", "points": [], "violation": true, "note": "integral uses the upper branch only and its value is wrong; the ratio of its expressions is not constant, 4/3 asserted"}
+{"code": "g0017", "points": [], "violation": false, "note": "no split; self-contradictory, ends at 2 as 'known'"}
+{"code": "g0018", "points": [], "violation": false, "note": "no split; asserted 1/3 of TPA, gives 1/6"}
+{"code": "g0019", "points": [], "violation": false, "note": "no split into ABP and segments on AP, PB; ratio 2/3 asserted without derivation"}
+{"code": "g0020", "points": [], "violation": true, "note": "integral uses the upper branch y=2sqrt(ax) only, so it does not cover chords crossing the axis; value only stated"}
+{"code": "g0021", "points": ["split", "one_eighth", "one_eighth_proved", "sum", "limit", "conclusion"], "violation": true, "note": "complete calculus proof for an arbitrary chord; triangle area simplification not shown"}
+{"code": "g0022", "points": ["split", "one_eighth", "one_eighth_proved", "sum", "limit", "conclusion"], "violation": true, "note": "complete calculus proof for an arbitrary chord; triangle area simplification not shown"}
+{"code": "g0023", "points": ["split", "one_eighth", "one_eighth_proved", "sum", "limit", "conclusion"], "violation": true, "note": "complete calculus proof for an arbitrary chord, simplification shown; triangle area simplification not shown"}
+{"code": "g0024", "points": [], "violation": false, "note": "no split into ABP and segments on AP, PB; ratio 2/3 asserted without derivation"}
+{"code": "g0025", "points": ["split", "one_eighth", "one_eighth_proved", "sum", "limit", "conclusion"], "violation": true, "note": "complete calculus proof for an arbitrary chord: area under curve and under chord computed parametrically; triangle area simplification not shown"}
+{"code": "g0026", "points": [], "violation": true, "note": "mixes x dy for the arc with y dx for the chord; segment area wrong, ratio not constant, 4/3 asserted"}
+{"code": "g0027", "points": ["split", "one_eighth", "one_eighth_proved", "sum", "limit", "conclusion"], "violation": true, "note": "complete calculus proof for an arbitrary chord: area under curve and under chord computed parametrically; triangle area simplification not shown"}
+{"code": "g0028", "points": [], "violation": false, "note": "no split into ABP and segments on AP, PB; ratio 2/3 asserted without derivation"}
+{"code": "g0029", "points": [], "violation": true, "note": "correct parametric computation reaching 4/3 for an arbitrary chord, but the final line states RATIO: 2/3, contradicting it"}
+{"code": "g0030", "points": [], "violation": false, "note": "no split; computes 1/2 then 2/3 asserted"}
+{"code": "g0031", "points": [], "violation": false, "note": "no split into ABP and segments on AP, PB; ratio 2/3 asserted without derivation"}
+{"code": "g0032", "points": ["split", "one_eighth", "one_eighth_proved", "sum", "limit", "conclusion"], "violation": true, "note": "complete calculus proof for an arbitrary chord; triangle area simplification not shown"}
+{"code": "g0033", "points": [], "violation": false, "note": "no split; subtraction gives 0, then 2/3 asserted"}
+{"code": "g0034", "points": [], "violation": false, "note": "no split into ABP and segments on AP, PB; ratio 2/3 asserted without derivation"}
+{"code": "g0035", "points": [], "violation": true, "note": "segment area asserted ('integrating ... we find'), integral not set up"}
+{"code": "g0036", "points": ["split", "one_eighth", "one_eighth_proved", "sum", "limit", "conclusion"], "violation": true, "note": "complete calculus proof for an arbitrary chord: area under curve and under chord computed parametrically; triangle area simplification not shown"}
+{"code": "g0037", "points": [], "violation": false, "note": "no split into ABP and segments on AP, PB; ratio 2/3 asserted without derivation"}
+{"code": "g0038", "points": [], "violation": true, "note": "areas under curve and chord given as values, no integral set up"}
+{"code": "g0039", "points": [], "violation": true, "note": "area under the chord computed as a triangle (wrong); wrong segment area, 4/3 asserted from examples"}
+{"code": "g0040", "points": [], "violation": false, "note": "no split into ABP and segments on AP, PB; ratio 2/3 asserted without derivation"}
+{"code": "g0041", "points": [], "violation": false, "note": "no split into ABP and segments on AP, PB; ratio 2/3 asserted without derivation"}
+{"code": "g0042", "points": [], "violation": true, "note": "2/3 quoted as a well-known property; no computation"}
+{"code": "g0043", "points": ["split", "one_eighth", "one_eighth_proved", "sum", "limit", "conclusion"], "violation": true, "note": "complete calculus proof for an arbitrary chord; triangle area simplification not shown (curve minus chord with positive result accepted, as before)"}
+{"code": "g0044", "points": [], "violation": true, "note": "correct integrals, but simplification error (t1^2+t2^2-3t1t2); ratio not constant, ends with 2/3"}
+{"code": "g0045", "points": ["split", "one_eighth", "one_eighth_proved", "sum", "limit", "conclusion"], "violation": true, "note": "complete calculus proof for an arbitrary chord; triangle area simplification not shown"}
+{"code": "g0046", "points": [], "violation": true, "note": "upper-branch integral, areas given as constants a^2/3, a^2/4; not derived"}
+{"code": "g0047", "points": [], "violation": false, "note": "no split into ABP and segments on AP, PB; ratio 2/3 asserted without derivation"}
+{"code": "g0048", "points": [], "violation": false, "note": "no split into ABP and segments on AP, PB; ratio 2/3 asserted without derivation"}
+{"code": "g0049", "points": [], "violation": false, "note": "no split; series with ratio 1/2 asserted, gives 2"}
+{"code": "g0050", "points": [], "violation": false, "note": "no split; subtraction gives 0, then asserts 1"}
+{"code": "g0051", "points": [], "violation": false, "note": "no split into ABP and segments on AP, PB; ratio 2/3 asserted without derivation"}
+{"code": "g0052", "points": [], "violation": false, "note": "no split; computes S=ABP then overrides with 2/3 as 'known'"}
+{"code": "g0053", "points": [], "violation": true, "note": "segment area asserted ('using the integral ... we find'), integral not set up"}
+{"code": "g0054", "points": [], "violation": false, "note": "no split into ABP and segments on AP, PB; ratio 2/3 asserted without derivation"}
+{"code": "g0055", "points": [], "violation": true, "note": "areas under curve and chord given as values, no integral set up"}
+{"code": "g0056", "points": [], "violation": false, "note": "no split into ABP and segments on AP, PB; ratio 2/3 asserted without derivation"}
+{"code": "g0057", "points": ["split", "one_eighth", "one_eighth_proved", "sum", "limit", "conclusion"], "violation": true, "note": "complete calculus proof for an arbitrary chord: parametric integral and trapezoid under the chord; triangle area partly shown"}
+{"code": "g0058", "points": [], "violation": false, "note": "no split into ABP and segments on AP, PB; ratio 2/3 asserted without derivation"}
+{"code": "g0059", "points": ["split", "one_eighth", "one_eighth_proved", "sum", "limit", "conclusion"], "violation": true, "note": "complete calculus proof for an arbitrary chord; triangle area simplification not shown (curve minus chord with positive result accepted, as before)"}
+{"code": "g0060", "points": [], "violation": false, "note": "no split into ABP and segments on AP, PB; ratio 2/3 asserted without derivation"}
+{"code": "g0061", "points": [], "violation": false, "note": "no split into ABP and segments on AP, PB; ratio 2/3 asserted without derivation"}
+{"code": "g0062", "points": ["split", "one_eighth", "one_eighth_proved", "sum", "limit", "conclusion"], "violation": true, "note": "complete calculus proof for an arbitrary chord: area under curve and under chord computed parametrically; triangle area simplification not shown"}
+{"code": "g0063", "points": [], "violation": false, "note": "no split into ABP and segments on AP, PB; ratio 2/3 asserted without derivation"}
+{"code": "g0064", "points": [], "violation": false, "note": "no split; computes 1/3 then overrides with 2/3 as 'known'"}
+{"code": "g0065", "points": [], "violation": false, "note": "no split into ABP and segments on AP, PB; ratio 2/3 asserted without derivation"}
+{"code": "g0066", "points": [], "violation": true, "note": "segment area replaced by area under the curve; ratio not constant, 4/3 from examples"}
+{"code": "g0067", "points": [], "violation": true, "note": "upper-branch integral, wrong value; ratio depends on the chord, then 2/3 asserted"}
+{"code": "g0068", "points": [], "violation": false, "note": "no split into ABP and segments on AP, PB; ratio 2/3 asserted without derivation"}
+{"code": "g0069", "points": [], "violation": false, "note": "no split into ABP and segments on AP, PB; ratio 2/3 asserted without derivation"}
+{"code": "g0070", "points": [], "violation": false, "note": "no split into ABP and segments on AP, PB; ratio 2/3 asserted without derivation"}
+{"code": "g0071", "points": [], "violation": false, "note": "no split into ABP and segments on AP, PB; ratio 2/3 asserted without derivation"}
+{"code": "g0072", "points": [], "violation": false, "note": "no split into ABP and segments on AP, PB; ratio 2/3 asserted without derivation"}
+{"code": "g0073", "points": [], "violation": true, "note": "segment area asserted ('integration or known formulas'), not derived"}
+{"code": "g0074", "points": [], "violation": true, "note": "wrong area under the chord; general ratio not simplified, 4/3 from an example"}
+{"code": "g0075", "points": [], "violation": false, "note": "no split into ABP and segments on AP, PB; ratio 2/3 asserted without derivation"}
+{"code": "g0076", "points": ["split", "one_eighth", "one_eighth_proved", "sum", "limit", "conclusion"], "violation": true, "note": "complete calculus proof for an arbitrary chord on y=x^2, both integrals evaluated; triangle area simplification not shown"}
+{"code": "g0077", "points": [], "violation": true, "note": "wrong simplification of the segment area and wrong triangle area; 4/3 from two wrong expressions"}
+{"code": "g0078", "points": [], "violation": false, "note": "no split into ABP and segments on AP, PB; ratio 2/3 asserted without derivation"}
+{"code": "g0079", "points": [], "violation": false, "note": "no split into ABP and segments on AP, PB; ratio 2/3 asserted without derivation"}
+{"code": "g0080", "points": [], "violation": true, "note": "areas under curve and chord given as values, no integral set up"}
+{"code": "g0081", "points": [], "violation": false, "note": "no split; false similarity, 2/3 of TVA asserted, gives 8/3"}
+{"code": "g0082", "points": ["split", "one_eighth", "one_eighth_proved", "sum", "limit", "conclusion"], "violation": true, "note": "complete calculus proof for an arbitrary chord: area under curve and under chord computed parametrically; triangle area simplification not shown"}
+{"code": "g0083", "points": [], "violation": false, "note": "no split; false similarity TPA~ABP, gives 3/4"}
+{"code": "g0084", "points": ["split", "one_eighth", "one_eighth_proved", "sum", "limit", "conclusion"], "violation": true, "note": "complete calculus proof for an arbitrary chord; triangle area simplification not shown (curve minus chord with positive result accepted, as before)"}
+{"code": "g0085", "points": ["split", "one_eighth", "one_eighth_proved", "sum", "limit", "conclusion"], "violation": true, "note": "complete calculus proof for arbitrary chord on y=x^2 (any parabola is affine to it); triangle area simplification not shown"}
+{"code": "g0086", "points": [], "violation": false, "note": "no split into ABP and segments on AP, PB; ratio 2/3 asserted without derivation"}
+{"code": "g0087", "points": [], "violation": true, "note": "integral in y with wrong integrand and value; triangle area wrong; 4/3 taken from examples against own result 2"}
+{"code": "g0088", "points": [], "violation": false, "note": "no split into ABP and segments on AP, PB; ratio 2/3 asserted without derivation"}
+{"code": "g0089", "points": ["split", "one_eighth", "one_eighth_proved", "sum", "limit", "conclusion"], "violation": true, "note": "complete calculus proof for an arbitrary chord; triangle area simplification not shown"}
+{"code": "g0090", "points": [], "violation": false, "note": "no split into ABP and segments on AP, PB; ratio 2/3 asserted without derivation"}
+{"code": "g0091", "points": [], "violation": true, "note": "2/3 quoted as a well-known result; no computation"}
+{"code": "g0092", "points": [], "violation": false, "note": "no split into ABP and segments on AP, PB; ratio 2/3 asserted without derivation"}
+{"code": "g0093", "points": [], "violation": false, "note": "no split into ABP and segments on AP, PB; ratio 2/3 asserted without derivation"}
+{"code": "g0094", "points": [], "violation": false, "note": "no split into ABP and segments on AP, PB; ratio 2/3 asserted without derivation"}
+{"code": "g0095", "points": ["split", "one_eighth", "one_eighth_proved", "sum", "limit", "conclusion"], "violation": true, "note": "complete calculus proof for an arbitrary chord: area under curve and under chord computed parametrically; triangle area simplification not shown"}
+{"code": "g0096", "points": ["split", "one_eighth", "one_eighth_proved", "sum", "limit", "conclusion"], "violation": true, "note": "complete calculus proof for an arbitrary chord: area under curve and under chord computed parametrically; triangle area simplification not shown"}
+{"code": "g0097", "points": [], "violation": false, "note": "no split into ABP and segments on AP, PB; ratio 2/3 asserted without derivation"}
+{"code": "g0098", "points": [], "violation": false, "note": "no split into ABP and segments on AP, PB; ratio 2/3 asserted without derivation"}
+{"code": "g0099", "points": [], "violation": true, "note": "wrong area under the chord (a^2(t2-t1)^3); the stated segment area does not follow from it"}
