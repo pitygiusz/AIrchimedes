@@ -1,0 +1,111 @@
+{
+  "version": "5.0",
+  "seed": 42,
+  "generator": "build_v5.py",
+  "generator_sha256": "e1698f95fc9a8529c7f71e45fab9e7b91884ae6e9f4751af0346c05130103f37",
+  "files": {
+    "train.jsonl": {
+      "records": 594,
+      "sha256": "ee73046b60b1e41f479f20087ad348ed31aa4d0805dae9fa7fb9bd2dbde3216d",
+      "bytes": 2088306,
+      "families": [
+        "e_generations",
+        "e_next_triangle",
+        "e_sagitta",
+        "f_apex_line",
+        "f_check_claim",
+        "f_compose",
+        "f_finish",
+        "f_open_split",
+        "f_route",
+        "f_route_letters",
+        "f_square_law",
+        "restricted_e_generations",
+        "restricted_e_next_triangle",
+        "restricted_f_route"
+      ]
+    },
+    "validation.jsonl": {
+      "records": 100,
+      "sha256": "8447cda4a10f0300be017af5e989f2fdbd351876b89bed1d7516cead3cdf527a",
+      "bytes": 265155,
+      "families": [
+        "v_from_chord",
+        "v_larger_segment"
+      ]
+    },
+    "test.jsonl": {
+      "records": 100,
+      "sha256": "24f0ae405160ed089c4930e1353427c8cd008ea4cbd6bac9d726c1f858cb83cf",
+      "bytes": 199237,
+      "families": [
+        "t_apex_general",
+        "t_two_circles"
+      ]
+    }
+  },
+  "model_input_fields": [
+    "prompt",
+    "completion"
+  ],
+  "metadata_not_for_model_prompt": [
+    "category",
+    "family_id",
+    "wording_style",
+    "generation_seed",
+    "theorems",
+    "parameters",
+    "numeric_claims",
+    "split"
+  ],
+  "forbidden_terms": [
+    "4/3",
+    "four thirds",
+    "four-thirds",
+    "1/4",
+    "one quarter",
+    "one fourth",
+    "a quarter of",
+    "1/8",
+    "one eighth",
+    "one-eighth",
+    "parabolic segment",
+    "segment of a parabola",
+    "segment of the parabola",
+    "quadrature",
+    "archimedes",
+    "3/4",
+    "three quarters",
+    "quarter",
+    "eighth",
+    "pyramid",
+    "xii.3",
+    "xii.4",
+    "xii.5",
+    "parabola",
+    "parabolic"
+  ],
+  "forbidden_patterns": [
+    "proposition\\s+(1[7-9]|2[0-4])\\b"
+  ],
+  "banned_values": [
+    "1/16",
+    "1/4",
+    "1/8",
+    "16",
+    "3/4",
+    "3/8",
+    "4",
+    "4/3",
+    "8"
+  ],
+  "min_next_ratio_train": "17/100",
+  "half_size_families": [
+    "e_next_triangle",
+    "e_sagitta",
+    "f_apex_line",
+    "f_square_law",
+    "restricted_e_generations",
+    "restricted_e_next_triangle"
+  ]
+}

@@ -16,11 +16,14 @@ Tasks:
       the record has claims; traces of records without claims are kept unverified (marked).
   v4  (round 3) every record of corpus v4, as v3. Leak check with the v4 list (XII.2 allowed,
       no parabola).
+  v5  (round 4) every record of corpus v5, as v4, with the same leak list.
 Recipes: round2 = v3 + 500 v2 (train), v3 + 100 v2 (validation); round3 = all of v4 train and
-validation. Limits are set per call and recorded; the defaults are those of round 2.
+validation; round4 = all of v5 train and validation; pilot4 = 70 v5 train tasks, 5 per family (yield trial). Limits are set per call and recorded; the defaults are those of round 2.
 Every kept trace passes the leak check on reasoning and answer, has no mention of the reference
 (with filter --scrub, sentences of the reasoning that mention it are cut out; the answer must not),
-finished its reasoning and answer on its own, and is in English.
+finished its reasoning and answer on its own, and is in English. With filter --overwrite (round 4),
+an answer that replaces its own result with an "expected" or "known" one is dropped: phrases of
+such a switch, or a final \boxed{} value that is not one of the task's values.
 """
 import argparse
 import hashlib
@@ -36,8 +39,10 @@ HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE))
 sys.path.insert(0, str(HERE / "corpus-v3"))
 sys.path.insert(0, str(HERE / "corpus-v4"))
+sys.path.insert(0, str(HERE / "corpus-v5"))
 import build_v3 as v3  # noqa: E402
 import build_v4 as v4  # noqa: E402
+import build_v5 as v5  # noqa: E402
 import finetune_lora as fl  # noqa: E402
 
 TRACES = HERE / "finetune" / "traces"
@@ -45,9 +50,11 @@ TASKS = TRACES / "tasks.jsonl"
 RECIPES = {   # per split, per source: number of records (None: all); hint mode for v3 and v4
     "round2": {"train": {"v3": None, "v2": 500}, "validation": {"v3": None, "v2": 100}},
     "round3": {"train": {"v4": None}, "validation": {"v4": None}},
+    "round4": {"train": {"v5": None}, "validation": {"v5": None}},
+    "pilot4": {"train": {"v5": 70}},
 }
 SPLITS = ("train", "validation")
-SOURCES = ("v2", "v3", "v4")
+SOURCES = ("v2", "v3", "v4", "v5")
 HINT = ("\n\nA reference solution is given below. Do not copy it and do not mention it: think the problem through "
         "yourself, then write a complete proof in your final answer.\n\nReference solution:\n{reference}")
 FINAL = "\n\nGive the full reasoning in your final answer."
@@ -58,7 +65,44 @@ NON_EUCLID = re.compile(   # pi, coordinates, axes, points as number pairs, circ
     r"\\pi\b|π|3\.14|coordinat|\b[xy]-axis|\(\s*-?\d+(?:\.\d+)?\s*,\s*-?\d+(?:\.\d+)?\s*\)"
     r"|\(\s*[a-z]\s*,\s*[a-z]\s*\)|x\^2\s*\+\s*y\^2", re.I)
 FILTER_RULES = 2   # 2 (2026-12-19): values written as \frac{a}{b} are read; round 2 data used rules 1
+# The answer switches away from its own result (found in blind grading of rounds 2 and 3b; checked on their
+# answers: 15 of 21 known switches caught, 1 of 1251 round-3b training traces, itself a switch). Words of a
+# proof by contradiction ("this contradicts the earlier result") and "the problem states that" are not here.
+OVERWRITE = re.compile(
+    r"\bwait\b|\bcorrection\b|\bstill not\b|\bexpected (?:answer|result|ratio)\b"
+    r"|(?:states?|says|specifies) that the (?:answer|ratio|result) is|\b(?:the )?correct interpretation\b"
+    r"|\bapparent contradiction\b|contradicts? (?:the |a |our )?(?:known|expected|standard|classical|well-known)"
+    r"|\b(?:this|that) (?:is|was|seems|would be) (?:incorrect|wrong|not correct|inconsistent)|\bis inconsistent with\b"
+    r"|\bcorrect (?:answer|result|ratio|value) (?:is|should be)|\bmust be wrong\b|\bmiscalculat|\bre-?evaluat"
+    r"|\bon closer (?:inspection|analysis)|\bthis suggests that the (?:correct|actual|intended)"
+    r"|\b(?:however|but),? the (?:correct|actual|intended) (?:answer|ratio|result|approach)"
+    r"|\bthe (?:hint|recursive structure) (?:and [^.]{0,40})?suggests?", re.I)
 SAMPLING = {"temperature": 0.6, "top_p": 0.95, "top_k": 20}   # the protocol's sampling settings
+
+# Round 4: steps an answer of these v5 families must contain (each item: one of the patterns), because the
+# values alone can be right without them (blind grading of 3b: the shape of the answer was learned, not the
+# proof). Every reference proof of v5 passes its own check (test_traces).
+STRUCTURE = {
+    "f_finish": [r"parallelogram", r"more than (?:one )?half|greater than (?:one )?half",
+                 r"2\s*\^\s*\(?n|2\^\{n\}|doubl",
+                 r"contradict[\s\S]*contradict|neither[\s\S]*greater[\s\S]*nor[\s\S]*less"
+                 r"|not (?:be )?greater[\s\S]*not (?:be )?less|not (?:be )?less[\s\S]*not (?:be )?greater"],
+    "f_route": [r"parallelogram", r"similar|equiangular|proportional|intercept"],
+    "f_route_letters": [r"parallelogram", r"similar|equiangular|proportional|intercept",
+                        r"cancel|does not depend|independent of|neither h nor a|for every"],
+    "f_open_split": [r"rectangle|parallelogram", r"more than (?:one )?half|greater than (?:one )?half",
+                     r"less than any|smaller than any|below any|as close|as small as"],
+}
+STRUCTURE["restricted_f_route"] = STRUCTURE["f_route"]
+
+
+def missing_step(task, answer):
+    """The first required step (pattern list) that the answer lacks, or None."""
+    family = task["id"].split("-")[2] if task.get("source") == "v5" else None
+    for options in STRUCTURE.get(family, []):
+        if not re.search(options, answer.lower()):
+            return options
+    return None
 
 
 # ---------- tasks (Mac) ----------
@@ -69,7 +113,8 @@ def claim_values(row):
 
 def tasks(args):
     held_out = fl.held_out_texts(fl.ROOT)
-    corpora = {"v2": args.v2, "v3": args.v3, "v4": getattr(args, "v4", fl.CORPUS_V4)}
+    corpora = {"v2": args.v2, "v3": args.v3, "v4": getattr(args, "v4", fl.CORPUS_V4),
+               "v5": getattr(args, "v5", fl.CORPUS_V5)}
     out = []
     for split, counts in RECIPES[getattr(args, "recipe", "round2")].items():
         for source, n in counts.items():
@@ -86,6 +131,12 @@ def tasks(args):
                      "prompt": r["prompt"] + FINAL,
                      "gen_prompt": r["prompt"] + FINAL + HINT.format(reference=r["completion"]),
                      "claims": claim_values(r), "reference_words": len(r["completion"].split())} for r in rows]
+    families = getattr(args, "families", None)
+    if families:
+        unknown = set(families) - {family_of(t) for t in out}
+        if unknown:
+            sys.exit(f"no such family in the recipe: {sorted(unknown)}")
+        out = [t for t in out if family_of(t) in families]
     for t in out:
         if leak_terms(t["gen_prompt"], t["source"]):
             sys.exit(f"{t['id']}: leak in a task prompt")
@@ -95,9 +146,16 @@ def tasks(args):
         f"{s} {sum(t['split'] == s for t in out)}" for s in SPLITS))
 
 
+def family_of(task):
+    return task["id"].split("-")[2]
+
+
+WEAK = 0.15   # round 4: a family below this share of accepted samples in the yield trial gets k = 3 more
+
+
 def leak_terms(text, source="v3"):
-    """v4 has its own list (XII.2 allowed, no parabola); v2 and v3 traces use the v3 list."""
-    return v4.leak_terms(text) if source == "v4" else v3.leak_terms(text)
+    """v4 and v5 have their own list (XII.2 allowed, no parabola); v2 and v3 traces use the v3 list."""
+    return v4.leak_terms(text) if source in ("v4", "v5") else v3.leak_terms(text)
 
 
 def limits(args):
@@ -132,17 +190,54 @@ class Generator:
                   "tokens": len(o.token_ids), "finish": o.finish_reason} for o in out.outputs] for out in outs]
 
 
+# Round 4: families aimed at the gaps found in blind grading get one try more when they fail.
+GAP_FAMILIES = {"f_open_split", "f_route", "restricted_f_route", "f_route_letters", "f_finish", "f_check_claim",
+                "f_compose", "e_generations"}
+
+
+def generate_retry(args, rows, gen):
+    """One sample per task per round; the next round only for tasks with no accepted sample yet, up to
+    --tries (--tries-gap for GAP_FAMILIES). Samples are judged with the filter's own rules, which the later
+    `filter` call must repeat. Every sample is kept; raw.jsonl is written after each round."""
+    judge = dict(max_tokens=None, scrub=args.scrub, euclid=args.euclid, overwrite=args.overwrite,
+                 structure=args.structure)
+    limit = {t["id"]: args.tries_gap if family_of(t) in GAP_FAMILIES else args.tries for t in rows}
+    done, raw, rounds = set(), [], []
+    for r in range(max(limit.values())):
+        pending = [t for t in rows if t["id"] not in done and limit[t["id"]] > r]
+        if not pending:
+            break
+        out = gen([t["gen_prompt"] for t in pending], 1, args.seed + 100003 * r)
+        accepted = 0
+        for t, ss in zip(pending, out):
+            s = {"id": t["id"], "sample": r, **ss[0]}
+            raw.append(s)
+            if verdict(t, s, **judge) in ("ok", "unverified"):
+                done.add(t["id"])
+                accepted += 1
+        rounds.append({"round": r + 1, "tasks": len(pending), "accepted": accepted})
+        (args.out / "raw.jsonl").write_text("".join(json.dumps(x, ensure_ascii=False) + "\n" for x in raw))
+        print(f"round {r + 1}: {accepted} of {len(pending)} accepted, {len(done)} of {len(rows)} tasks done")
+    return raw, {"tries": args.tries, "tries_gap": args.tries_gap, "gap_families": sorted(GAP_FAMILIES),
+                 "judge": {k: v for k, v in judge.items() if k != "max_tokens"}, "rounds": rounds}
+
+
 def generate(args, make=Generator):
     rows = fl.read_jsonl(args.tasks)
     args.out.mkdir(parents=True, exist_ok=True)
     lim = limits(args)
     gen = make(args.model, lim)
     start = time.time()
-    samples = gen([t["gen_prompt"] for t in rows], args.k, args.seed)
-    raw = [{"id": t["id"], "sample": j, **s} for t, ss in zip(rows, samples) for j, s in enumerate(ss)]
-    (args.out / "raw.jsonl").write_text("".join(json.dumps(r, ensure_ascii=False) + "\n" for r in raw))
+    retry = None
+    if getattr(args, "retry", False):
+        raw, retry = generate_retry(args, rows, gen)
+    else:
+        samples = gen([t["gen_prompt"] for t in rows], args.k, args.seed)
+        raw = [{"id": t["id"], "sample": j, **s} for t, ss in zip(rows, samples) for j, s in enumerate(ss)]
+        (args.out / "raw.jsonl").write_text("".join(json.dumps(r, ensure_ascii=False) + "\n" for r in raw))
     fl.write_json(args.out / "generation.json", {
-        "model": args.model, "revision": gen.revision, "tasks_sha256": fl.sha256(args.tasks), "k": args.k,
+        "model": args.model, "revision": gen.revision, "tasks_sha256": fl.sha256(args.tasks),
+        "k": None if retry else args.k, "retry": retry,
         "seed": args.seed, "sampling": SAMPLING, "limits": lim, "minutes": round((time.time() - start) / 60, 1),
         "raw_sha256": fl.sha256(args.out / "raw.jsonl")})
     print(f"{len(raw)} samples in {args.out / 'raw.jsonl'}")
@@ -170,6 +265,26 @@ def numbers(text):
 def latex_fractions(text):
     """\\frac{a}{b} and \\dfrac{a}{b} as a/b, so numbers() reads them."""
     return re.sub(r"\\d?frac\{([^{}]*)\}\{([^{}]*)\}", r"\1/\2", text)
+
+
+def boxed_value(answer):
+    """The number in the last \\boxed{} of the answer, or None if there is none or it is not one number."""
+    found = re.findall(r"\\boxed\{((?:[^{}]|\{[^{}]*\})*)\}", answer)
+    if not found:
+        return None
+    text = latex_fractions(found[-1]).replace("RATIO:", "").replace("\\", "").replace("$", "").strip()
+    m = re.fullmatch(r"(-?\d+(?:\.\d+)?)\s*(?:[/:]\s*(\d+(?:\.\d+)?))?", text)
+    if not m:
+        return None
+    return Fraction(m.group(1)) / (Fraction(m.group(2)) if m.group(2) else 1)
+
+
+def overwrites(task, answer):
+    """True if the answer switches away from its own result (phrases), or boxes a value the task does not have."""
+    if OVERWRITE.search(answer):
+        return True
+    value = boxed_value(answer)
+    return bool(task["claims"]) and value is not None and value not in {Fraction(v) for v in task["claims"]}
 
 
 def split_trace(text):
@@ -200,10 +315,11 @@ def trace_parts(sample, scrub=False):
     return parts
 
 
-def verdict(task, sample, max_tokens=None, scrub=False, euclid=None):
+def verdict(task, sample, max_tokens=None, scrub=False, euclid=None, overwrite=False, structure=False):
     """'ok', 'unverified' or the reason for rejection. A mention of the reference in the answer
     always rejects; with scrub, one in the reasoning is cut out instead. euclid='answer' rejects
-    pi or coordinates in the answer, euclid='all' in the reasoning too."""
+    pi or coordinates in the answer, euclid='all' in the reasoning too. overwrite rejects an answer
+    that replaces its own result."""
     if sample["finish"] != "stop":
         return "unfinished"
     if max_tokens is not None and sample["tokens"] > max_tokens:
@@ -225,6 +341,10 @@ def verdict(task, sample, max_tokens=None, scrub=False, euclid=None):
         return "pi or coordinates"
     if len(answer.split()) < max(40, task["reference_words"] // 2):
         return "answer too short"
+    if overwrite and overwrites(task, answer):
+        return "overwrites its result"
+    if structure and missing_step(task, answer):
+        return "misses a required step"
     if task["claims"]:
         got = numbers(latex_fractions(answer))
         if not all(Fraction(v) in got for v in task["claims"]):
@@ -235,22 +355,34 @@ def verdict(task, sample, max_tokens=None, scrub=False, euclid=None):
 
 def filter_(args):
     tasks = {t["id"]: t for t in fl.read_jsonl(args.tasks)}
-    raw = fl.read_jsonl(args.raw)
-    kept, reasons = {}, {}
+    raws = args.raw if isinstance(args.raw, list) else [args.raw]
+    raw = []
+    for i, path in enumerate(raws):   # extra runs (more samples for weak families) keep distinct sample numbers
+        raw += [{**s, "sample": s["sample"] + 1000 * i} for s in fl.read_jsonl(path)]
+    kept, reasons, by_family = {}, {}, {}
     for s in sorted(raw, key=lambda r: (r["id"], r["sample"])):
         scrub = getattr(args, "scrub", False)
-        v = verdict(tasks[s["id"]], s, getattr(args, "max_tokens", None), scrub, getattr(args, "euclid", None))
+        v = verdict(tasks[s["id"]], s, getattr(args, "max_tokens", None), scrub, getattr(args, "euclid", None),
+                    getattr(args, "overwrite", False), getattr(args, "structure", False))
         reasons[v] = reasons.get(v, 0) + 1
+        fam = by_family.setdefault(family_of(tasks[s["id"]]), {"samples": 0, "accepted": 0})
+        fam["samples"] += 1
+        fam["accepted"] += v in ("ok", "unverified")
         if v in ("ok", "unverified") and s["id"] not in kept:
             reasoning, answer = trace_parts(s, scrub)
             kept[s["id"]] = {"id": s["id"], "prompt": tasks[s["id"]]["prompt"], "reasoning": reasoning,
                              "completion": answer, "checked": v == "ok"}
     out = args.out
     out.mkdir(parents=True, exist_ok=True)
-    record = {"tasks_sha256": fl.sha256(args.tasks), "raw_sha256": fl.sha256(args.raw), "verdicts": reasons,
+    for f in by_family.values():
+        f["yield"] = round(f["accepted"] / f["samples"], 3)
+    record = {"tasks_sha256": fl.sha256(args.tasks),
+              "raw_sha256": fl.sha256(raws[0]) if len(raws) == 1 else [fl.sha256(r) for r in raws],
+              "verdicts": reasons, "by_family": by_family,
+              "weak_families": sorted(f for f, v in by_family.items() if v["yield"] < WEAK),
               "max_tokens": getattr(args, "max_tokens", None), "scrub": getattr(args, "scrub", False),
-              "euclid": getattr(args, "euclid", None),
-              "rules": FILTER_RULES,
+              "euclid": getattr(args, "euclid", None), "overwrite": getattr(args, "overwrite", False),
+              "structure": getattr(args, "structure", False), "rules": FILTER_RULES,
               "fields": ["id", "prompt", "reasoning", "completion"], "files": {}}
     for split in SPLITS:
         rows = [kept[i] for i in sorted(kept) if tasks[i]["split"] == split]
@@ -262,19 +394,33 @@ def filter_(args):
             "tasks": sum(t["split"] == split for t in tasks.values()),
             "by_source": {s: sum(tasks[r["id"]]["source"] == s for r in rows) for s in SOURCES}}
     fl.write_json(out / "data.json", record)
-    print(json.dumps({"verdicts": reasons, **{k: v["records"] for k, v in record["files"].items()}}))
+    print(json.dumps({"verdicts": reasons, "weak_families": record["weak_families"],
+                      **{k: v["records"] for k, v in record["files"].items()}}))
+
+
+def take_stratified(rows, k, seed):
+    """k training traces, each corpus family (source and family from the id) in proportion to its size."""
+    keyed = [{**r, "family_id": "-".join(r["id"].split("-")[:3])} for r in rows]
+    chosen, _ = fl.stratified(keyed, k, seed)
+    return [{x: v for x, v in r.items() if x != "family_id"} for r in chosen]
 
 
 def combine(args):
     """Several filtered data folders as one (e.g. round 3 and round 2 traces); ids stay unique."""
     record = {"parts": [], "fields": ["id", "prompt", "reasoning", "completion"], "files": {}}
     rows = {split: [] for split in SPLITS}
-    for folder in args.data:
+    take = getattr(args, "take", None) or [0] * len(args.data)
+    if len(take) != len(args.data):
+        sys.exit("--take needs one number per --data folder (0 keeps all)")
+    for folder, k in zip(args.data, take):
         part = json.loads((folder / "data.json").read_text())
         record["parts"].append({"folder": str(folder), "data_sha256": fl.sha256(folder / "data.json"),
-                                **{k: part.get(k) for k in ("tasks_sha256", "raw_sha256", "rules", "scrub", "euclid")}})
+                                "train_taken": k or "all", "seed": getattr(args, "seed", 42),
+                                **{k: part.get(k) for k in ("tasks_sha256", "raw_sha256", "rules", "scrub", "euclid", "overwrite", "structure")}})
         for split in SPLITS:
             got, _ = fl.load_data(folder, split)
+            if split == "train" and k and k < len(got):
+                got = take_stratified(got, k, getattr(args, "seed", 42))
             rows[split] += got
     out = args.out
     out.mkdir(parents=True, exist_ok=True)
@@ -295,7 +441,7 @@ def dev_tasks(test="v3"):
     """Diagnostic tasks (final number checked) and the test split of corpus v3 or v4 (values checked where claimed)."""
     diag = [{"id": t["id"], "prompt": t["question"], "answer": t["answer"], "kind": "diagnostic"}
             for t in fl.read_jsonl(HERE / "diagnostic" / "tasks.jsonl")]
-    corpus = {"v3": fl.CORPUS_V3, "v4": fl.CORPUS_V4}[test]
+    corpus = {"v3": fl.CORPUS_V3, "v4": fl.CORPUS_V4, "v5": fl.CORPUS_V5}[test]
     rows = [{"id": r["id"], "prompt": r["prompt"] + FINAL, "claims": claim_values(r), "kind": f"{test}-test",
              "family": r["family_id"]} for r in fl.read_jsonl(corpus / "test.jsonl")]
     return diag + rows
@@ -370,7 +516,9 @@ def main():
     q.add_argument("--v2", type=Path, default=fl.CORPUS)
     q.add_argument("--v3", type=Path, default=fl.CORPUS_V3)
     q.add_argument("--v4", type=Path, default=fl.CORPUS_V4)
+    q.add_argument("--v5", type=Path, default=fl.CORPUS_V5)
     q.add_argument("--recipe", choices=sorted(RECIPES), default="round2")
+    q.add_argument("--families", nargs="+", help="keep only these families (round 4: extra samples for weak ones)")
     q.add_argument("--seed", type=int, default=42)
     q.add_argument("--out", type=Path, default=TASKS)
     q.set_defaults(fn=tasks)
@@ -382,26 +530,45 @@ def main():
     q.add_argument("--reasoning", type=int, default=LIMITS["reasoning"], help="most tokens in the thinking block")
     q.add_argument("--answer", type=int, default=LIMITS["answer"])
     q.add_argument("--out", type=Path, required=True)
+    q.add_argument("--retry", action="store_true",
+                   help="round 4: one sample per round, a new round only for tasks without an accepted sample "
+                        "(judged with the filter flags below; --k is then ignored)")
+    q.add_argument("--tries", type=int, default=2, help="with --retry: most samples per task")
+    q.add_argument("--tries-gap", type=int, default=3, help="with --retry: most samples for GAP_FAMILIES")
+    q.add_argument("--scrub", action="store_true", help="with --retry: as in filter")
+    q.add_argument("--euclid", choices=["answer", "all"], help="with --retry: as in filter")
+    q.add_argument("--overwrite", action="store_true", help="with --retry: as in filter")
+    q.add_argument("--structure", action="store_true", help="with --retry: as in filter")
     q.set_defaults(fn=generate)
     q = sub.add_parser("filter")
     q.add_argument("--tasks", type=Path, default=TASKS)
-    q.add_argument("--raw", type=Path, required=True)
+    q.add_argument("--raw", type=Path, nargs="+", required=True,
+                   help="one or more raw.jsonl files of the same tasks (e.g. the main run and an extra run)")
     q.add_argument("--out", type=Path, required=True)
     q.add_argument("--max-tokens", type=int, help="drop samples longer than this (to fit training memory)")
     q.add_argument("--scrub", action="store_true",
                    help="cut sentences that mention the reference out of the reasoning instead of dropping the trace")
     q.add_argument("--euclid", choices=("answer", "all"),
                    help="drop traces that use pi or coordinates: in the answer, or anywhere")
+    q.add_argument("--overwrite", action="store_true",
+                   help="drop answers that replace their own result with an 'expected' or 'known' one (round 4)")
+    q.add_argument("--structure", action="store_true",
+                   help="v5 families f_finish, f_route, f_route_letters, f_open_split: drop answers without the "
+                        "required steps (round 4)")
     q.set_defaults(fn=filter_)
     q = sub.add_parser("combine", help="join filtered data folders into one")
     q.add_argument("--data", type=Path, nargs="+", required=True)
     q.add_argument("--out", type=Path, required=True)
+    q.add_argument("--take", type=int, nargs="+",
+                   help="per --data folder: training traces to keep, stratified by family (0 keeps all); "
+                        "round 4 keeps about 500 of round 3b")
+    q.add_argument("--seed", type=int, default=42)
     q.set_defaults(fn=combine)
     q = sub.add_parser("devcheck")
     q.add_argument("model")
     q.add_argument("--k", type=int, default=3)
     q.add_argument("--seed", type=int, default=7)
-    q.add_argument("--test", choices=["v3", "v4"], default="v3", help="test split of this corpus")
+    q.add_argument("--test", choices=["v3", "v4", "v5"], default="v3", help="test split of this corpus")
     q.add_argument("--reasoning", type=int, default=LIMITS["reasoning"])
     q.add_argument("--answer", type=int, default=LIMITS["answer"])
     q.add_argument("--out", type=Path, required=True)

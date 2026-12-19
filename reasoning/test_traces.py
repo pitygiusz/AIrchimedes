@@ -54,6 +54,44 @@ class Verdict(unittest.TestCase):
             self.assertEqual(tr.verdict(task(), s), reason, reason)
         self.assertEqual(tr.verdict(task(claims=("5/7",)), sample()), "wrong or missing value")
 
+    def test_structure_rule_for_v5_families(self):
+        finish = task(id="v5-train-f_finish-1", source="v5", claims=("2/5", "5/3"))
+        bare = ("<think>\nSum it.\n</think>\n\n" + "Each step adds the triangles of the step before. " * 8
+                + "The progression has ratio 2/5, so the area is 5/3 T.<|im_end|>")
+        self.assertEqual(tr.verdict(finish, sample(bare)), "ok")
+        self.assertEqual(tr.verdict(finish, sample(bare), structure=True), "misses a required step")
+        full = bare.replace("The progression", "The triangle is half of the parallelogram, so more than half of "
+                            "the region; step n adds 2^n triangles. Suppose S > M: contradiction. Suppose S < M: "
+                            "contradiction again. The progression")
+        self.assertEqual(tr.verdict(finish, sample(full), structure=True), "ok")
+        # other sources and other families are not affected
+        self.assertEqual(tr.verdict(task(), sample(GOOD), structure=True), "ok")
+        self.assertEqual(tr.verdict(task(id="v5-train-e_sagitta-1", source="v5"), sample(GOOD), structure=True), "ok")
+
+    def test_every_v5_reference_proof_has_its_required_steps(self):
+        rows = fl.read_jsonl(fl.CORPUS_V5 / "train.jsonl")
+        checked = 0
+        for r in rows:
+            fam = r["family_id"]
+            self.assertIsNone(tr.missing_step({"id": r["id"], "source": "v5"}, r["completion"]), r["id"])
+            checked += fam in tr.STRUCTURE
+        self.assertEqual(checked, 54 * 5)
+
+    def test_overwrite_rule_only_when_asked(self):
+        switch = GOOD.replace("So the parts", "This contradicts the expected answer, so the parts")
+        self.assertEqual(tr.verdict(task(), sample(switch)), "ok")
+        self.assertEqual(tr.verdict(task(), sample(switch), overwrite=True), "overwrites its result")
+        boxed = GOOD.replace("of the whole.", r"of the whole. \boxed{\dfrac{2}{3}}")
+        self.assertEqual(tr.verdict(task(), sample(boxed), overwrite=True), "overwrites its result")
+        right = GOOD.replace("of the whole.", r"of the whole. \boxed{\frac{6}{7}}")
+        self.assertEqual(tr.verdict(task(), sample(right), overwrite=True), "ok")
+        self.assertEqual(tr.verdict(task(), sample(GOOD), overwrite=True), "ok")
+        # a proof by contradiction is not a switch
+        reductio = GOOD.replace("So the parts", "But this contradicts the earlier result P > S, so the parts")
+        self.assertEqual(tr.verdict(task(), sample(reductio), overwrite=True), "ok")
+        self.assertEqual(tr.boxed_value(r"\boxed{RATIO: 4/3}"), Fraction(4, 3))
+        self.assertIsNone(tr.boxed_value(r"\boxed{2T}"))
+
     def test_latex_fractions_count_as_values(self):
         latex = sample(GOOD.replace("6/7", r"\dfrac{6}{7}"))
         self.assertNotIn("6/7", latex["text"])
@@ -109,10 +147,128 @@ class Pipeline(unittest.TestCase):
         self.assertEqual(tr.verdict(task(source="v3"), sample(xii2)), "leak")
         self.assertEqual(tr.verdict(task(source="v4"), sample(GOOD.replace("Let me", "On a parabola let me"))), "leak")
 
+    def test_combine_takes_a_stratified_part_of_the_training_traces(self):
+        folders = []
+        for name, fams in (("a", {"v4-train-x": 30, "v3-train-y": 10}), ("b", {"v5-train-z": 7})):
+            folder = self.tmp / name
+            folder.mkdir()
+            record = {"files": {}}
+            for split in ("train", "validation"):
+                rows = [] if split == "validation" else [
+                    {"id": f"{f}-{i:04d}", "prompt": "p", "reasoning": "r", "completion": "c"}
+                    for f, n in fams.items() for i in range(n)]
+                path = folder / f"{split}.jsonl"
+                path.write_text("".join(json.dumps(r) + "\n" for r in rows))
+                record["files"][path.name] = {"records": len(rows), "sha256": fl.sha256(path)}
+            (folder / "data.json").write_text(json.dumps(record))
+            folders.append(folder)
+        out = self.tmp / "both"
+        tr.combine(argparse.Namespace(data=folders, out=out, take=[20, 0], seed=42))
+        rows = fl.read_jsonl(out / "train.jsonl")
+        self.assertEqual(len(rows), 27)
+        self.assertEqual(sum(r["id"].startswith("v4-") for r in rows), 15)   # 30 : 10 kept as 15 : 5
+        self.assertEqual(sum(r["id"].startswith("v5-") for r in rows), 7)
+        self.assertEqual(set(rows[0]), {"id", "prompt", "reasoning", "completion"})
+        again = self.tmp / "again"
+        tr.combine(argparse.Namespace(data=folders, out=again, take=[20, 0], seed=42))
+        self.assertEqual(fl.read_jsonl(again / "train.jsonl"), rows)
+
+    def test_round4_and_pilot_tasks_are_v5(self):
+        out = self.tmp / "tasks4.jsonl"
+        tr.tasks(argparse.Namespace(v2=fl.CORPUS, v3=fl.CORPUS_V3, v4=fl.CORPUS_V4, v5=fl.CORPUS_V5, recipe="round4",
+                                    seed=42, out=out))
+        rows = fl.read_jsonl(out)
+        self.assertEqual([sum(t["split"] == s for t in rows) for s in ("train", "validation")], [594, 100])
+        self.assertTrue(all(t["source"] == "v5" and t["mode"] == "hint" and t["claims"] for t in rows))
+        tr.tasks(argparse.Namespace(v2=fl.CORPUS, v3=fl.CORPUS_V3, v4=fl.CORPUS_V4, v5=fl.CORPUS_V5, recipe="pilot4",
+                                    seed=42, out=out))
+        pilot = fl.read_jsonl(out)
+        self.assertEqual(len(pilot), 70)
+        self.assertEqual(len({t["id"].split("-")[2] for t in pilot}), 14)   # every training family
+        self.assertEqual(tr.verdict(task(source="v5"), sample(GOOD.replace("Let me", "On a parabola let me"))), "leak")
+
     def test_too_long_samples_are_dropped_only_when_asked(self):
         long = dict(sample(), tokens=9000)
         self.assertEqual(tr.verdict(task(), long), "ok")
         self.assertEqual(tr.verdict(task(), long, max_tokens=8000), "too long to train")
+
+    def test_weak_families_get_an_extra_run_merged_in_one_filter(self):
+        tasks = [task(id=f"v5-train-good-{i}", source="v5") for i in range(2)] + \
+                [task(id=f"v5-train-hard-{i}", source="v5") for i in range(2)]
+        path = self.tmp / "tasks5.jsonl"
+        path.write_text("".join(json.dumps(t) + "\n" for t in tasks))
+        main = self.tmp / "main.jsonl"
+        main.write_text("".join(json.dumps({"id": t["id"], "sample": j, **sample(finish="stop" if "good" in t["id"]
+                                                                                    else "length")}) + "\n"
+                                for t in tasks for j in range(3)))
+        tr.filter_(argparse.Namespace(tasks=path, raw=[main], out=self.tmp / "d1"))
+        record = json.loads((self.tmp / "d1" / "data.json").read_text())
+        self.assertEqual(record["weak_families"], ["hard"])
+        self.assertEqual(record["by_family"]["good"], {"samples": 6, "accepted": 6, "yield": 1.0})
+        extra = self.tmp / "extra.jsonl"
+        extra.write_text("".join(json.dumps({"id": t["id"], "sample": j, **sample()}) + "\n"
+                                 for t in tasks if "hard" in t["id"] for j in range(3)))
+        tr.filter_(argparse.Namespace(tasks=path, raw=[main, extra], out=self.tmp / "d2"))
+        train, _ = fl.load_data(self.tmp / "d2", "train")
+        self.assertEqual(len(train), 4)
+        record = json.loads((self.tmp / "d2" / "data.json").read_text())
+        self.assertEqual(record["by_family"]["hard"], {"samples": 12, "accepted": 6, "yield": 0.5})
+        self.assertEqual(len(record["raw_sha256"]), 2)
+
+    def test_tasks_can_keep_only_some_families(self):
+        out = self.tmp / "weak.jsonl"
+        tr.tasks(argparse.Namespace(v2=fl.CORPUS, v3=fl.CORPUS_V3, v4=fl.CORPUS_V4, v5=fl.CORPUS_V5, recipe="round4",
+                                    seed=42, out=out, families=["f_finish", "f_route"]))
+        rows = fl.read_jsonl(out)
+        self.assertEqual(len(rows), 108)
+        self.assertEqual({tr.family_of(t) for t in rows}, {"f_finish", "f_route"})
+        with self.assertRaises(SystemExit):
+            tr.tasks(argparse.Namespace(v2=fl.CORPUS, v3=fl.CORPUS_V3, v4=fl.CORPUS_V4, v5=fl.CORPUS_V5,
+                                        recipe="round4", seed=42, out=out, families=["no_such"]))
+
+    def test_retry_generates_again_only_for_failed_tasks(self):
+        rows = [task(id="v5-train-f_finish-1", source="v5"), task(id="v5-train-e_sagitta-2", source="v5"),
+                task(id="v5-train-f_route-3", source="v5")]
+        path = self.tmp / "tasks_r.jsonl"
+        path.write_text("".join(json.dumps(t) + "\n" for t in rows))
+        calls = []
+
+        class Fake:
+            revision = "abc"
+
+            def __init__(self, model, lim):
+                pass
+
+            def __call__(self, prompts, k, seed):
+                calls.append((len(prompts), k, seed))
+                # f_route succeeds at once; f_finish only in round 3; e_sagitta never
+                good = {1: ["route"], 2: [], 3: ["finish"]}[len(calls)]
+                return [[sample() if any(g in p for g in good) else sample(finish="length")] for p in prompts]
+
+        for t in rows:
+            t["gen_prompt"] = t["id"].split("-")[2].split("_")[1]
+        path.write_text("".join(json.dumps(t) + "\n" for t in rows))
+        out = self.tmp / "gen_r"
+        tr.generate(argparse.Namespace(model="m", tasks=path, k=9, seed=1, out=out, retry=True, tries=2, tries_gap=3,
+                                       scrub=False, euclid=None, overwrite=False, structure=False), make=Fake)
+        self.assertEqual([c[:2] for c in calls], [(3, 1), (2, 1), (1, 1)])   # e_sagitta stops after 2 tries
+        self.assertEqual(len({c[2] for c in calls}), 3)
+        raw = fl.read_jsonl(out / "raw.jsonl")
+        self.assertEqual(sorted((r["id"].split("-")[2], r["sample"]) for r in raw),
+                         [("e_sagitta", 0), ("e_sagitta", 1), ("f_finish", 0), ("f_finish", 1), ("f_finish", 2),
+                          ("f_route", 0)])
+        record = json.loads((out / "generation.json").read_text())
+        self.assertEqual([r["accepted"] for r in record["retry"]["rounds"]], [1, 0, 1])
+        self.assertIsNone(record["k"])
+        tr.filter_(argparse.Namespace(tasks=path, raw=[out / "raw.jsonl"], out=out / "data"))
+        train, _ = fl.load_data(out / "data", "train")
+        self.assertEqual(sorted(r["id"] for r in train), ["v5-train-f_finish-1", "v5-train-f_route-3"])
+
+    def test_gap_families_are_the_full_size_families_of_v5(self):
+        import build_v5 as v5
+        names = {v5.family_name(fn) for fns in v5.FAMILIES["train"].values() for fn in fns}
+        self.assertEqual(tr.GAP_FAMILIES, names - v5.HALF)
+        self.assertEqual(len(tr.GAP_FAMILIES), 8)
 
     def test_generate_and_filter_keep_one_checked_trace_per_task(self):
         tasks = [task(), task(id="v3-train-x-2", claims=()), task(id="v2-validation-y-3", split="validation",

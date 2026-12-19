@@ -329,19 +329,102 @@ python3 reasoning/long_eval.py sheet --runs long-Qwen3-14B-seed1 long-Qwen3-14B-
   (model pisze szereg lub kroi odcinek równoległymi cięciwami, nie dzieli w P). L4: średnio 3,00 pkt,
   sum 19/20, jedno pierwsze rozumowanie graniczne. Główny błąd (odejmowanie, wynik 2/3) był już w bazie.
 
-## Runda 4: korpus v5, ślady modelu po rundzie 3b (plan z 2026-12-19)
+## Runda 4: korpus v5, ślady modelu po rundzie 3b (plan z 2026-12-19, poprawiony po ocenach w ciemno)
 
 Decyzja użytkownika z 2026-12-19: akceptuje v5 (`corpus-v5/DESIGN.md`) z zasadą „spróbować więcej,
 potem ewentualnie odejmować”, i rezygnuje z bramki diagnostycznej w tej rundzie.
 
-1. **Korpus v5** (Mac): 7 rodzin treningowych × 54 = 378 zadań, walidacja i test po 2 × 50.
-2. **Ślady** (GPU): generuje model po rundzie 3b (baza 14B + nakładka circle2, epoka 2),
-   ze wzorcem w poleceniu, k = 3, limity 4096 + 2048 (odpowiedź dłuższa niż w rundzie 3, gdzie
-   145 śladów urwało się w odpowiedzi). Filtr: reguły 2, `--scrub`, `--euclid answer`.
-3. **Trening** (GPU): od modelu bazowego, LoRA jak w 3b (2 epoki, lr 5e-5, akumulacja 16),
-   na `round3b` (1149) + ślady v5. Bez bramki.
-4. **Długi test** (GPU): premises (50) + drabinka L2–L4 (3 × 20), limit 16384 + 2048.
-5. **Ocena na ślepo** (Mac): premises i drabinka rund 3b i 4 razem, jeden arkusz, kody losowe.
+### Wnioski z dotychczasowych eksperymentów, które zmieniają plan
 
-Koszt szacunkowy przy 0,59 USD/h: ślady ok. 3,5 h, trening ok. 4,5–5 h, test ok. 3 h,
-instalacja i pobranie ok. 0,5 h; razem ok. 11,5–12 h ≈ 7 USD.
+| Doświadczenie | Wniosek dla rundy 4 |
+|---|---|
+| TinyStories, Pythia: niska strata, 0 poprawnych dowodów; zapamiętanie bez uogólnienia | strata walidacyjna nie jest miarą sukcesu; liczy się tylko ocena w ciemno |
+| Runda 1: krótkie dowody szablonowe bez rozumowania zepsuły model (free 30→2/50) | trenujemy tylko na pełnych śladach rozumowania |
+| Runda 2: własne ślady przywracają zdolności (free 25/50), ale nic nie dodają | same ślady nie wystarczą: zadania muszą zawierać brakujące kroki |
+| Runda 3, pierwsza próba: 83 ślady, 6 kroków, błąd filtra `\frac` | najpierw mała próba wydajności i czytanie odrzuconych śladów, dopiero potem pełne generowanie |
+| Drabinka i 3b: nikt nie wyprowadził 1/8; granica raz | główną miarą jest `one_eighth_proved` na L2/L3, nie pełny dowód (który jest wszędzie 0) |
+| 3b: model uczy się kształtu odpowiedzi (szereg, 4/3) bez konstrukcji | liczniki automatyczne tylko orientacyjnie; filtr nie może nagradzać samej wartości końcowej |
+| Odejmowanie (wynik 2/3) i nadpisywanie wyniku „oczekiwaną” wartością (baza, runda 2, 3b) | dwie nowe rodziny v5 (`f_compose`, `f_check_claim`) i nowa reguła filtra |
+| 3b porównywane z drabinką bazy przy 8192 tokenach (dwa limity) | kontrola: baza 14B na drabince przy 16384 tokenach |
+| L1 (sam podział) nie był testowany po douczeniu; w premises nikt nie dzieli odcinka | dodać L1 do testu |
+| ENOSPC przy zapisie wag, przerwane przebiegi | zapisywać tylko nakładkę LoRA, sprawdzić wolne miejsce, kopiować wyniki i sprawdzać SHA przed usunięciem maszyny |
+
+### Kroki
+
+1. **Korpus v5** (Mac, bez kosztów): generator 9 rodzin × 54 = 486 zadań, walidacja i test po 2 × 50.
+   Testy na dokładnych ułamkach, kontrola przecieku jak w v4 (zakazane wartości, brak słowa „parabola”,
+   brak abstrakcyjnej krzywej z prawem kwadratów, k ≠ 2, stosunek kolejnych trójkątów ≥ 0,17).
+   Przeczytam po 3 rekordy z każdej rodziny przed wysłaniem na maszynę.
+   *Stan 2026-12-19: zrobione, potem rozszerzone do 13 rodzin i przycięte (wariant A)* —
+   `corpus-v5/build_v5.py`: train 594 (8 rodzin na luki × 54 + 6 rodzin powtarzających v4 × 27),
+   validation 100, test 100; 16 testów. Ósma rodzina na luki, `f_route_letters`, to droga z `f_route`
+   w literach (PV = h, VA = a) na figurze z prawem sześcianów lub czwartych potęg zamiast kwadratów:
+   PW = t^e·h, QY = (t − t^e)·h, wynik niezależny od h i a. Po 27: `e_sagitta`, `e_next_triangle`, `f_square_law`,
+   `f_apex_line` i obie starsze wersje z listą faktów. Nowe po przeglądzie wyników: `f_open_split` (pytanie
+   jak w teście, na kole, bez podanej konstrukcji), `f_route` i jego wersja z listą faktów (konstrukcja
+   Archimedesa na kole, Y nigdy w połowie AP), `f_finish` (więcej niż połowa, 2^n trójkątów, szereg o
+   ilorazie 2r, podwójna sprzeczność), fałszywe podobieństwo w `f_check_claim`, dowód „trójkąt > połowa
+   odcinka” z prostokąta zamiast gotowego faktu, P i Q nazywane przez styczne w ok. 40% zadań.
+   Pierwsza wersja:
+   11 testów w `test_corpus_v5.py` (m.in. długości sprawdzone wyrocznią na dokładnych współrzędnych,
+   granice `f_compose` zawierają prawdziwe pole odcinka koła). Odstępstwa: `corpus-v5/DESIGN.md`.
+   Przeczytałem po jednym pełnym rekordzie z każdej z 9 rodzin: rachunki i rozumowanie się zgadzają.
+2. **Nowa reguła filtra** (Mac): odrzucić ślad, którego odpowiedź podaje wartość, a potem zmienia ją
+   na inną z powołaniem na „znany”/„oczekiwany” wynik (detektor nadpisywania). Test na śladach z
+   rund 2 i 3 (tam są przykłady) przed użyciem.
+   *Stan 2026-12-19: zrobione* — `traces.py filter --overwrite`: zwroty typu „contradicts the expected
+   answer”, „wait”, „must be wrong” oraz wartość w `\boxed{}` spoza wyników zadania. Na znanych
+   przypadkach nadpisania łapie 15/21; na 1251 przyjętych śladach 3b odrzuciłby 1 (prawdziwa
+   samopoprawka); sprawdzenie `\boxed{}` nie odrzuca żadnego z 1039 śladów 3b. Komendy:
+   `traces.py tasks --recipe pilot4` (70 zadań, krok 3) i `--recipe round4` (594 + 100, krok 4).
+3. **Próba wydajności** (GPU, ok. 25 min): model 3b (baza 14B + nakładka circle2) na 70 zadaniach v5
+   (po 5 z rodziny), ze wzorcem w poleceniu, 4096 + 2048 tokenów. Przeczytać przyjęte i odrzucone ślady.
+   Jeśli przechodzi mniej niż ok. 25%, poprawić polecenie lub filtr przed pełnym generowaniem. Filtr
+   zapisuje w `data.json` wydajność każdej rodziny (`by_family`) i listę rodzin poniżej 15% (`weak_families`).
+4. **Pełne ślady** (GPU): wszystkie zadania v5 (594 + 100 walidacji), z ponawianiem tylko nieudanych:
+   `traces.py generate --retry --tries 2 --tries-gap 3 --scrub --euclid answer --overwrite --structure`.
+   Każda runda daje jedną próbę na zadanie; następna runda tylko dla zadań bez przyjętego śladu.
+   Najwyżej 2 próby (jak k = 2 w rundach 2 i 3) dla rodzin powtarzających v4 i walidacji, 3 dla 8 rodzin
+   na luki (`GAP_FAMILIES`). Potem `filter` z tymi samymi flagami (reguły 2, `--scrub`, `--euclid answer`,
+   `--overwrite`, `--structure`). `--structure`: ślad z `f_finish`, `f_route`, `restricted_f_route`,
+   `f_route_letters` i `f_open_split` musi zawierać wymagane kroki, np. równoległobok i obie sprzeczności;
+   wszystkie wzorcowe dowody to spełniają. Na danych rundy 3 ponawianie dałoby te same 437 przyjętych
+   zadań z 943 prób zamiast 1280.
+5. **Trening** (GPU): od modelu bazowego, LoRA jak w 3b (rank 16, 2 epoki, lr 5e-5, efektywny batch 16),
+   na 500 śladach z `round3b` (losowanie warstwowe według źródła i rodziny, seed 42; z 1149) + wszystkich
+   śladach v5 (jeden na zadanie, więc najwyżej 594; przy ok. 65–70% przyjętych zadań ok. 400). Dane: `traces.py combine --data <ślady v5> finetune/traces/round3b --take 0 500 --out
+   finetune/traces/round4`. Sprawdzone na Macu: 500 śladów, v3/v4/v2 = 198/169/133, wszystkie 49 rodzin
+   3b obecne. Bez bramki. Zapisać nakładkę i historię straty.
+6. **Długi test** (GPU, 16384 + 2048, seed 1):
+   - model po rundzie 4: premises (50) + drabinka L1–L4 (4 × 20);
+   - kontrola: baza 14B, drabinka L1–L4 (4 × 20) przy tym samym limicie.
+7. **Ocena w ciemno** (Mac): obie serie w jednym arkuszu, kody losowe.
+
+### Reguła decyzji (ustalona przed eksperymentem)
+
+- **Postęp:** co najmniej 2/20 odpowiedzi na L2 lub L3 z punktem `one_eighth_proved` (wyprowadzenie
+  1/8 dla dowolnej cięciwy z faktów 6, 2 i 8), albo co najmniej 5/50 odpowiedzi premises z punktem
+  `split` bez podpowiedzi. Wtedy kolejna runda w tym samym kierunku (np. kolejna iteracja śladów).
+- **Brak postępu:** 0 punktów `one_eighth_proved` i mniej niż 5/50 `split`. Wtedy kończymy ten kierunek
+  i przechodzimy do podejścia z weryfikatorem (`prover/`) albo do uczenia przez wzmacnianie z nagrodą za
+  kroki rubryki.
+- Błędy odejmowania i nadpisywania raportujemy osobno: ich spadek bez postępu w 1/8 to wynik
+  częściowy, nie powód do kolejnej rundy.
+
+### Koszt (wariant A, poprawki i ponawianie; szacunek z pomiarów rund 3 i 3b, A40 0,59 USD/h)
+
+| Etap | Co się dzieje | Czas | Koszt |
+|---|---|---|---|
+| 0. przygotowanie | maszyna, instalacja vLLM, pobranie Qwen3-14B i nakładki 3b | ok. 0,5 h | ok. 0,30 USD |
+| 3. próba wydajności | 70 zadań v5 (po 5 z rodziny), czytanie śladów | ok. 0,4 h | ok. 0,25 USD |
+| 4. pełne ślady | 694 zadania, ponawianie: ok. 1150–1250 prób zamiast 2082 | ok. 2,8 h | ok. 1,65 USD |
+| 5. trening | 500 śladów 3b + ok. 400 śladów v5, 2 epoki | ok. 3,1 h | ok. 1,85 USD |
+| 6a. test po rundzie 4 | premises 50 + drabinka L1–L4 4 × 20 (130 odpowiedzi) | ok. 3,5 h | ok. 2,05 USD |
+| 6b. kontrola bazy | baza 14B na drabince L1–L4 przy tym samym limicie (80) | ok. 2 h | ok. 1,20 USD |
+| 7. ocena w ciemno | na Macu | – | 0 USD |
+| **razem** | | **ok. 12,3 h** | **ok. 7,3 USD** |
+
+Wcześniejsze szacunki zakładały 650–850 śladów v5; filtr bierze jednak najwyżej jeden ślad na zadanie,
+więc trening jest krótszy. Saldo RunPod (odczyt 2026-12-19): 2,73 USD, więc potrzebne doładowanie
+ok. 5 USD; z zapasem na powtórkę próby wydajności lub dłuższe rozumowanie ok. 7–8 USD. Cenę A40 i saldo
+trzeba sprawdzić tuż przed startem.
