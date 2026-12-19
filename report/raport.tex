@@ -20,7 +20,7 @@
 kwadraturę paraboli Archimedesa?\\[4pt]
 \large Raport ze stanu prac i wszystkich dotychczasowych wyników}
 \author{Projekt AIrchimedes}
-\date{18 grudnia 2026 (wersja z przeglądem literatury i stanem rundy 3)}
+\date{19 grudnia 2026 (wersja z wynikami rundy 3)}
 
 \begin{document}
 \maketitle
@@ -31,13 +31,17 @@ Sprawdzamy, czy model językowy, któremu dajemy tylko wiedzę dostępną przed 
 (twierdzenia Euklidesa i kilka znanych wcześniej własności paraboli), sam udowodni,
 że pole odcinka paraboli to $4/3$ pola wpisanego trójkąta, dla dowolnej cięciwy.
 Przetestowaliśmy modele Qwen3 od 0{,}6B do 14B parametrów w trybie rozumowania,
-dwie rundy douczania (LoRA) oraz ,,drabinkę podpowiedzi''. \textbf{Dotąd żaden model
+trzy rundy douczania (LoRA), ,,drabinkę podpowiedzi'' i podwojony limit rozumowania. \textbf{Dotąd żaden model
 nie podał pełnego dowodu w dozwolonych przesłankach} (0 pełnych dowodów we wszystkich
 przebiegach). Gdy wolno używać całek, większe modele dowodzą wyniku bez trudu
 (14B: 41/50), a pytane wprost wiedzą, że odpowiedź to $4/3$. Drabinka podpowiedzi
 pokazała, gdzie dokładnie model się zatrzymuje: nie potrafi sam udowodnić, że każdy
 nowy trójkąt ma $1/8$ pola poprzedniego, ani przeprowadzić rozumowania granicznego
-(metody wyczerpywania).
+(metody wyczerpywania). Runda 3 douczyła 14B na 1149 własnych, przefiltrowanych śladach, w tym na tym
+samym łańcuchu kroków przeniesionym na okrąg (Euklides XII.2), i oceniła go z podwojonym limitem.
+O połowę rzadziej podaje $4/3$ jako znany wynik, z podpowiedziami częściej poprawnie sumuje szereg
+(19/20 na ostatnim poziomie) i dał pierwsze rozumowanie graniczne. Bez podpowiedzi nadal nie dzieli
+odcinka, a reguły $1/8$ nie udowodnił nikt. Łącznie oceniono w ciemno 690 prób w dozwolonych przesłankach.
 \end{abstract}
 
 \tableofcontents
@@ -425,7 +429,7 @@ L4 & 0/20 & 2{,}70 & 20 & 20 & 0 & 14 & 0 & 15 & 1 & 4 \\
 \end{itemize}
 
 %=====================================================================
-\section{Runda 3 (w toku): okrąg, Euklides XII.2 i dłuższy limit}
+\section{Runda 3: okrąg, Euklides XII.2 i dłuższy limit}
 \label{sec:r3}
 
 \paragraph{Pomysł.} Ćwiczenie brakujących kroków na samej paraboli oznaczałoby uczenie twierdzeń 19--21
@@ -441,17 +445,72 @@ sukces będzie słabszą wersją ,,odkrycia''.
 śladów (4096 + 1024) i tą samą bramką. Pomiar końcowy według osobnego, zamrożonego planu (\code{long.json}):
 rozumowanie 16\,384 tokenów zamiast 8192, z bazowym 14B jako kontrolą.
 
-\paragraph{Kontrola: bazowy 14B z podwójnym limitem (wynik automatyczny, bez oceny w ciemno).}
+\paragraph{Kontrola: bazowy 14B z podwójnym limitem.}
 Rozumowanie skończyło się samo w $47/50$ próbach premises (mediana 11\,636 tokenów; najkrótsze 8370, więc
 przy starym limicie każde było ucinane). Stosunek $4/3$ podaje $25/50$ odpowiedzi (wobec 19/50 przy 8192,
-seed 1). Przeczytane odpowiedzi nadal nie dowodzą decydującego kroku: jedna podaje, że wynik jest
-,,zgodny w wielu przypadkach testowych'' z rozumowania; inna zapisuje szereg $1+\tfrac14+\tfrac1{16}+\dots$
-i twierdzi, że fakt 8 daje stosunek $1/4$, bez wyprowadzenia. Ocena w ciemno będzie wspólna z modelem po rundzie 3.
+seed 1). Ocena w ciemno (tabela niżej) pokazuje, że 22 z tych 25 podaje wynik jako znany albo bierze go
+z przykładów we współrzędnych policzonych w rozumowaniu; żadna odpowiedź nie dzieli odcinka w punkcie $P$.
+
+\paragraph{Pierwsza próba i błąd filtra.}
+Pierwszy przebieg wygenerował 1280 śladów (4096 + 1024 tokenów), a filtr zostawił tylko 83 ślady
+treningowe; jedna epoka to 6 kroków optymalizatora, za mało, by zmienić model, więc jego test przerwano.
+Czytanie odrzuconych śladów ujawniło błąd filtra obecny od rundy 2: wartości zapisane jako
+\verb|\frac{a}{b}| nie były rozpoznawane, więc wszystkie 160 odrzuceń za złą wartość w rundzie 3
+(i 194 z 225 w rundzie 2) to były poprawne odpowiedzi. Zdania rozumowania wspominające dowód wzorcowy
+teraz usuwamy zamiast odrzucać cały ślad (565 z 566 takich śladów wspominało go tylko tam). Dodaliśmy
+regułę odrzucającą ślady, których \emph{odpowiedź} używa $\pi$ lub współrzędnych (w rozumowaniu 14B prawie
+zawsze liczy we współrzędnych na brudno, więc ta sama reguła dla rozumowania zostawiłaby za mało danych).
+
+\paragraph{Runda 3b.}
+Z poprawionym filtrem połączyliśmy ślady 14B z rundy 3 (388 na v4) ze śladami 8B z rundy 2 (453 na v3,
+308 na v2): 1149 śladów treningowych i 102 walidacyjne. Qwen3-14B douczono od modelu bazowego przez dwie
+epoki (144 kroki; learning rate $5\cdot10^{-5}$, efektywny batch 16, LoRA rank 16). Strata walidacyjna
+spadła z 0{,}287 do 0{,}239 i 0{,}235. Bramka przepuściła model (trafność diagnostyczna
+$60{,}6\% \to 63{,}1\%$, mediana odpowiedzi $191 \to 242$ słowa). Następnie oceniono go według planu
+z długim limitem: premises (50) oraz poziomy drabinki L2--L4 (po 20), w jednym arkuszu w ciemno
+razem z kontrolą bazową.
+
+\paragraph{Wynik (ocena w ciemno, 160 odpowiedzi, limit 16\,384 + 2048 tokenów, seed 1).}
+\begin{center}
+\small
+\begin{tabular}{@{}llccccccccc@{}}
+\toprule
+Model & Pytanie & pełne & śr. pkt & split & 1/8 & 1/8 dow. & sum & limit & $4/3$ (bez narusz.) & narusz. \\
+\midrule
+baza     & premises & 0/50 & 0{,}00 & 0  & 0  & 0 & 0  & 0 & 25 (3)  & 22 \\
+runda 3b & premises & 0/50 & 0{,}00 & 0  & 0  & 0 & 0  & 0 & 28 (18) & 10 \\
+runda 3b & L2       & 0/20 & 2{,}25 & 20 & 19 & 0 & 6  & 0 & 3 (2)   & 1 \\
+runda 3b & L3       & 0/20 & 2{,}45 & 20 & 20 & 0 & 9  & 0 & 10 (8)  & 2 \\
+runda 3b & L4       & 0/20 & 3{,}00 & 20 & 20 & 0 & 19 & 1 & 14 (14) & 0 \\
+\bottomrule
+\end{tabular}
+\end{center}
+{\small ,,$4/3$'' liczy końcową wartość odpowiedzi, także w \code{\textbackslash boxed\{\}}. Dla porównania
+drabinka modelu bazowego przy 8192 tokenach: L2/L3/L4 średnio 2{,}30/2{,}15/2{,}70, sum 6/3/14.}
+
+\paragraph{Co widać.}
+\begin{itemize}
+  \item Żadna odpowiedź nie jest pełnym dowodem (0/160) i żadna nie wyprowadza reguły $1/8$.
+  \item Douczanie zmieniło styl: naruszeń w premises jest 10 zamiast 22, a model douczony kończy na $4/3$
+        bez cytowania w 18/50 odpowiedzi (baza 3/50). Robi to jednak przez zapis szeregu
+        $T(1+\tfrac14+\dots)$ albo krojenie odcinka cięciwami równoległymi do $AB$, nigdy przez podział
+        w $P$, więc te odpowiedzi nie dostają punktów. Model nauczył się \emph{kształtu} odpowiedzi, nie dowodu.
+  \item Z podpowiedziami model douczony częściej poprawnie sumuje szereg niż baza przy 8192 tokenach
+        (L3: 9/20 wobec 3/20; L4: 19/20 wobec 14/20; limity są różne, więc porównanie jest orientacyjne).
+  \item Jedna odpowiedź (L4) daje \textbf{pierwsze w projekcie rozumowanie graniczne}: trójkąt to ponad połowa
+        odcinka, bo odcinek mieści się w równoległoboku na $AB$, a fakt 12 wyczerpuje resztę. Jej reguła $1/8$
+        opiera się jednak na fałszywym podobieństwie $APQ \sim APV$.
+  \item Główny błąd się nie zmienił (był już w drabince bazowej): mniej więcej połowa odpowiedzi L2 i L3 pisze
+        ,,odcinek $=$ trójkąt $-$ mniejsze odcinki'' i dostaje $2/3$. 12 odpowiedzi poprawnie sumuje do $4/3$,
+        a potem zamienia wynik na inny (2, $2/3$, $1/3$, $3/4$ lub $4/5$), często powołując się na ,,oczekiwaną'' odpowiedź.
+\end{itemize}
+Szczegóły: \code{reasoning/results-gpu/grading-long-14B/README.md}.
 
 %=====================================================================
 \section{Podsumowanie wyników}
 
 \begin{center}
+\small
 \begin{tabular}{@{}lcc@{}}
 \toprule
 Eksperyment & pełne dowody w premises & najlepszy wynik częściowy \\
@@ -462,7 +521,8 @@ Qwen3-8B i 14B, powtórka bazy (seed 3)           & 0/100 & 14B: 0{,}22 pkt \\
 Runda 1 LoRA (8B, 14B)                           & 0/100 & 14B: 0{,}36 pkt, max 3 pkt \\
 Runda 2, własne ślady (8B)                       & 0/50  & brak odpowiedzi z $4/3$ \\
 Drabinka podpowiedzi (14B, L1--L4)               & 0/80  & L4: 2{,}70 pkt średnio \\
-Runda 3: baza 14B, limit 16k & w ocenie & $4/3$ w 25/50 \\
+Runda 3: baza 14B, limit 16k                     & 0/50  & $4/3$ w 25/50 (22 naruszeń) \\
+Runda 3b: douczony 14B, 16k, premises i L2--L4  & 0/110 & L4: 3{,}00 pkt, sum 19/20 \\
 \bottomrule
 \end{tabular}
 \end{center}
@@ -475,10 +535,13 @@ Runda 3: baza 14B, limit 16k & w ocenie & $4/3$ w 25/50 \\
         półcięciw (fakt 8) oraz \textbf{rozumowanie graniczne} (wyczerpywanie). Nawet
         przy podaniu całej drogi model ich nie przeprowadza.
   \item Douczanie na krótkich szablonowych dowodach szkodzi modelom z rozumowaniem.
-        Douczanie na własnych, przefiltrowanych śladach nie szkodzi, ale też nie wnosi nowej umiejętności.
+        Douczanie na własnych, przefiltrowanych śladach nie szkodzi, ale też nie wnosi nowej umiejętności;
+        w rundzie 3b model przejął kształt końcowej odpowiedzi (szereg i $4/3$) bez konstrukcji za nią.
   \item Limit 8192 tokenów rozumowania był zwykle wyczerpywany. Podwojenie limitu sprawia, że
-        rozumowanie prawie zawsze się kończy i częściej pada $4/3$; czy pojawia się dowód, rozstrzygnie
-        ocena w ciemno.
+        rozumowanie prawie zawsze się kończy i częściej pada $4/3$, ale ocena w ciemno pokazuje, że rośnie
+        pewność twierdzenia, a nie dowód (22 z 25 odpowiedzi bazy z $4/3$ to naruszenia).
+  \item Analogia z okręgiem (XII.2) przenosi schemat wyczerpywania łatwiej niż rachunek długości i pól
+        z faktem 8: sumowanie i raz rozumowanie graniczne się poprawiły, reguła $1/8$ się nie pojawiła.
 \end{enumerate}
 
 %=====================================================================
@@ -487,28 +550,33 @@ Runda 3: baza 14B, limit 16k & w ocenie & $4/3$ w 25/50 \\
   \item \textbf{Oceniający:} wszystkie oceny wykonał asystent AI, nie niezależny człowiek;
         ocena ,,w ciemno'' była tylko częściowo ślepa.
   \item \textbf{Jedno ziarno} na przebieg (poza powtórką bazy 8B i 14B), jedno ziarno treningu (42).
-  \item \textbf{Limit tokenów:} większość rozumowań była przerywana; wyniki dotyczą tych limitów.
+  \item \textbf{Limit tokenów:} przy 8192 większość rozumowań była przerywana; w rundzie 3 limit podwojono,
+        ale modelu bazowego nie puszczono z podpowiedziami przy długim limicie, więc porównanie drabinek
+        miesza dwa limity.
+  \item \textbf{Decyzje oceniającego:} granica między nieuzasadnionym skokiem do $4/3$ po własnym błędnym
+        rachunku (nie naruszenie) a podaniem $4/3$ bez rachunku (naruszenie) wymaga osądu; każda ocena ma
+        notatkę w \code{grades.jsonl}.
   \item \textbf{Dane:} szablony, bez formalnej weryfikacji dowodów; kontrola przecieku leksykalna.
   \item \textbf{Pretrening:} nie wiemy, co Qwen3 widział w pretreningu; z wariantu knowledge
         wiadomo, że zna wynik $4/3$. ,,Odkrycie'' w ścisłym sensie nie jest więc możliwe do
         wykazania na tych modelach --- mierzymy umiejętność przeprowadzenia dowodu w zadanych przesłankach.
   \item \textbf{Parser:} automatyczne podsumowanie (\code{summary}) zaniża wyniki free, bo nie
         rozpoznaje \code{\textbackslash boxed\{\}}; protokołu nie zmieniano, liczby ręczne są w tabelach.
-  \item Runda 2 nie ma jeszcze oceny ręcznej; runda 2 dla 14B nie była wykonana.
+  \item Runda 2 (8B) nie ma oceny ręcznej; 14B przeszedł tę metodę dopiero w rundzie 3.
 \end{itemize}
 
 %=====================================================================
 \section{Możliwe dalsze kroki}
 \label{sec:dalej}
 \begin{enumerate}
-  \item \textbf{Ćwiczenia na brakujące kroki} (bez paraboli i bez $1/4$ w treści):
-        rachunki z kwadratami półcięciw w stylu faktu 8 dla innych stosunków oraz pełne
-        wyczerpywanie z podwójnym rozumowaniem nie wprost dla innych figur.
-  \item \textbf{Dłuższy limit rozumowania} (np. 16--32 tys. tokenów) w wariancie premises i na drabince.
+  \item \textbf{Runda 4 z korpusem v5} (\code{reasoning/corpus-v5/DESIGN.md}): odpowiednik twierdzeń
+        19--21 na okręgu (strzałka połowy łuku i stosunek kolejnych trójkątów), ćwiczenie poprawnego
+        składania odcinka (trójkąt $+$ dwa mniejsze odcinki), trening na śladach modelu z rundy 3b.
+  \item \textbf{Jeszcze dłuższy limit rozumowania} dla najlepszej konfiguracji.
   \item \textbf{Podejście z weryfikatorem} (\code{prover/}): program sprawdzający dowody krok po kroku
         z referencyjnym dowodem kwadratury (używanym tylko do sprawdzania, nigdy jako dane
         treningowe). Mogłoby posłużyć do uczenia przez wzmacnianie z automatyczną nagrodą.
-  \item Ocena ręczna rundy 2 i ewentualnie runda 2 dla 14B.
+  \item Niezależna ocena istniejących odpowiedzi przez człowieka.
 \end{enumerate}
 Koszt dotychczasowych przebiegów GPU był niewielki (karta A40 około 0{,}59 USD/h;
 sama drabinka około 1{,}4 USD); dalsze kroki wymagają doładowania konta RunPod.
@@ -525,9 +593,10 @@ Plik / katalog & Zawartość \\
 \code{reasoning/run\_gpu.py} & uruchamianie protokołu na GPU (vLLM), arkusze ocen, podsumowania \\
 \code{reasoning/results-gpu/Qwen3-*} & surowe odpowiedzi wszystkich przebiegów (także nieudanych) \\
 \code{reasoning/results-gpu/grading-*} & arkusze ocen, oceny (\code{grades.jsonl}), klucze i opisy \\
-\code{reasoning/corpus-v3/}, \code{archive/\ldots/corpus-v2/} & korpusy treningowe z generatorami i manifestami \\
-\code{reasoning/finetune\_lora.py}, \code{FINETUNE.md} & douczanie LoRA, plan i wyniki rund 1 i 2 \\
-\code{reasoning/traces.py}, \code{finetune/traces/} & runda 2: generowanie, filtr, bramka \\
+\code{reasoning/corpus-v3/}, \code{corpus-v4/}, \code{archive/\ldots/corpus-v2/} & korpusy treningowe z generatorami i manifestami; projekt v5 w \code{corpus-v5/DESIGN.md} \\
+\code{reasoning/finetune\_lora.py}, \code{FINETUNE.md} & douczanie LoRA, plan i wyniki rund 1--3, plan rundy 4 \\
+\code{reasoning/traces.py}, \code{finetune/traces/} & rundy 2 i 3: generowanie, filtr, bramka; dane rundy 3b w \code{finetune/traces/round3b} \\
+\code{reasoning/long.json}, \code{long\_eval.py} & plan i uruchamianie oceny z długim limitem (runda 3) \\
 \code{reasoning/ladder.json}, \code{ladder.py}, \code{LADDER.md} & drabinka podpowiedzi \\
 \code{prover/} & zapasowe podejście z weryfikatorem dowodów \\
 \code{archive/pythia-tinystories/} & pierwsze podejście (TinyStories, Pythia) \\
@@ -536,7 +605,7 @@ Plik / katalog & Zawartość \\
 \end{center}
 Modele: \code{Qwen/Qwen3-*} z Hugging Face, przypięte rewizje (np. 14B:
 \code{40c06982\ldots}). Środowisko: vLLM 0.35.0, transformers 4.57.6, peft 0.17.1,
-RunPod A40. Gałąź git \code{reasoning-baseline}, ostatni commit \code{ba9bfed}.
+RunPod A40. Gałąź git \code{reasoning-baseline}, stan z 19 grudnia 2026.
 
 \renewcommand{\refname}{Literatura}
 \begin{thebibliography}{99}\small

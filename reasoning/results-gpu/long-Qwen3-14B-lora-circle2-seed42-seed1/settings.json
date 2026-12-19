@@ -1,0 +1,27 @@
+{
+  "model": "Qwen3-14B-lora-circle2-seed42",
+  "revision": "40c069824f4251a91eefaf281ebe4c544efd3e18+adapter-sha256:eae6db141a89279bd4819c627c671ca8df18206e459077bf88b8442262ac9f60",
+  "plan": "tuned",
+  "long_sha256": "13a63375ae3c3c11c23742e6e33cd90f0b0cfccb4ab36780d0bee89d0a214386",
+  "protocol_sha256": "43b017ee1a32793f43ddef550cc0017106076b9415e52c8ab4d53ee677bf830e",
+  "seed": 1,
+  "limits": {
+    "max_reasoning_tokens": 16384,
+    "max_answer_tokens": 2048
+  },
+  "context": 21504,
+  "sampling": {
+    "temperature": 0.6,
+    "top_p": 0.95,
+    "top_k": 20,
+    "enable_thinking": true
+  },
+  "environment": {
+    "backend": "vllm",
+    "vllm": "0.35.0",
+    "torch": "2.14.0+cu130",
+    "gpu": "NVIDIA A40",
+    "dtype": "bfloat16",
+    "context": 21504
+  }
+}

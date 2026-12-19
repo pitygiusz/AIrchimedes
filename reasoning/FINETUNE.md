@@ -314,3 +314,32 @@ python3 reasoning/long_eval.py sheet --runs long-Qwen3-14B-seed1 long-Qwen3-14B-
 - `traces.py combine` łączy foldery danych. `finetune/traces/round3b/` = oba zbiory z `answer`:
   1149 treningowych (388 v4, 453 v3, 308 v2) i 102 walidacyjne. Ślady rundy 2 pisał model 8B;
   56 z nich dotyczy dozwolonych własności paraboli z korpusu v3 (runda 3 sama ich nie miała).
+
+### Runda 3b: wynik (2026-12-19)
+
+- Qwen3-14B douczony od bazy na `finetune/traces/round3b/`: 2 epoki, 144 kroki, lr 5e-5,
+  efektywny batch 16, rank 16. Strata walidacyjna 0,287 → 0,239 → 0,235. Bramka przeszła
+  (60,6% → 63,1%, mediana 191 → 242 słowa; `finetune/traces/round3b/gate.json`).
+- Długi test (16384 + 2048 tokenów, seed 1): premises 50 oraz L2–L4 po 20,
+  `results-gpu/long-Qwen3-14B-lora-circle2-seed42-seed1/`. Ocena w ciemno razem z bazą:
+  `results-gpu/grading-long-14B/` (README z tabelą).
+- Wynik: 0/160 pełnych dowodów, 0 dowodów reguły 1/8. Premises: naruszenia 22 → 10, ale 0 punktów
+  (model pisze szereg lub kroi odcinek równoległymi cięciwami, nie dzieli w P). L4: średnio 3,00 pkt,
+  sum 19/20, jedno pierwsze rozumowanie graniczne. Główny błąd (odejmowanie, wynik 2/3) był już w bazie.
+
+## Runda 4: korpus v5, ślady modelu po rundzie 3b (plan z 2026-12-19)
+
+Decyzja użytkownika z 2026-12-19: akceptuje v5 (`corpus-v5/DESIGN.md`) z zasadą „spróbować więcej,
+potem ewentualnie odejmować”, i rezygnuje z bramki diagnostycznej w tej rundzie.
+
+1. **Korpus v5** (Mac): 7 rodzin treningowych × 54 = 378 zadań, walidacja i test po 2 × 50.
+2. **Ślady** (GPU): generuje model po rundzie 3b (baza 14B + nakładka circle2, epoka 2),
+   ze wzorcem w poleceniu, k = 3, limity 4096 + 2048 (odpowiedź dłuższa niż w rundzie 3, gdzie
+   145 śladów urwało się w odpowiedzi). Filtr: reguły 2, `--scrub`, `--euclid answer`.
+3. **Trening** (GPU): od modelu bazowego, LoRA jak w 3b (2 epoki, lr 5e-5, akumulacja 16),
+   na `round3b` (1149) + ślady v5. Bez bramki.
+4. **Długi test** (GPU): premises (50) + drabinka L2–L4 (3 × 20), limit 16384 + 2048.
+5. **Ocena na ślepo** (Mac): premises i drabinka rund 3b i 4 razem, jeden arkusz, kody losowe.
+
+Koszt szacunkowy przy 0,59 USD/h: ślady ok. 3,5 h, trening ok. 4,5–5 h, test ok. 3 h,
+instalacja i pobranie ok. 0,5 h; razem ok. 11,5–12 h ≈ 7 USD.

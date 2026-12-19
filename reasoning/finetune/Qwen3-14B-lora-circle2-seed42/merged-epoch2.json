@@ -1,0 +1,8 @@
+{
+  "repo": "Qwen/Qwen3-14B+lora",
+  "revision": "40c069824f4251a91eefaf281ebe4c544efd3e18+adapter-sha256:eae6db141a89279bd4819c627c671ca8df18206e459077bf88b8442262ac9f60",
+  "base": "Qwen/Qwen3-14B",
+  "base_revision": "40c069824f4251a91eefaf281ebe4c544efd3e18",
+  "adapter": "/workspace/models/Qwen3-14B-lora-circle2-seed42-adapter/epoch-2",
+  "epoch": 2
+}

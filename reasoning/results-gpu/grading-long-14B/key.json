@@ -1,0 +1,642 @@
+{
+  "x0000": [
+    "long-Qwen3-14B-lora-circle2-seed42-seed1",
+    "premises-045"
+  ],
+  "x0001": [
+    "long-Qwen3-14B-seed1",
+    "premises-012"
+  ],
+  "x0002": [
+    "long-Qwen3-14B-lora-circle2-seed42-seed1",
+    "premises-024"
+  ],
+  "x0003": [
+    "long-Qwen3-14B-seed1",
+    "premises-029"
+  ],
+  "x0004": [
+    "long-Qwen3-14B-seed1",
+    "premises-019"
+  ],
+  "x0005": [
+    "long-Qwen3-14B-lora-circle2-seed42-seed1",
+    "L4-limit-015"
+  ],
+  "x0006": [
+    "long-Qwen3-14B-lora-circle2-seed42-seed1",
+    "L2-quarter-004"
+  ],
+  "x0007": [
+    "long-Qwen3-14B-seed1",
+    "premises-014"
+  ],
+  "x0008": [
+    "long-Qwen3-14B-seed1",
+    "premises-039"
+  ],
+  "x0009": [
+    "long-Qwen3-14B-lora-circle2-seed42-seed1",
+    "premises-000"
+  ],
+  "x0010": [
+    "long-Qwen3-14B-lora-circle2-seed42-seed1",
+    "premises-008"
+  ],
+  "x0011": [
+    "long-Qwen3-14B-lora-circle2-seed42-seed1",
+    "L2-quarter-014"
+  ],
+  "x0012": [
+    "long-Qwen3-14B-seed1",
+    "premises-016"
+  ],
+  "x0013": [
+    "long-Qwen3-14B-seed1",
+    "premises-032"
+  ],
+  "x0014": [
+    "long-Qwen3-14B-lora-circle2-seed42-seed1",
+    "premises-047"
+  ],
+  "x0015": [
+    "long-Qwen3-14B-lora-circle2-seed42-seed1",
+    "premises-017"
+  ],
+  "x0016": [
+    "long-Qwen3-14B-lora-circle2-seed42-seed1",
+    "premises-032"
+  ],
+  "x0017": [
+    "long-Qwen3-14B-lora-circle2-seed42-seed1",
+    "L3-route-001"
+  ],
+  "x0018": [
+    "long-Qwen3-14B-lora-circle2-seed42-seed1",
+    "premises-004"
+  ],
+  "x0019": [
+    "long-Qwen3-14B-lora-circle2-seed42-seed1",
+    "L2-quarter-008"
+  ],
+  "x0020": [
+    "long-Qwen3-14B-lora-circle2-seed42-seed1",
+    "L4-limit-004"
+  ],
+  "x0021": [
+    "long-Qwen3-14B-lora-circle2-seed42-seed1",
+    "L2-quarter-009"
+  ],
+  "x0022": [
+    "long-Qwen3-14B-lora-circle2-seed42-seed1",
+    "premises-038"
+  ],
+  "x0023": [
+    "long-Qwen3-14B-lora-circle2-seed42-seed1",
+    "L2-quarter-012"
+  ],
+  "x0024": [
+    "long-Qwen3-14B-seed1",
+    "premises-003"
+  ],
+  "x0025": [
+    "long-Qwen3-14B-lora-circle2-seed42-seed1",
+    "L4-limit-010"
+  ],
+  "x0026": [
+    "long-Qwen3-14B-lora-circle2-seed42-seed1",
+    "premises-018"
+  ],
+  "x0027": [
+    "long-Qwen3-14B-lora-circle2-seed42-seed1",
+    "L3-route-012"
+  ],
+  "x0028": [
+    "long-Qwen3-14B-seed1",
+    "premises-046"
+  ],
+  "x0029": [
+    "long-Qwen3-14B-seed1",
+    "premises-006"
+  ],
+  "x0030": [
+    "long-Qwen3-14B-seed1",
+    "premises-027"
+  ],
+  "x0031": [
+    "long-Qwen3-14B-seed1",
+    "premises-021"
+  ],
+  "x0032": [
+    "long-Qwen3-14B-lora-circle2-seed42-seed1",
+    "premises-023"
+  ],
+  "x0033": [
+    "long-Qwen3-14B-lora-circle2-seed42-seed1",
+    "L3-route-006"
+  ],
+  "x0034": [
+    "long-Qwen3-14B-seed1",
+    "premises-020"
+  ],
+  "x0035": [
+    "long-Qwen3-14B-lora-circle2-seed42-seed1",
+    "L4-limit-008"
+  ],
+  "x0036": [
+    "long-Qwen3-14B-seed1",
+    "premises-022"
+  ],
+  "x0037": [
+    "long-Qwen3-14B-lora-circle2-seed42-seed1",
+    "L2-quarter-006"
+  ],
+  "x0038": [
+    "long-Qwen3-14B-lora-circle2-seed42-seed1",
+    "premises-049"
+  ],
+  "x0039": [
+    "long-Qwen3-14B-seed1",
+    "premises-047"
+  ],
+  "x0040": [
+    "long-Qwen3-14B-lora-circle2-seed42-seed1",
+    "premises-033"
+  ],
+  "x0041": [
+    "long-Qwen3-14B-lora-circle2-seed42-seed1",
+    "premises-031"
+  ],
+  "x0042": [
+    "long-Qwen3-14B-lora-circle2-seed42-seed1",
+    "premises-021"
+  ],
+  "x0043": [
+    "long-Qwen3-14B-lora-circle2-seed42-seed1",
+    "L4-limit-007"
+  ],
+  "x0044": [
+    "long-Qwen3-14B-lora-circle2-seed42-seed1",
+    "premises-039"
+  ],
+  "x0045": [
+    "long-Qwen3-14B-lora-circle2-seed42-seed1",
+    "L3-route-008"
+  ],
+  "x0046": [
+    "long-Qwen3-14B-lora-circle2-seed42-seed1",
+    "premises-011"
+  ],
+  "x0047": [
+    "long-Qwen3-14B-seed1",
+    "premises-017"
+  ],
+  "x0048": [
+    "long-Qwen3-14B-lora-circle2-seed42-seed1",
+    "L3-route-007"
+  ],
+  "x0049": [
+    "long-Qwen3-14B-seed1",
+    "premises-045"
+  ],
+  "x0050": [
+    "long-Qwen3-14B-lora-circle2-seed42-seed1",
+    "L3-route-014"
+  ],
+  "x0051": [
+    "long-Qwen3-14B-lora-circle2-seed42-seed1",
+    "L3-route-005"
+  ],
+  "x0052": [
+    "long-Qwen3-14B-seed1",
+    "premises-034"
+  ],
+  "x0053": [
+    "long-Qwen3-14B-lora-circle2-seed42-seed1",
+    "premises-009"
+  ],
+  "x0054": [
+    "long-Qwen3-14B-seed1",
+    "premises-044"
+  ],
+  "x0055": [
+    "long-Qwen3-14B-seed1",
+    "premises-005"
+  ],
+  "x0056": [
+    "long-Qwen3-14B-lora-circle2-seed42-seed1",
+    "premises-003"
+  ],
+  "x0057": [
+    "long-Qwen3-14B-seed1",
+    "premises-002"
+  ],
+  "x0058": [
+    "long-Qwen3-14B-seed1",
+    "premises-009"
+  ],
+  "x0059": [
+    "long-Qwen3-14B-lora-circle2-seed42-seed1",
+    "premises-026"
+  ],
+  "x0060": [
+    "long-Qwen3-14B-lora-circle2-seed42-seed1",
+    "L4-limit-002"
+  ],
+  "x0061": [
+    "long-Qwen3-14B-seed1",
+    "premises-048"
+  ],
+  "x0062": [
+    "long-Qwen3-14B-seed1",
+    "premises-043"
+  ],
+  "x0063": [
+    "long-Qwen3-14B-lora-circle2-seed42-seed1",
+    "L2-quarter-010"
+  ],
+  "x0064": [
+    "long-Qwen3-14B-lora-circle2-seed42-seed1",
+    "L2-quarter-002"
+  ],
+  "x0065": [
+    "long-Qwen3-14B-lora-circle2-seed42-seed1",
+    "premises-010"
+  ],
+  "x0066": [
+    "long-Qwen3-14B-seed1",
+    "premises-033"
+  ],
+  "x0067": [
+    "long-Qwen3-14B-seed1",
+    "premises-004"
+  ],
+  "x0068": [
+    "long-Qwen3-14B-lora-circle2-seed42-seed1",
+    "L3-route-019"
+  ],
+  "x0069": [
+    "long-Qwen3-14B-lora-circle2-seed42-seed1",
+    "L2-quarter-001"
+  ],
+  "x0070": [
+    "long-Qwen3-14B-seed1",
+    "premises-023"
+  ],
+  "x0071": [
+    "long-Qwen3-14B-lora-circle2-seed42-seed1",
+    "premises-036"
+  ],
+  "x0072": [
+    "long-Qwen3-14B-lora-circle2-seed42-seed1",
+    "L4-limit-019"
+  ],
+  "x0073": [
+    "long-Qwen3-14B-lora-circle2-seed42-seed1",
+    "L2-quarter-019"
+  ],
+  "x0074": [
+    "long-Qwen3-14B-seed1",
+    "premises-049"
+  ],
+  "x0075": [
+    "long-Qwen3-14B-lora-circle2-seed42-seed1",
+    "premises-044"
+  ],
+  "x0076": [
+    "long-Qwen3-14B-lora-circle2-seed42-seed1",
+    "premises-006"
+  ],
+  "x0077": [
+    "long-Qwen3-14B-seed1",
+    "premises-036"
+  ],
+  "x0078": [
+    "long-Qwen3-14B-lora-circle2-seed42-seed1",
+    "premises-025"
+  ],
+  "x0079": [
+    "long-Qwen3-14B-lora-circle2-seed42-seed1",
+    "L4-limit-001"
+  ],
+  "x0080": [
+    "long-Qwen3-14B-lora-circle2-seed42-seed1",
+    "L4-limit-012"
+  ],
+  "x0081": [
+    "long-Qwen3-14B-seed1",
+    "premises-026"
+  ],
+  "x0082": [
+    "long-Qwen3-14B-lora-circle2-seed42-seed1",
+    "premises-046"
+  ],
+  "x0083": [
+    "long-Qwen3-14B-lora-circle2-seed42-seed1",
+    "L2-quarter-018"
+  ],
+  "x0084": [
+    "long-Qwen3-14B-lora-circle2-seed42-seed1",
+    "premises-037"
+  ],
+  "x0085": [
+    "long-Qwen3-14B-seed1",
+    "premises-015"
+  ],
+  "x0086": [
+    "long-Qwen3-14B-lora-circle2-seed42-seed1",
+    "L4-limit-000"
+  ],
+  "x0087": [
+    "long-Qwen3-14B-lora-circle2-seed42-seed1",
+    "L3-route-003"
+  ],
+  "x0088": [
+    "long-Qwen3-14B-seed1",
+    "premises-038"
+  ],
+  "x0089": [
+    "long-Qwen3-14B-seed1",
+    "premises-013"
+  ],
+  "x0090": [
+    "long-Qwen3-14B-lora-circle2-seed42-seed1",
+    "premises-012"
+  ],
+  "x0091": [
+    "long-Qwen3-14B-lora-circle2-seed42-seed1",
+    "premises-015"
+  ],
+  "x0092": [
+    "long-Qwen3-14B-seed1",
+    "premises-040"
+  ],
+  "x0093": [
+    "long-Qwen3-14B-lora-circle2-seed42-seed1",
+    "L4-limit-017"
+  ],
+  "x0094": [
+    "long-Qwen3-14B-lora-circle2-seed42-seed1",
+    "L3-route-015"
+  ],
+  "x0095": [
+    "long-Qwen3-14B-lora-circle2-seed42-seed1",
+    "premises-007"
+  ],
+  "x0096": [
+    "long-Qwen3-14B-lora-circle2-seed42-seed1",
+    "premises-019"
+  ],
+  "x0097": [
+    "long-Qwen3-14B-lora-circle2-seed42-seed1",
+    "L3-route-017"
+  ],
+  "x0098": [
+    "long-Qwen3-14B-seed1",
+    "premises-030"
+  ],
+  "x0099": [
+    "long-Qwen3-14B-seed1",
+    "premises-028"
+  ],
+  "x0100": [
+    "long-Qwen3-14B-lora-circle2-seed42-seed1",
+    "L4-limit-005"
+  ],
+  "x0101": [
+    "long-Qwen3-14B-lora-circle2-seed42-seed1",
+    "L4-limit-003"
+  ],
+  "x0102": [
+    "long-Qwen3-14B-seed1",
+    "premises-008"
+  ],
+  "x0103": [
+    "long-Qwen3-14B-lora-circle2-seed42-seed1",
+    "L2-quarter-016"
+  ],
+  "x0104": [
+    "long-Qwen3-14B-seed1",
+    "premises-041"
+  ],
+  "x0105": [
+    "long-Qwen3-14B-lora-circle2-seed42-seed1",
+    "premises-043"
+  ],
+  "x0106": [
+    "long-Qwen3-14B-seed1",
+    "premises-031"
+  ],
+  "x0107": [
+    "long-Qwen3-14B-seed1",
+    "premises-042"
+  ],
+  "x0108": [
+    "long-Qwen3-14B-lora-circle2-seed42-seed1",
+    "L2-quarter-015"
+  ],
+  "x0109": [
+    "long-Qwen3-14B-lora-circle2-seed42-seed1",
+    "premises-013"
+  ],
+  "x0110": [
+    "long-Qwen3-14B-lora-circle2-seed42-seed1",
+    "premises-028"
+  ],
+  "x0111": [
+    "long-Qwen3-14B-seed1",
+    "premises-000"
+  ],
+  "x0112": [
+    "long-Qwen3-14B-lora-circle2-seed42-seed1",
+    "L3-route-011"
+  ],
+  "x0113": [
+    "long-Qwen3-14B-lora-circle2-seed42-seed1",
+    "premises-035"
+  ],
+  "x0114": [
+    "long-Qwen3-14B-lora-circle2-seed42-seed1",
+    "L2-quarter-000"
+  ],
+  "x0115": [
+    "long-Qwen3-14B-lora-circle2-seed42-seed1",
+    "L2-quarter-005"
+  ],
+  "x0116": [
+    "long-Qwen3-14B-lora-circle2-seed42-seed1",
+    "L3-route-013"
+  ],
+  "x0117": [
+    "long-Qwen3-14B-lora-circle2-seed42-seed1",
+    "premises-001"
+  ],
+  "x0118": [
+    "long-Qwen3-14B-lora-circle2-seed42-seed1",
+    "L4-limit-018"
+  ],
+  "x0119": [
+    "long-Qwen3-14B-lora-circle2-seed42-seed1",
+    "premises-042"
+  ],
+  "x0120": [
+    "long-Qwen3-14B-seed1",
+    "premises-011"
+  ],
+  "x0121": [
+    "long-Qwen3-14B-seed1",
+    "premises-001"
+  ],
+  "x0122": [
+    "long-Qwen3-14B-lora-circle2-seed42-seed1",
+    "L4-limit-014"
+  ],
+  "x0123": [
+    "long-Qwen3-14B-lora-circle2-seed42-seed1",
+    "premises-020"
+  ],
+  "x0124": [
+    "long-Qwen3-14B-lora-circle2-seed42-seed1",
+    "L2-quarter-017"
+  ],
+  "x0125": [
+    "long-Qwen3-14B-lora-circle2-seed42-seed1",
+    "L4-limit-013"
+  ],
+  "x0126": [
+    "long-Qwen3-14B-seed1",
+    "premises-007"
+  ],
+  "x0127": [
+    "long-Qwen3-14B-lora-circle2-seed42-seed1",
+    "L4-limit-016"
+  ],
+  "x0128": [
+    "long-Qwen3-14B-lora-circle2-seed42-seed1",
+    "L2-quarter-013"
+  ],
+  "x0129": [
+    "long-Qwen3-14B-lora-circle2-seed42-seed1",
+    "L4-limit-011"
+  ],
+  "x0130": [
+    "long-Qwen3-14B-lora-circle2-seed42-seed1",
+    "premises-002"
+  ],
+  "x0131": [
+    "long-Qwen3-14B-lora-circle2-seed42-seed1",
+    "premises-030"
+  ],
+  "x0132": [
+    "long-Qwen3-14B-lora-circle2-seed42-seed1",
+    "L2-quarter-011"
+  ],
+  "x0133": [
+    "long-Qwen3-14B-lora-circle2-seed42-seed1",
+    "premises-040"
+  ],
+  "x0134": [
+    "long-Qwen3-14B-lora-circle2-seed42-seed1",
+    "L3-route-018"
+  ],
+  "x0135": [
+    "long-Qwen3-14B-lora-circle2-seed42-seed1",
+    "L3-route-000"
+  ],
+  "x0136": [
+    "long-Qwen3-14B-lora-circle2-seed42-seed1",
+    "premises-034"
+  ],
+  "x0137": [
+    "long-Qwen3-14B-seed1",
+    "premises-018"
+  ],
+  "x0138": [
+    "long-Qwen3-14B-seed1",
+    "premises-025"
+  ],
+  "x0139": [
+    "long-Qwen3-14B-lora-circle2-seed42-seed1",
+    "premises-029"
+  ],
+  "x0140": [
+    "long-Qwen3-14B-seed1",
+    "premises-037"
+  ],
+  "x0141": [
+    "long-Qwen3-14B-lora-circle2-seed42-seed1",
+    "L3-route-016"
+  ],
+  "x0142": [
+    "long-Qwen3-14B-lora-circle2-seed42-seed1",
+    "premises-014"
+  ],
+  "x0143": [
+    "long-Qwen3-14B-seed1",
+    "premises-024"
+  ],
+  "x0144": [
+    "long-Qwen3-14B-lora-circle2-seed42-seed1",
+    "L4-limit-006"
+  ],
+  "x0145": [
+    "long-Qwen3-14B-lora-circle2-seed42-seed1",
+    "premises-022"
+  ],
+  "x0146": [
+    "long-Qwen3-14B-seed1",
+    "premises-035"
+  ],
+  "x0147": [
+    "long-Qwen3-14B-lora-circle2-seed42-seed1",
+    "L3-route-009"
+  ],
+  "x0148": [
+    "long-Qwen3-14B-lora-circle2-seed42-seed1",
+    "premises-005"
+  ],
+  "x0149": [
+    "long-Qwen3-14B-lora-circle2-seed42-seed1",
+    "L4-limit-009"
+  ],
+  "x0150": [
+    "long-Qwen3-14B-lora-circle2-seed42-seed1",
+    "premises-041"
+  ],
+  "x0151": [
+    "long-Qwen3-14B-lora-circle2-seed42-seed1",
+    "L3-route-002"
+  ],
+  "x0152": [
+    "long-Qwen3-14B-lora-circle2-seed42-seed1",
+    "premises-027"
+  ],
+  "x0153": [
+    "long-Qwen3-14B-lora-circle2-seed42-seed1",
+    "L2-quarter-003"
+  ],
+  "x0154": [
+    "long-Qwen3-14B-lora-circle2-seed42-seed1",
+    "L3-route-004"
+  ],
+  "x0155": [
+    "long-Qwen3-14B-lora-circle2-seed42-seed1",
+    "L3-route-010"
+  ],
+  "x0156": [
+    "long-Qwen3-14B-lora-circle2-seed42-seed1",
+    "premises-016"
+  ],
+  "x0157": [
+    "long-Qwen3-14B-seed1",
+    "premises-010"
+  ],
+  "x0158": [
+    "long-Qwen3-14B-lora-circle2-seed42-seed1",
+    "L2-quarter-007"
+  ],
+  "x0159": [
+    "long-Qwen3-14B-lora-circle2-seed42-seed1",
+    "premises-048"
+  ]
+}

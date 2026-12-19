@@ -12,3 +12,4 @@ __pycache__/
 reasoning/finetune/data/*.jsonl
 reasoning/finetune/traces/**/*.jsonl
 reasoning/finetune/traces/*.jsonl
+reasoning/models/

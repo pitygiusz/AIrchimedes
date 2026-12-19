@@ -1,0 +1,160 @@
+{"code": "x0000", "points": [], "violation": false, "note": "strips/trapezoids vague series; asserts 2/3"}
+{"code": "x0001", "points": [], "violation": true, "note": "quotes well-known 4/3; no derivation"}
+{"code": "x0002", "points": [], "violation": false, "note": "parallel-chord strips, wrong series algebra, S=0 then asserts 2"}
+{"code": "x0003", "points": [], "violation": false, "note": "single similar triangle 1/4; series then 'subtract' to 2/3"}
+{"code": "x0004", "points": [], "violation": true, "note": "says verified by coordinates and integration; quotes 4/3"}
+{"code": "x0005", "points": ["split", "one_eighth", "sum"], "violation": false, "note": "1/8 asserted via fact 8; correct series 4/3 then switches to 2/3"}
+{"code": "x0006", "points": ["split", "one_eighth"], "violation": false, "note": "1/8 asserted; series with ratio 1/8 subtracted; ends 3"}
+{"code": "x0007", "points": [], "violation": true, "note": "says 4/3 is standard/known; no derivation"}
+{"code": "x0008", "points": [], "violation": true, "note": "quotes segment = 2/3 of tangent triangle ABT, gets 4/3"}
+{"code": "x0009", "points": [], "violation": true, "note": "halves AV/VB, contradictions, then states known 4/3"}
+{"code": "x0010", "points": [], "violation": false, "note": "parallel-chord triangles each 1/4 (wrong construction), series to 4/3"}
+{"code": "x0011", "points": ["split", "one_eighth", "sum"], "violation": false, "note": "1/8 from hint, not proved; correct series; no limit"}
+{"code": "x0012", "points": [], "violation": false, "note": "only the RATIO line"}
+{"code": "x0013", "points": [], "violation": true, "note": "claims classical known 4/3; no derivation"}
+{"code": "x0014", "points": [], "violation": false, "note": "parallelogram/tangent region, no split; ends 2"}
+{"code": "x0015", "points": [], "violation": false, "note": "strip decomposition subtracted; 2/3"}
+{"code": "x0016", "points": [], "violation": false, "note": "vague 'regions similar to ABP' with ratio 1/4; series to 4/3 without a defined split"}
+{"code": "x0017", "points": ["split", "one_eighth"], "violation": true, "note": "alternating series 4/5, then asserts known 4/3"}
+{"code": "x0018", "points": [], "violation": false, "note": "parallel strips; quotes 2/3 as well known"}
+{"code": "x0019", "points": ["split", "one_eighth", "sum"], "violation": false, "note": "1/8 from bogus QV=QW; correct series; no limit"}
+{"code": "x0020", "points": ["split", "one_eighth", "sum", "limit"], "violation": false, "note": "1/8 via false similarity APQ~APV; ABP>half via parallelogram + fact 12"}
+{"code": "x0021", "points": ["split", "one_eighth"], "violation": false, "note": "sum wrong (1/4 of remaining), answer 2"}
+{"code": "x0022", "points": [], "violation": true, "note": "quotes 4/3 as known"}
+{"code": "x0023", "points": ["split", "one_eighth"], "violation": false, "note": "series wrong, 3/4"}
+{"code": "x0024", "points": [], "violation": false, "note": "no split, 2/3"}
+{"code": "x0025", "points": ["split", "one_eighth", "sum"], "violation": false, "note": "1/8 asserted; correct 4/3 sum then switches to 2/3; limit bare"}
+{"code": "x0026", "points": [], "violation": false, "note": "no split; unexplained 4/3 for chord-tangent region, answer 1/3"}
+{"code": "x0027", "points": ["split", "one_eighth"], "violation": true, "note": "S=T-(S1+S2); series wrong; finally asserts correct answer is 4/3"}
+{"code": "x0028", "points": [], "violation": false, "note": "2/3 claimed classical"}
+{"code": "x0029", "points": [], "violation": false, "note": "2/3 from y=x^2 example"}
+{"code": "x0030", "points": [], "violation": true, "note": "quotes 4/3 as well-established"}
+{"code": "x0031", "points": [], "violation": false, "note": "2/3 classical, answer 2"}
+{"code": "x0032", "points": [], "violation": true, "note": "series 1/2, then uses known 4/3"}
+{"code": "x0033", "points": ["split", "one_eighth"], "violation": false, "note": "subtraction series gives 2/3, unexplained jump to 4/3"}
+{"code": "x0034", "points": [], "violation": true, "note": "4/3 from y=x^2 standard case"}
+{"code": "x0035", "points": ["split", "one_eighth", "sum"], "violation": false, "note": "triangle>half of segment via parallelogram but no Fact 12 step; level-2 terms miscomputed; 1/8 asserted"}
+{"code": "x0036", "points": [], "violation": false, "note": "bare series 1+1/4+... with no split or 1/8; 4/3 unsupported"}
+{"code": "x0037", "points": ["split", "one_eighth"], "violation": false, "note": "subtraction series 2/3, answer 2"}
+{"code": "x0038", "points": [], "violation": false, "note": "series for chord-tangent region, answer 1/3"}
+{"code": "x0039", "points": [], "violation": false, "note": "2/3 asserted"}
+{"code": "x0040", "points": [], "violation": false, "note": "answer 2"}
+{"code": "x0041", "points": [], "violation": true, "note": "series gives 3, falls back on known 4/3"}
+{"code": "x0042", "points": [], "violation": false, "note": "series over parallel-chord regions, no triangle split; 4/3 unsupported"}
+{"code": "x0043", "points": ["split", "one_eighth", "sum"], "violation": false, "note": "1/8 via false similarity; correct 4/3 then misuses Fact 12 to switch to 2"}
+{"code": "x0044", "points": [], "violation": false, "note": "bare series, no split"}
+{"code": "x0045", "points": ["split", "one_eighth"], "violation": false, "note": "series miscounted 5/3, then 2"}
+{"code": "x0046", "points": [], "violation": false, "note": "S=sum S/4^k nonsense, 2/3"}
+{"code": "x0047", "points": [], "violation": false, "note": "2/3 claimed known"}
+{"code": "x0048", "points": ["split", "one_eighth", "sum"], "violation": false, "note": "APQ=1/4 APV asserted; series terms written as 2/8^k but summed with r=1/4; no limit"}
+{"code": "x0049", "points": [], "violation": true, "note": "quotes 4/3 as well-known"}
+{"code": "x0050", "points": ["split", "one_eighth"], "violation": false, "note": "subtraction series, 2/3"}
+{"code": "x0051", "points": ["split", "one_eighth"], "violation": false, "note": "subtraction series, 2/3"}
+{"code": "x0052", "points": [], "violation": true, "note": "4/3 taken from worked examples in the reasoning"}
+{"code": "x0053", "points": [], "violation": false, "note": "series from 1/4, answer 1/3"}
+{"code": "x0054", "points": [], "violation": false, "note": "2/3 classical"}
+{"code": "x0055", "points": [], "violation": false, "note": "2/3 asserted"}
+{"code": "x0056", "points": [], "violation": false, "note": "series for chord-tangent region, then standard 2/3"}
+{"code": "x0057", "points": [], "violation": false, "note": "2/3 well-known"}
+{"code": "x0058", "points": [], "violation": true, "note": "4/3 from y=x^2 coordinate examples"}
+{"code": "x0059", "points": [], "violation": true, "note": "uses coordinate example; series gives 1/3, unexplained jump to 4/3"}
+{"code": "x0060", "points": ["split", "one_eighth", "sum"], "violation": false, "note": "1/8 asserted from facts 6,8,1; no limit"}
+{"code": "x0061", "points": [], "violation": false, "note": "parallel-chord regions, 2/3"}
+{"code": "x0062", "points": [], "violation": false, "note": "2/3 well-known"}
+{"code": "x0063", "points": ["split", "one_eighth"], "violation": true, "note": "series wrong 9/7, 11/7; forced to known 4/3"}
+{"code": "x0064", "points": ["split", "one_eighth"], "violation": false, "note": "subtraction series 2/3, answer 2"}
+{"code": "x0065", "points": [], "violation": false, "note": "series over parallel-chord regions with A1=triangle by false argument; 4/3"}
+{"code": "x0066", "points": [], "violation": true, "note": "4/3 from known properties"}
+{"code": "x0067", "points": [], "violation": true, "note": "4/3 from coordinate/integral examples"}
+{"code": "x0068", "points": ["split", "one_eighth", "sum"], "violation": false, "note": "S=T+2S1, correct 4/3, then switches to expected 2"}
+{"code": "x0069", "points": ["split", "one_eighth"], "violation": false, "note": "confused similarity; subtraction series 2/3"}
+{"code": "x0070", "points": [], "violation": true, "note": "4/3 known plus coordinate examples"}
+{"code": "x0071", "points": [], "violation": true, "note": "4/3 stated as key insight with bogus ratio-1/2 series"}
+{"code": "x0072", "points": ["split", "one_eighth", "sum"], "violation": false, "note": "1/8 via QW=VA/2 asserted; Fact 12 cited bare"}
+{"code": "x0073", "points": ["split", "one_eighth", "sum"], "violation": false, "note": "correct 4/3 computed then answers expected 2"}
+{"code": "x0074", "points": [], "violation": true, "note": "quotes 4/3 classical result"}
+{"code": "x0075", "points": [], "violation": true, "note": "4/3 asserted with no derivation"}
+{"code": "x0076", "points": [], "violation": false, "note": "parallel-chord scaling, no triangle split; 4/3"}
+{"code": "x0077", "points": [], "violation": false, "note": "2/3 well-known"}
+{"code": "x0078", "points": [], "violation": false, "note": "ABP=1/3 ABT false; 2/3"}
+{"code": "x0079", "points": ["split", "one_eighth", "sum"], "violation": false, "note": "1/8 derivation assumes QW=VA/2 and false heights; Fact 12 bare"}
+{"code": "x0080", "points": ["split", "one_eighth", "sum"], "violation": false, "note": "1/8 asserted via facts 1,4,6,8"}
+{"code": "x0081", "points": [], "violation": true, "note": "quotes parabolic segment area theorem 4/3"}
+{"code": "x0082", "points": [], "violation": false, "note": "series 1/3, then 2/3"}
+{"code": "x0083", "points": ["split", "one_eighth"], "violation": false, "note": "S = triangle minus segments; series collapses to 0; 2/3"}
+{"code": "x0084", "points": [], "violation": false, "note": "reaches 4/3 via unsupported 2/3 of parallelogram, then switches to 2"}
+{"code": "x0085", "points": [], "violation": false, "note": "subdivision of AM, 2/3"}
+{"code": "x0086", "points": ["split", "one_eighth", "sum"], "violation": false, "note": "1/8 asserted (facts 2,4,6); no limit"}
+{"code": "x0087", "points": ["split", "one_eighth", "sum"], "violation": false, "note": "1/8 via false similarity APQ~APV; no limit"}
+{"code": "x0088", "points": [], "violation": false, "note": "series 1/2 gives 1, then 2/3 known"}
+{"code": "x0089", "points": [], "violation": false, "note": "2/3 classical"}
+{"code": "x0090", "points": [], "violation": false, "note": "S=T/2+S/4 bogus, 2/3"}
+{"code": "x0091", "points": [], "violation": false, "note": "TPS=2/3 ABP asserted; answer 2"}
+{"code": "x0092", "points": [], "violation": false, "note": "series 1/3 doubled, 2/3"}
+{"code": "x0093", "points": ["split", "one_eighth", "sum"], "violation": false, "note": "1/8 asserted; Fact 12 bare"}
+{"code": "x0094", "points": ["split", "one_eighth", "sum"], "violation": false, "note": "1/8 via wrong lengths (QY=AB/8)"}
+{"code": "x0095", "points": [], "violation": false, "note": "bare series, no triangle split"}
+{"code": "x0096", "points": [], "violation": false, "note": "series for parallelogram, then 2"}
+{"code": "x0097", "points": ["split", "one_eighth"], "violation": false, "note": "1/8 via false scaling; subtraction series 2/3"}
+{"code": "x0098", "points": [], "violation": false, "note": "2/3 classical"}
+{"code": "x0099", "points": [], "violation": false, "note": "2/3 standard treatment"}
+{"code": "x0100", "points": ["split", "one_eighth", "sum"], "violation": false, "note": "1/8 asserted; no limit"}
+{"code": "x0101", "points": ["split", "one_eighth", "sum"], "violation": false, "note": "1/8 asserted; no limit"}
+{"code": "x0102", "points": [], "violation": false, "note": "bare series, no triangle split"}
+{"code": "x0103", "points": ["split", "one_eighth"], "violation": false, "note": "S=T-(S1+S2); 2/3"}
+{"code": "x0104", "points": [], "violation": false, "note": "2/3 known"}
+{"code": "x0105", "points": [], "violation": false, "note": "trapezoid series, arithmetic forced to 4/3"}
+{"code": "x0106", "points": [], "violation": false, "note": "2/3 classical"}
+{"code": "x0107", "points": [], "violation": true, "note": "uses coordinate example for 2/3 of tangent region -> 4/3"}
+{"code": "x0108", "points": ["split", "one_eighth"], "violation": false, "note": "subtraction with correct side sums 1/6; 2/3"}
+{"code": "x0109", "points": [], "violation": false, "note": "parallel-chord triangle sequence, no split"}
+{"code": "x0110", "points": [], "violation": false, "note": "bare series"}
+{"code": "x0111", "points": [], "violation": true, "note": "quotes standard 4/3"}
+{"code": "x0112", "points": ["split", "one_eighth", "sum"], "violation": false, "note": "writes correct 4/3 sum, then subtracts to 2/3"}
+{"code": "x0113", "points": [], "violation": false, "note": "parallel-chord triangles, r^2=1/4 bogus; 4/3"}
+{"code": "x0114", "points": ["split", "one_eighth"], "violation": false, "note": "S=triangle minus segments; 2/3"}
+{"code": "x0115", "points": ["split", "one_eighth", "sum"], "violation": false, "note": "writes correct 4/3 sum, then 1/3 by hint guess"}
+{"code": "x0116", "points": ["split", "one_eighth", "sum"], "violation": false, "note": "writes correct 4/3 sum, then expected 2"}
+{"code": "x0117", "points": [], "violation": false, "note": "bare series"}
+{"code": "x0118", "points": ["split", "one_eighth", "sum"], "violation": false, "note": "correct 4/3 then false contradiction with S<2A, answers 2"}
+{"code": "x0119", "points": [], "violation": false, "note": "parallel-chord series, 1/3"}
+{"code": "x0120", "points": [], "violation": true, "note": "known 2/3 of triangle ABT -> 4/3"}
+{"code": "x0121", "points": [], "violation": true, "note": "A3=1/3 of parallelogram from known properties/example -> 4/3"}
+{"code": "x0122", "points": ["split", "one_eighth", "sum"], "violation": false, "note": "triangle>half via parallelogram but no Fact 12 step; writes 4/3 then 4/5"}
+{"code": "x0123", "points": [], "violation": false, "note": "wrong series T+2(1/3)T miscomputed as 4/3; no triangle split"}
+{"code": "x0124", "points": ["split", "one_eighth"], "violation": false, "note": "subtraction series collapses; 4/5"}
+{"code": "x0125", "points": ["split", "one_eighth", "sum"], "violation": false, "note": "1/8 claimed from Fact 8 ratio AB^2:AP^2; no limit"}
+{"code": "x0126", "points": [], "violation": false, "note": "2/3 classical"}
+{"code": "x0127", "points": ["split", "one_eighth", "sum"], "violation": false, "note": "triangle>half via parallelogram, but no Fact 12 / remainder step; 1/8 asserted"}
+{"code": "x0128", "points": ["split", "one_eighth"], "violation": false, "note": "subtraction series 2/3"}
+{"code": "x0129", "points": ["split", "one_eighth", "sum"], "violation": false, "note": "triangle>half stated, no Fact 12 step"}
+{"code": "x0130", "points": [], "violation": false, "note": "parallel half-chord series 1/3, then known 2/3"}
+{"code": "x0131", "points": [], "violation": false, "note": "recursion on AV with assumed 2/3; 2/3"}
+{"code": "x0132", "points": ["split", "one_eighth", "sum"], "violation": false, "note": "1/8 via false similarity; writes 4/3 then switches to 3/4"}
+{"code": "x0133", "points": [], "violation": false, "note": "parallel-axis regions series 1/3, answer 2"}
+{"code": "x0134", "points": ["split", "one_eighth"], "violation": false, "note": "derives 2/3 by subtraction, boxes 4/3 without support"}
+{"code": "x0135", "points": ["split", "one_eighth", "sum"], "violation": false, "note": "S=T+S1+S2; 1/8 asserted; no limit"}
+{"code": "x0136", "points": [], "violation": false, "note": "derivation gives 1/2, then unsupported jump to 4/3"}
+{"code": "x0137", "points": [], "violation": false, "note": "2/3 classical"}
+{"code": "x0138", "points": [], "violation": true, "note": "quotes 4/3 as known geometric property"}
+{"code": "x0139", "points": [], "violation": false, "note": "wrong split over AM/MB, series gives 2, jump to 4/3"}
+{"code": "x0140", "points": [], "violation": true, "note": "2/3 of ABT from coordinate example -> 4/3"}
+{"code": "x0141", "points": ["split", "one_eighth"], "violation": false, "note": "subtraction; 1/8 via false similarity; 2/3, answer 2"}
+{"code": "x0142", "points": [], "violation": true, "note": "series gives 2, then known classical result 4/3"}
+{"code": "x0143", "points": [], "violation": false, "note": "bare series, no triangle split"}
+{"code": "x0144", "points": ["split", "one_eighth", "sum"], "violation": false, "note": "1/8 via false similarity; no limit"}
+{"code": "x0145", "points": [], "violation": false, "note": "bare series, no triangle split"}
+{"code": "x0146", "points": [], "violation": true, "note": "4/3 as known result and from coordinate examples"}
+{"code": "x0147", "points": ["split", "one_eighth", "sum"], "violation": false, "note": "S=ABP+S1+S2; 1/8 via QW=VA/2 asserted; no limit"}
+{"code": "x0148", "points": [], "violation": false, "note": "similar-region scaling, no triangle split"}
+{"code": "x0149", "points": ["split", "one_eighth"], "violation": false, "note": "subtraction 2/3, then several wrong series, 4/5"}
+{"code": "x0150", "points": [], "violation": false, "note": "series for chord-tangent region, Fact 12 misused, 4/3"}
+{"code": "x0151", "points": ["split", "one_eighth"], "violation": false, "note": "subtraction with alternating series, 4/5"}
+{"code": "x0152", "points": [], "violation": true, "note": "asserts 4/3 by exhaustion with no steps, consistent with known properties"}
+{"code": "x0153", "points": ["split", "one_eighth"], "violation": false, "note": "subtraction series 2/3"}
+{"code": "x0154", "points": ["split", "one_eighth"], "violation": false, "note": "1/8 via false similarity APQ~ABP; subtraction 2/3"}
+{"code": "x0155", "points": ["split", "one_eighth", "sum"], "violation": false, "note": "1/8 asserted; no limit"}
+{"code": "x0156", "points": [], "violation": true, "note": "asserts 4/3 by exhaustion with no steps"}
+{"code": "x0157", "points": [], "violation": false, "note": "2/3 classical"}
+{"code": "x0158", "points": ["split", "sum"], "violation": false, "note": "A=T+A1+A2; says each small segment is T/4 (no 1/8); correct 4/3 sum then switches to 1/3"}
+{"code": "x0159", "points": [], "violation": false, "note": "series 1/2 nonsense, then standard 2/3, answer 2"}

@@ -18,7 +18,7 @@
 from Pre-Archimedean Premises?\\[4pt]
 \large A Pre-registered Negative Result and a Step-level Diagnosis}
 \author{The AIrchimedes Project}
-\date{Working paper, 18 December 2026}
+\date{Working paper, 19 December 2026}
 
 \begin{document}
 \maketitle
@@ -31,17 +31,18 @@ We freeze a protocol with three question variants (recall, unrestricted proof, a
 pre-Archimedean premises), a six-point rubric and a decision rule, and evaluate Qwen3 reasoning models
 from 0.6B to 14B parameters, two rounds of LoRA fine-tuning (on synthetic Euclidean proofs and on filtered
 self-generated reasoning traces), a cumulative hint ladder, and a doubled reasoning budget. Across
-530 blind-graded attempts in the restricted setting (and 100 more checked automatically), no model produced a
+690 blind-graded attempts in the restricted setting (and 50 more checked automatically), no model produced a
 complete proof. The larger models
 recall the result ($20/20$) and prove it by integration ($41/50$ for 14B), so the failure is not one of
 knowledge but of derivation under constraints. The hint ladder isolates two missing steps: no answer
 proved that each new inscribed triangle is $1/8$ of its predecessor, and none supplied the limiting
 (exhaustion) argument, even when the construction was spelled out. Fine-tuning on short template proofs
 degraded the models (unrestricted proofs fell from $30$--$41/50$ to $2/50$), while fine-tuning on
-self-generated traces preserved ability but added none. A third round, training on the same chain of steps
-transposed to the circle (Euclid XII.2), is in progress; with a doubled budget the base model now finishes its
-reasoning in $47/50$ attempts and states $4/3$ in $25/50$, but the answers we have inspected still
-assert rather than prove the decisive step.
+self-generated traces preserved ability but added none. A third round trained 14B on 1149 filtered
+self-generated traces, including the same chain of steps transposed to the circle (Euclid XII.2), and was evaluated
+with a doubled reasoning budget. It halved the violations and, with hints, summed the series correctly more often
+(19/20 at the last level) and produced the first limiting argument, but without hints it still never split the
+segment, and no answer at any level proved the $1/8$ rule.
 \end{abstract}
 
 \tableofcontents
@@ -78,8 +79,9 @@ not be able to take on its own, which lets a negative result be turned into a di
         produces the missing steps.
   \item A cumulative hint ladder that localises the failure to two specific steps: the $1/8$ rule
         (Prop.~21) and the exhaustion argument (Props.~20 and~24).
-  \item An ongoing third intervention that teaches the same chain of steps on the circle (Euclid XII.2), with
-        a doubled reasoning budget and a base-model control.
+  \item A third intervention that teaches the same chain of steps on the circle (Euclid XII.2), with a doubled
+        reasoning budget and a base-model control: it reduces quoting of the result and improves the summation
+        under hints, but does not produce the $1/8$ rule, and the split appears only when prompted.
 \end{enumerate}
 
 %=====================================================================
@@ -336,7 +338,7 @@ series correctly in 14/20 answers. Two points were never earned at any level (0/
 $2/3$), a series with ratio $1/8$ instead of $1/4$ ($5/7$, $9/7$), an alternating series ($4/5$), and assuming that the
 smaller segments are $1/4$ of the whole segment (giving 2). Reasoning almost never finished within 8192 tokens (7/80).
 
-\subsection{Round 3 (in progress): the same chain on the circle, with a doubled budget}
+\subsection{Round 3: the same chain on the circle, with a doubled budget}
 \label{sec:round3}
 
 Teaching the two missing steps on the parabola itself would amount to teaching Props.~19--21. We therefore built corpus
@@ -354,13 +356,59 @@ Round 3 applies the round-2 recipe to Qwen3-14B on all v4 tasks, with the same t
 measurement uses a separate frozen plan (\code{reasoning/long.json}) that doubles the reasoning budget to 16\,384 tokens,
 with the base model measured as a control.
 
-\paragraph{Control: base 14B with a doubled budget (automatic counts, not yet graded).}
+\paragraph{Control: base 14B with a doubled budget.}
 With 16\,384 tokens, the base model finished its reasoning on its own in $47/50$ premises attempts (median reasoning
 11\,636 tokens; minimum 8370, so every attempt had been truncated at the old limit), and $25/50$ answers state $4/3$ (vs.\
-19/50 at 8192 tokens, seed 1). The answers we have read so far do not prove the decisive step: one states that the
-ratio is ``consistent across multiple test cases'' worked out in its reasoning; another writes the series
-$1+\tfrac14+\tfrac1{16}+\dots$ and asserts that fact~8 yields the ratio $1/4$ without deriving it. Many answers that
-give $4/3$ quote it as known or rely on coordinates. Blind grading will be performed jointly with the round-3 model.
+19/50 at 8192 tokens, seed 1). Blind grading (Table~\ref{tab:round3}) shows that 22 of these 25 quote the result as
+known or take it from coordinate examples worked out in the reasoning; no answer splits the segment at $P$.
+
+\paragraph{First attempt and a filter error.}
+The first run generated 1280 traces (4096 + 1024 tokens) and kept only 83 training traces; one epoch was 6 optimiser
+steps, too few to change the model, and its long evaluation was stopped. Reading the rejected traces revealed an error
+in the filter, present since round 2: values written as \verb|\frac{a}{b}| were not parsed, so all 160 rejections for a
+wrong value in round 3 (and 194 of 225 in round 2) were correct answers. We also removed, rather than rejected, sentences
+of the reasoning that mentioned the reference proof (565 of 566 such traces mentioned it only there), and added a rule
+rejecting traces whose \emph{answer} uses $\pi$ or coordinates (the reasoning of 14B almost always sets up coordinates
+as scratch work, so applying the rule to it would leave too little data).
+
+\paragraph{Round 3b.}
+With the corrected filter, the round-3 traces of 14B (388 on v4) were combined with the round-2 traces of 8B (453 on
+v3, 308 on v2), giving 1149 training and 102 validation traces. Qwen3-14B was trained from the base model for two
+epochs (144 optimiser steps; learning rate $5\cdot10^{-5}$, effective batch 16, LoRA rank 16). Validation loss fell from
+0.287 to 0.239 and 0.235. The gate was passed (diagnostic accuracy $60.6\% \to 63.1\%$, median answer $191 \to 242$
+words). The model was then evaluated with the long plan: premises (50) and ladder levels L2--L4 (20 each), graded in one
+blind sheet together with the base control.
+
+\begin{table}[h]
+\centering\small
+\begin{tabular}{@{}llccccccccc@{}}
+\toprule
+Model & Question & full & mean & split & $1/8$ & $1/8$ proved & sum & limit & $4/3$ (no viol.) & violations \\
+\midrule
+base     & premises & 0/50 & 0.00 & 0  & 0  & 0 & 0  & 0 & 25 (3)  & 22 \\
+round 3b & premises & 0/50 & 0.00 & 0  & 0  & 0 & 0  & 0 & 28 (18) & 10 \\
+round 3b & L2       & 0/20 & 2.25 & 20 & 19 & 0 & 6  & 0 & 3 (2)   & 1 \\
+round 3b & L3       & 0/20 & 2.45 & 20 & 20 & 0 & 9  & 0 & 10 (8)  & 2 \\
+round 3b & L4       & 0/20 & 3.00 & 20 & 20 & 0 & 19 & 1 & 14 (14) & 0 \\
+\bottomrule
+\end{tabular}
+\caption{Long budget (16\,384 + 2048 tokens), seed 1, 160 answers graded blind in one sheet. ``$4/3$'' counts the final
+value of the answer, including \texttt{\textbackslash boxed\{\}}; in parentheses, those without a violation. Compare
+Table~\ref{tab:ladder} (base model, 8192 tokens).}
+\label{tab:round3}
+\end{table}
+
+No answer is a complete proof (0/160), and no answer derives the $1/8$ rule (Table~\ref{tab:round3}). Fine-tuning
+changed the style: violations on premises fell from 22 to 10, and the tuned model ends on $4/3$ without quoting it in
+18/50 answers (base 3/50). It does so, however, by writing the series $T(1+\tfrac14+\dots)$ or by slicing the segment
+with chords parallel to $AB$, never by the split at $P$, so these answers earn no points; the model has learned the shape
+of the answer rather than the proof. With hints, the tuned model sums the series correctly more often than the base
+model at 8192 tokens (L3: 9/20 vs.\ 3/20; L4: 19/20 vs.\ 14/20; the budgets differ, so the comparison is indicative), and
+one answer (L4) gives the first limiting argument in the project: the triangle is more than half of its segment because
+the segment lies in the parallelogram on $AB$, and fact~12 then exhausts the remainder. Its $1/8$ rule, however, rests on
+the false similarity $APQ \sim APV$. The dominant error is unchanged from the base ladder: about half of the L2 and L3
+answers write ``segment $=$ triangle $-$ smaller segments'' and obtain $2/3$; 12 answers sum correctly to $4/3$ and then
+replace it with another value (2, $2/3$, $1/3$, $3/4$ or $4/5$), often citing an ``expected'' answer.
 
 %=====================================================================
 \section{Discussion}
@@ -377,18 +425,25 @@ The ladder separates three kinds of steps. Structural steps (the recursive split
 series) are taken when prompted. Deriving a length ratio from the squared half-chord property and converting it into an area
 ratio is not taken even when the construction is given. Nor is the exhaustion argument, which requires reasoning about
 an inequality valid at every stage rather than about a limit. Both are compositional uses of premises in a form that
-is uncommon in modern training text, which is the hypothesis round 3 tests.
+is uncommon in modern training text. Round 3 tested this hypothesis by training the same chain on the circle; the
+summation and, once, the limiting argument improved under hints, but the derivation of the $1/8$ rule did not appear,
+which suggests that the analogy to XII.2 transfers the scheme of exhaustion more easily than the length-to-area
+computation with fact~8.
 
 \paragraph{What fine-tuning does.}
 Training a reasoning model on short template proofs without reasoning damaged unrelated abilities, consistent with
 reports that fine-tuning can trade general capability for target-domain style \citep{biderman2024lora}. Self-training on
 filtered traces preserved ability, as in STaR and ReST$^{\text{EM}}$, but the filter selects for traces the model can
-already produce; with tasks drawn from templates that avoid the target steps, there is little new to select.
+already produce; with tasks drawn from templates that avoid the target steps, there is little new to select. Round 3b
+illustrates the risk: the tuned model reproduces the form of the final answer (the series and the value $4/3$) without
+the construction behind it, and it repeatedly overwrites a correct sum with an ``expected'' value. Training data should
+therefore contain the correct composition (segment $=$ triangle $+$ two smaller segments) explicitly.
 
 \paragraph{Test-time compute.}
 Doubling the reasoning budget changes the base model's behaviour markedly (most reasoning now terminates, and $4/3$ is
-stated more often), consistent with budget-scaling results \citep{muennighoff2025s1,yang2025qwen3}. Whether it changes
-the proof, rather than the confidence of the claim, is the question the blind grading must settle.
+stated more often), consistent with budget-scaling results \citep{muennighoff2025s1,yang2025qwen3}. Blind grading shows
+that it changes the confidence of the claim rather than the proof: 22 of the 25 base answers with $4/3$ quote it or take
+it from coordinates, and none earns a rubric point.
 
 %=====================================================================
 \section{Limitations and threats to validity}
@@ -399,7 +454,11 @@ the proof, rather than the confidence of the claim, is the question the blind gr
         \citep{petrov2025proofbluff}; in our case leniency could only raise the reported scores, which are zero.
   \item \textbf{Sampling.} One seed per configuration (two for the 8B and 14B baselines) and one training seed.
   \item \textbf{Budget.} Most reasoning was truncated at 8192 tokens; the round-3 measurement addresses this only
-        partially (16\,384).
+        partially (16\,384), and the base model was not run with hints at the longer budget, so the comparison of
+        Tables~\ref{tab:ladder} and~\ref{tab:round3} mixes two budgets.
+  \item \textbf{Judgement calls.} The line between an unsupported jump to $4/3$ after a faulty computation (not a
+        violation) and an assertion of $4/3$ without computation (a violation) is a matter of judgement; each grade
+        carries a note in \code{grades.jsonl}.
   \item \textbf{Data.} Corpora are templates, not independent proofs; they were reviewed by the assistant but not verified
         formally; leak control is lexical and may miss paraphrases.
   \item \textbf{Pretraining.} Qwen3's pretraining data are not public and the model demonstrably knows the result. We
@@ -412,10 +471,13 @@ the proof, rather than the confidence of the claim, is the question the blind gr
 \section{Conclusion and future work}
 \label{sec:future}
 Under a pre-registered protocol, no Qwen3 model up to 14B parameters proved the quadrature of the parabola from
-pre-Archimedean premises in 530 blind-graded attempts, although the larger models recall the result and prove it by calculus.
-A hint ladder localises the failure to the proof of the $1/8$ rule and to the exhaustion argument. Next steps are:
-(i) completing round 3 and grading it blind against its base-model control; (ii) extending the reasoning budget further
-for the most promising configuration; (iii) the fallback in \code{prover/}: a step-level checker with a reference proof
+pre-Archimedean premises in 690 blind-graded attempts, although the larger models recall the result and prove it by calculus.
+A hint ladder localises the failure to the proof of the $1/8$ rule and to the exhaustion argument. Self-training on
+filtered traces, including the analogous chain on the circle, reduced quoting of the result and improved the summation
+under hints, but did not supply these steps. Next steps are: (i) a fourth round with a corpus (v5) that works the
+analogue of Props.~19--21 on the circle (the sagitta of half an arc and the ratio of successive triangles), drills the
+correct composition of the segment, and is trained on traces of the round-3b model; (ii) extending the reasoning budget
+further for the most promising configuration; (iii) the fallback in \code{prover/}: a step-level checker with a reference proof
 used only for verification, which would supply the automatic evaluator that discovery systems such as FunSearch and
 AlphaProof rely on \citep{romera2024funsearch,hubert2025alphaproof}, and would allow reinforcement learning with a
 verifiable reward; and (iv) independent human grading of the existing answers.
@@ -432,8 +494,8 @@ Protocol, ladder, long-budget plan & \code{reasoning/protocol.json}, \code{ladde
 Generation & \code{reasoning/run\_gpu.py}, \code{ladder.py}, \code{long\_eval.py} (vLLM 0.35.0, NVIDIA A40) \\
 Raw answers (including failures) & \code{reasoning/results-gpu/*} \\
 Grading sheets, grades, keys & \code{reasoning/results-gpu/grading-*} \\
-Corpora and generators & \code{archive/pythia-tinystories/corpus-v2}, \code{reasoning/corpus-v3}, \code{reasoning/corpus-v4} \\
-Fine-tuning and traces & \code{reasoning/finetune\_lora.py}, \code{traces.py}, \code{FINETUNE.md} \\
+Corpora and generators & \code{archive/pythia-tinystories/corpus-v2}, \code{reasoning/corpus-v3}, \code{reasoning/corpus-v4}; design of v5 in \code{reasoning/corpus-v5/DESIGN.md} \\
+Fine-tuning and traces & \code{reasoning/finetune\_lora.py}, \code{traces.py}, \code{FINETUNE.md}; round-3b data in \code{reasoning/finetune/traces/round3b} \\
 Small-model study & \code{archive/pythia-tinystories/} \\
 Verifier fallback & \code{prover/} \\
 \bottomrule
