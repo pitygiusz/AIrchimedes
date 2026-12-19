@@ -211,3 +211,106 @@ knowledge 20/20 z 4/3, free 35/50 z 4/3 (47/50 z całką), premises 0/50 z 4/3 (
 więc 0/50 pełnych dowodów. Runda 2 cofnęła pogorszenie z rundy 1, ale nie dała drogi Archimedesa.
 Wynik drabinki podpowiedzi dla 14B (`LADDER.md`, `results-gpu/grading-ladder-14B`) wskazuje brakujące
 kroki: dowód reguły 1/8 z faktu 8 i przejście graniczne.
+
+## Runda 3: okrąg i Euklides XII.2, ślady 14B, długi limit (plan zapisany 2026-12-18)
+
+Stan: kod i korpus gotowe, nic nie uruchomiono na GPU.
+
+### Dlaczego
+
+Drabinka pokazała dwa brakujące kroki: dowód reguły 1/8 z faktu 8 i przejście graniczne.
+Ćwiczenie ich na paraboli z polami trójkątów zbliżałoby się do twierdzeń 19–21 Archimedesa.
+Dlatego ćwiczymy ten sam łańcuch na okręgu (`corpus-v4/`). Użytkownik dopuścił 18.12 materiał sprzed
+Archimedesa, w tym Euklidesa XII.2 (uchylona decyzja 1 z `corpus-v3/DESIGN.md`). Metoda jak w rundzie 2:
+model pisze własne rozumowania, które filtrujemy, bo douczanie na gotowych krótkich dowodach (runda 1) szkodziło.
+
+### Zmiany względem rundy 2
+
+1. Model: **Qwen3-14B** (najbliżej celu, na nim jest drabinka). 8B nie jest douczany w tej rundzie.
+2. Zadania: `traces.py tasks --recipe round3`, cały train v4 (540) i walidacja v4 (100), z dowodem
+   wzorcowym przy generowaniu. Kontrola przecieku śladów: lista v4 (XII.2 dozwolone, „parabola” zakazana).
+3. Limity śladów jak w rundzie 2: rozumowanie 4096, odpowiedź 1024 (decyzja użytkownika z 18.12;
+   krócej, taniej i bez ryzyka braku pamięci przy treningu). W rundzie 2 przy tym limicie 1238 z 3020
+   śladów odpadło jako niedokończone; to się może powtórzyć.
+4. Trening jak w rundzie 2: `--max-tokens 6144`, bez dodatkowego odcinania śladów w `filter`.
+5. Pomiar pośredni (bramka) bez zmian w regułach: diagnostyka + test v4 (`devcheck --test v4 --k 2`,
+   limit 4096), na bazie i na douczonym. Warunki jak w rundzie 2: trafność diagnostyczna nie niższa
+   o więcej niż 5 pp i mediana długości odpowiedzi co najmniej połowa bazowej.
+6. Pomiar końcowy z **długim limitem** (`long.json`, zamrożony, `long_eval.py`): rozumowanie 16 384
+   zamiast 8192, odpowiedź 2048, kontekst 21 504; pytania, próbkowanie i rubryka bez zmian.
+   - baza 14B: premises, 50 prób (kontrola: co daje sam limit);
+   - 14B po rundzie 3: premises 50 i drabinka L2–L4 po 20.
+   Ocena w ciemno w jednym arkuszu obu przebiegów. `protocol.json` i `ladder.json` bez zmian.
+
+### Kolejność i koszt (szacunek z pomiarów rund 2 i drabinki, A40 0,59 USD/h)
+
+| Krok | Szacunek |
+|---|---|
+| pobranie 14B, `long_eval.py run Qwen/Qwen3-14B` (kontrola, osobny wynik nawet bez dalszych kroków) | 1,5–2 h |
+| `devcheck` bazy | 0,5–1 h |
+| `generate` (1280 prób, 14B, 4096 + 1024) | 3–4 h |
+| `filter`, `train` (1 epoka), `merge` | 1–1,5 h |
+| `devcheck` douczonego, bramka | 0,5–1 h |
+| `long_eval.py run` douczonego (110 prób) | 3–4 h |
+| razem | około 10–13,5 h, czyli 6–8 USD |
+
+Pomiary: generowanie śladów 8B w rundzie 2 trwało 262 min (3020 prób, limit 5120); drabinka 14B
+(80 prób, około 9300 tokenów na próbę) około 1 h. Saldo 18.12: 13,47 USD. Zasada: po pierwszej godzinie
+generowania śladów przeliczamy koszt z rzeczywistej prędkości; jeśli całość przekroczyłaby 11 USD,
+zatrzymujemy się po kontroli bazy i raportujemy.
+
+### Komendy (14B)
+
+```bash
+# Mac
+python3 reasoning/traces.py tasks --recipe round3 --out reasoning/finetune/traces/Qwen3-14B/tasks.jsonl
+scp ... reasoning/{traces.py,finetune_lora.py,run_gpu.py,run_reasoning.py,protocol.json,ladder.py,ladder.json,long.json,long_eval.py}
+scp ... reasoning/corpus-v3/build_v3.py reasoning/corpus-v4/{build_v4.py,test.jsonl} reasoning/diagnostic/tasks.jsonl
+scp ... reasoning/finetune/traces/Qwen3-14B/tasks.jsonl reasoning/results-gpu/Qwen3-14B-seed3   # seed3: warunek train
+
+# maszyna
+$P reasoning/ladder.py download Qwen/Qwen3-14B
+$P reasoning/long_eval.py run Qwen/Qwen3-14B --seed 1
+$P reasoning/traces.py devcheck Qwen/Qwen3-14B --test v4 --k 2 --out reasoning/finetune/traces/Qwen3-14B/dev-base
+$P reasoning/traces.py generate Qwen/Qwen3-14B --tasks reasoning/finetune/traces/Qwen3-14B/tasks.jsonl \
+   --out reasoning/finetune/traces/Qwen3-14B
+$P reasoning/traces.py filter --tasks reasoning/finetune/traces/Qwen3-14B/tasks.jsonl \
+   --raw reasoning/finetune/traces/Qwen3-14B/raw.jsonl --out reasoning/finetune/traces/Qwen3-14B/data
+$T reasoning/finetune_lora.py train Qwen/Qwen3-14B --tag circle --data reasoning/finetune/traces/Qwen3-14B/data \
+   --epochs 1 --lr 5e-5 --micro-batch 1 --accumulation 16 --max-tokens 6144
+$T reasoning/finetune_lora.py merge Qwen/Qwen3-14B --tag circle
+$P reasoning/traces.py devcheck Qwen3-14B-lora-circle-seed42 --test v4 --k 2 --out reasoning/finetune/traces/Qwen3-14B/dev-tuned
+$P reasoning/long_eval.py run Qwen3-14B-lora-circle-seed42 --seed 1      # tylko jeśli bramka przepuści
+
+# Mac: arkusz w ciemno
+python3 reasoning/long_eval.py sheet --runs long-Qwen3-14B-seed1 long-Qwen3-14B-lora-circle-seed42-seed1 --grading grading-long-14B
+```
+
+### Runda 3: przebieg z 2026-12-18/19 i poprawka filtra
+
+- Wykonano: długi test bazy (premises), devcheck bazy, generowanie 1280 śladów (4096+1024),
+  filtr, LoRA (1 epoka, 6 kroków na 83 śladach), scalenie, devcheck po douczeniu i bramkę
+  (przeszła: trafność diagnostyczna 60,6% → 64,4%, mediana słów 191 → 203).
+- Długi test douczonego modelu przerwano 2026-12-19 ~05:20 UTC na decyzję użytkownika, bez wyników:
+  6 kroków treningu prawie nie zmienia modelu. Maszynę usunięto; koszt rundy ok. 5,6 USD.
+- Przegląd śladów wykazał błąd filtra (reguły 1, także w rundzie 2): wartości zapisane jako
+  `\frac{a}{b}` / `\dfrac{a}{b}` nie były odczytywane. Wszystkie 160 odrzuceń „wrong or missing value”
+  w rundzie 3 to poprawne odpowiedzi; w rundzie 2 było tak w 194 z 225. Poprawka: reguły 2
+  (`FILTER_RULES`), także w ocenie testu korpusu w devcheck.
+- 565 z 566 śladów „mentions the reference” wspomina wzorzec tylko w rozumowaniu. Nowa opcja
+  `filter --scrub` wycina te zdania z rozumowania; wzmianka w odpowiedzi nadal odrzuca ślad.
+- Wynik: reguły 1 → 83/17 (train/validation), reguły 2 → 161/48, reguły 2 + `--scrub` →
+  421/98 (`finetune/traces/Qwen3-14B/data-scrub/`). Filtr nie sprawdza metody: 19 odpowiedzi
+  treningowych używa π, 36 współrzędnych.
+- Na prośbę użytkownika (2026-12-19) filtr `--euclid answer|all` odrzuca ślady z π lub współrzędnymi
+  w odpowiedzi (`answer`) albo także w rozumowaniu (`all`). Rozumowanie 14B prawie zawsze ustawia
+  współrzędne „na brudno”, więc `all` zostawia mało danych:
+
+  | Ślady | `--scrub --euclid answer` | `--scrub --euclid all` |
+  |---|---|---|
+  | runda 3, Qwen3-14B, v4 | 388 / 49 | 161 / 15 |
+  | runda 2, Qwen3-8B, v3+v2 | 761 / 53 | 469 / 33 |
+
+- `traces.py combine` łączy foldery danych. `finetune/traces/round3b/` = oba zbiory z `answer`:
+  1149 treningowych (388 v4, 453 v3, 308 v2) i 102 walidacyjne. Ślady rundy 2 pisał model 8B;
+  56 z nich dotyczy dozwolonych własności paraboli z korpusu v3 (runda 3 sama ich nie miała).

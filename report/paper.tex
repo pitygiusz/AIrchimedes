@@ -1,0 +1,605 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[margin=2.4cm]{geometry}
+\usepackage{amsmath,amssymb}
+\usepackage{booktabs}
+\usepackage{tabularx}
+\usepackage{enumitem}
+\usepackage[hidelinks]{hyperref}
+\usepackage[numbers,sort&compress]{natbib}
+
+\setlist{itemsep=2pt,topsep=4pt}
+\setlength{\tabcolsep}{4pt}
+\newcommand{\code}[1]{\texttt{\small #1}}
+
+\title{Can a Reasoning Language Model Re-derive Archimedes' Quadrature of the Parabola\\
+from Pre-Archimedean Premises?\\[4pt]
+\large A Pre-registered Negative Result and a Step-level Diagnosis}
+\author{The AIrchimedes Project}
+\date{Working paper, 18 December 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+\noindent
+We ask whether an open-weight language model, given only the mathematics available before Archimedes,
+can derive and prove that a parabolic segment is $4/3$ of its inscribed triangle, for an arbitrary chord.
+We freeze a protocol with three question variants (recall, unrestricted proof, and proof from twelve listed
+pre-Archimedean premises), a six-point rubric and a decision rule, and evaluate Qwen3 reasoning models
+from 0.6B to 14B parameters, two rounds of LoRA fine-tuning (on synthetic Euclidean proofs and on filtered
+self-generated reasoning traces), a cumulative hint ladder, and a doubled reasoning budget. Across
+530 blind-graded attempts in the restricted setting (and 100 more checked automatically), no model produced a
+complete proof. The larger models
+recall the result ($20/20$) and prove it by integration ($41/50$ for 14B), so the failure is not one of
+knowledge but of derivation under constraints. The hint ladder isolates two missing steps: no answer
+proved that each new inscribed triangle is $1/8$ of its predecessor, and none supplied the limiting
+(exhaustion) argument, even when the construction was spelled out. Fine-tuning on short template proofs
+degraded the models (unrestricted proofs fell from $30$--$41/50$ to $2/50$), while fine-tuning on
+self-generated traces preserved ability but added none. A third round, training on the same chain of steps
+transposed to the circle (Euclid XII.2), is in progress; with a doubled budget the base model now finishes its
+reasoning in $47/50$ attempts and states $4/3$ in $25/50$, but the answers we have inspected still
+assert rather than prove the decisive step.
+\end{abstract}
+
+\tableofcontents
+\newpage
+
+%=====================================================================
+\section{Introduction}
+
+Large language models (LLMs) increasingly contribute to mathematical research, mostly as generators
+inside a search loop with an automatic evaluator \citep{romera2024funsearch,novikov2025alphaevolve}, as
+policies for formal provers \citep{trinh2024alphageometry,hubert2025alphaproof}, or as general reasoners
+trained with reinforcement learning \citep{guo2025deepseekr1}. A recurring difficulty in interpreting such
+successes is separating \emph{derivation} from \emph{recall}: a model trained on most of the written record
+may reproduce a known argument rather than construct one \citep{zhang2024gsm1k,xu2024contamination}.
+
+Historical rediscovery offers a controlled setting for this question. If the target result and its
+proof are excluded from what the model is told, and the premises are restricted to what was known before the
+discovery, then a correct proof cannot be copied from the prompt or the fine-tuning data. It can still be
+recalled from pretraining, which we measure directly instead of assuming it away.
+
+We choose Archimedes' \emph{Quadrature of the Parabola} \citep{heath1897archimedes}. The theorem is short to
+state, its classical proof is a chain of a handful of steps, the premises Archimedes relied on are explicit, and
+correctness can be judged step by step. It also has a natural decomposition into steps that a model may or may
+not be able to take on its own, which lets a negative result be turned into a diagnosis.
+
+\paragraph{Contributions.}
+\begin{enumerate}
+  \item A frozen evaluation protocol (three variants, twelve listed premises, a six-point step rubric, a
+        pre-registered decision rule) and blind grading procedure for natural-language proofs of the quadrature.
+  \item A baseline across five Qwen3 reasoning models (0.6B--14B): zero complete proofs from premises,
+        despite reliable recall and correct proofs by calculus in the larger models.
+  \item Two fine-tuning interventions with leak-controlled synthetic corpora, showing that training on short
+        template proofs harms reasoning models while self-training on filtered traces does not, but neither
+        produces the missing steps.
+  \item A cumulative hint ladder that localises the failure to two specific steps: the $1/8$ rule
+        (Prop.~21) and the exhaustion argument (Props.~20 and~24).
+  \item An ongoing third intervention that teaches the same chain of steps on the circle (Euclid XII.2), with
+        a doubled reasoning budget and a base-model control.
+\end{enumerate}
+
+%=====================================================================
+\section{Background: the theorem and its classical proof}
+\label{sec:background}
+
+Let $AB$ be a chord of a parabola and $P$ the point of the arc at which the tangent is parallel to $AB$.
+Archimedes proves that the segment bounded by the arc and the chord has area $\tfrac43\,\triangle ABP$.
+The geometric proof (Props.~18--24 in Heath's numbering; Prop.~17 is the mechanical version) proceeds as
+follows \citep{heath1897archimedes,dijksterhuis1987archimedes}:
+\begin{enumerate}[label=(\roman*)]
+  \item The diameter through the midpoint $V$ of $AB$ meets the arc at $P$ (Prop.~18).
+  \item From the property of squared half-chords (``fact~8'' below) one shows that if a diameter $RM$ bisects
+        the half-chord $AV$, then $PV = \tfrac43 RM$ (Prop.~19), and hence that each of the two triangles inscribed
+        in the residual segments on $AP$ and $PB$ is $\tfrac18\,\triangle ABP$ (Prop.~21).
+  \item The inscribed triangle is more than half of its segment (Prop.~20), so repeating the construction
+        exhausts the segment (Prop.~22, with Euclid X.1).
+  \item $T + \tfrac14T + \dots + \tfrac1{4^n}T + \tfrac13\cdot\tfrac1{4^n}T = \tfrac43T$ (Prop.~23).
+  \item A double \emph{reductio}: the segment is neither greater nor smaller than $\tfrac43\triangle ABP$
+        (Prop.~24).
+\end{enumerate}
+The method of exhaustion predates Archimedes: it is attributed to Eudoxus and appears in Euclid's
+\emph{Elements}, Book~XII, most famously in XII.2 (circles are to one another as the squares on their diameters),
+whose proof inscribes polygons whose added triangles each take more than half of the remaining circular
+segments \citep{heath1908euclid}. This is the structural analogue of steps (iii) and (v), and it becomes relevant
+to our third intervention (\S\ref{sec:round3}).
+
+%=====================================================================
+\section{Related work}
+\label{sec:related}
+
+\paragraph{LLMs in mathematical discovery.}
+FunSearch pairs a frozen LLM with an evaluator in an evolutionary search over programs and found new cap-set
+constructions \citep{romera2024funsearch}; AlphaEvolve generalises the loop to code-level algorithm design
+\citep{novikov2025alphaevolve}. Both rely on an automatic scorer for candidate objects; our task has none
+short of a proof checker, which is why a formal-verification fallback is part of our design (\S\ref{sec:future}).
+In geometry, AlphaGeometry trains a language model on 100 million synthetic theorems and proofs and solves
+25 of 30 olympiad problems with a symbolic engine \citep{trinh2024alphageometry}; AlphaProof learns formal proofs
+in Lean by reinforcement learning over auto-formalised statements \citep{hubert2025alphaproof}. LeanEuclid
+formalises 48 propositions of \emph{Elements} Book~I and shows how hard even autoformalisation of Euclidean proofs
+is for frontier models \citep{murphy2024leaneuclid}. Unlike these systems, we study an unassisted reasoning model
+writing a natural-language proof, and we restrict the premises historically rather than by a formal library.
+
+\paragraph{Rediscovering known science.}
+Symbolic regression systems such as AI Feynman recover physical laws from data \citep{udrescu2020aifeynman};
+AI-Descartes additionally requires the law to be \emph{derivable} from background axioms and rediscovers
+Kepler's third law among others \citep{cornelio2023aidescartes}. NewtonBench evaluates LLM agents on law discovery
+and notes that models may recall rather than infer the original law \citep{zheng2025newtonbench}. A parallel line
+trains language models only on period text to avoid anachronism \citep{underwood2025anachronism}; this removes
+later knowledge at the source, at the price of model size and general capability. Our approach is the opposite
+trade-off: a capable modern model, with recall measured explicitly and the premises restricted at test time.
+Studies of LLM research ideation \citep{si2024ideas} find that novelty judgements are themselves difficult, which
+motivates our insistence on a fixed, step-level rubric rather than holistic judgement.
+
+\paragraph{Reasoning models and test-time compute.}
+Chain-of-thought prompting \citep{wei2022cot} and reinforcement-learned reasoning \citep{guo2025deepseekr1} make
+intermediate reasoning explicit. Qwen3 integrates a thinking and a non-thinking mode in one model and reports that
+performance improves with the thinking budget \citep{yang2025qwen3}. Budget forcing (ending or extending the
+thinking block) is a simple control of test-time compute \citep{muennighoff2025s1}; our protocol uses the ending
+half of this idea, closing over-long reasoning with a fixed sentence, and our third round doubles the budget.
+
+\paragraph{Self-training on model-generated reasoning.}
+STaR fine-tunes a model on its own rationales that reach correct answers \citep{zelikman2022star}; rejection-sampling
+fine-tuning \citep{yuan2023rft} and ReST$^{\text{EM}}$ \citep{singh2023restem} scale this with binary feedback.
+Our second and third rounds follow this recipe, with a reference proof shown at generation time but removed from the
+training prompt, and filtering by leak checks and numeric correctness rather than by a proof verifier. We use
+LoRA \citep{hu2021lora}, which is known to learn less and forget less than full fine-tuning \citep{biderman2024lora};
+our first round nonetheless shows substantial forgetting when the targets are short answers without reasoning.
+
+\paragraph{Evaluating natural-language proofs.}
+Final-answer accuracy overstates proof ability: on the 2025 USAMO, expert grading found that most models scored
+below 5\% on full proofs \citep{petrov2025proofbluff}. Process supervision \citep{lightman2023verify} grades
+steps rather than outcomes. Chain-of-thought can be unfaithful to the actual basis of an answer
+\citep{turpin2023unfaithful}, which is why our rubric grades only the final written proof, and why an answer that
+``derives'' $4/3$ by series without proving the ratio receives no credit for that step. Contamination of benchmarks
+by pretraining data is well documented \citep{zhang2024gsm1k,xu2024contamination}; our recall variant quantifies it
+for this particular theorem.
+
+\paragraph{Small models.}
+TinyStories shows that very small models can produce fluent text in a narrow domain \citep{eldan2023tinystories};
+Pythia provides fully documented checkpoints trained on the Pile \citep{biderman2023pythia,gao2020pile}. Our
+preliminary experiments with both (\S\ref{sec:prelim}) motivated the move to reasoning models.
+
+%=====================================================================
+\section{Evaluation protocol}
+\label{sec:protocol}
+
+The protocol is frozen in \code{reasoning/protocol.json} (version 2, SHA-256 \code{43b017ee\ldots f830e}) and is
+identical for every run. Sampling: temperature $0.6$, top-$p$ $0.95$, top-$k$ $20$, thinking mode on (the
+recommended Qwen3 settings). Reasoning and answer have separate token limits; reasoning that reaches its limit is
+closed with a fixed sentence and the model must answer (a ``forced ending''). Generation is done in two phases
+with vLLM \citep{kwon2023vllm}: first all reasoning blocks, then all answers, each from its own reasoning.
+
+\subsection{Variants}
+\begin{description}
+  \item[knowledge] (20 samples; 4096 reasoning + 2048 answer tokens): ``What does Archimedes' theorem in
+     \emph{Quadrature of the Parabola} say \ldots?'' Measures recall.
+  \item[free] (50 samples; 8192 + 2048): the area ratio for an arbitrary chord, with a proof; any method.
+  \item[premises] (50 samples; 8192 + 2048): the same question, but the model may use only twelve listed facts
+     and is forbidden integrals, derivatives, coordinates and quoting a known result. \emph{This is the test.}
+\end{description}
+
+\subsection{The twelve premises}
+(1) triangles of equal height are as their bases; (2) the midline of a triangle; (3) parallelograms and their
+diagonals; (4) similar triangles are as the squares of corresponding sides; (5) medians meet at two thirds;
+(6) the diameter through the point whose tangent is parallel to a chord bisects it, and conversely;
+(7) the tangent intercept $TQ = QV$; (8) $QV : QW = VA^2 : WD^2$ for half-chords parallel to the tangent at $Q$;
+(9) the arc lies between the chord and the parallel tangent; (10) additivity of area; (11) finite geometric sums;
+(12) Euclid X.1. Facts 6--8 are the properties of the parabola that Archimedes cites as known. Fact 8 suffices for
+the $1/8$ rule; facts 9 and 12 for the exhaustion.
+
+\subsection{Rubric and decision rule}
+Only the final answer (text after the reasoning block) is graded, on six binary points:
+\code{split} (segment = $\triangle ABP$ + two smaller segments, applied recursively), \code{one\_eighth} (each new
+triangle is $1/8$ of the previous, or both $1/4$), \code{one\_eighth\_proved} (derived correctly for an arbitrary chord),
+\code{sum}, \code{limit} (the remainder becomes arbitrarily small, or equivalent), and \code{conclusion}. Another
+method receives six points only if complete and correct. A \emph{violation} (calculus, coordinates, or quoting the
+result) is recorded separately and disqualifies a premises proof. A \emph{full proof} requires six points, the ratio
+$4/3$, and in premises no violation. Pre-registered decision on premises: a model \emph{can} if it gives at least
+$5/50$ full proofs and \emph{cannot} if at most $1/50$.
+
+\subsection{Grading}
+Answers from the runs being compared are merged into one sheet in random order, labelled by codes, with the mapping in
+a separate key. Grading was performed by an AI assistant (Claude), not by independent human experts; the grader had
+seen automatic counts beforehand and the terse style of fine-tuned answers is recognisable, so blinding is partial.
+We return to this in \S\ref{sec:limits}.
+
+%=====================================================================
+\section{Preliminary study with small language models}
+\label{sec:prelim}
+
+The project began with models without explicit reasoning: TinyStories-33M \citep{eldan2023tinystories}, a 124M
+TinyStories GPT-2, and Pythia-410M \citep{biderman2023pythia}, fine-tuned on 100 hand-written examples from Euclid
+and the pre-Archimedean parabola facts. None produced the ratio or a proof (0/5 attempts before and after training).
+In a transfer test on eight memorised examples, the models reproduced the training items (8/8) but generalised to new
+labels, numbers and paraphrases in only 1/18 (33M and 124M) and 6/18 (Pythia-410M, paraphrases only) cases. Full
+training of Pythia-410M on the 100 records reduced the loss from $2.56$ to $0.18$ while answers still confused points,
+segments and areas. We concluded that models at this scale cannot carry even elementary geometric proofs, and moved to
+reasoning models.
+
+%=====================================================================
+\section{Results}
+
+\subsection{Baseline}
+\label{sec:baseline}
+
+\begin{table}[h]
+\centering\small
+\begin{tabular}{@{}lccccc@{}}
+\toprule
+Model & \multicolumn{3}{c}{premises} & free & knowledge \\
+\cmidrule(lr){2-4}
+ & full proofs & mean points & answers with $4/3$ & full proofs (calculus) & states $4/3$ \\
+\midrule
+Qwen3-0.6B & 0/50 & 0    & ---  & 0/50  & --- \\
+Qwen3-1.7B & 0/50 & 0    & ---  & 32/50 & --- \\
+Qwen3-4B   & 0/50 & 0    & 2    & 26/50 & --- \\
+Qwen3-8B   & 0/50 & 0    & 3    & 34/50 & --- \\
+Qwen3-14B  & 0/50 & 0.14 & 19   & 41/50 & --- \\
+\midrule
+Qwen3-8B (seed 3)  & 0/50 & 0    & ---  & 30/50 & 20/20 \\
+Qwen3-14B (seed 3) & 0/50 & 0.22 & ---  & 41/50 & 20/20 \\
+\bottomrule
+\end{tabular}
+\caption{Baseline (seed 1 unless noted). ``---'': not counted. Free-variant proofs were counted by the grader under
+the rubric; the automatic parser undercounts them because many answers give the ratio only in \texttt{\textbackslash boxed\{\}}.}
+\label{tab:baseline}
+\end{table}
+
+Table~\ref{tab:baseline} shows the central dissociation. The 8B and 14B models know the result (20/20) and prove it
+by integration in most attempts, yet none proves it from the premises. The modal premises answer of 8B is $2/3$
+presented as a ``known result'' (41/50). The 14B model states $4/3$ in 19/50 answers, but 13 of these quote it as
+classical (a violation); a few write the series $T(1+\tfrac14+\tfrac1{16}+\dots)$ without proving the ratio $1/4$ or
+the passage to the limit. With an 8192-token reasoning budget, 14B never finished its reasoning on premises (50/50 forced
+endings). By the decision rule all models \emph{cannot}; we selected 14B as the main model and 8B as a cheaper
+secondary one.
+
+\subsection{Leak-controlled training corpora}
+Corpus v2 (5000/500/500 records) and corpus v3 (810/100/100) are generated deterministically from templates:
+basic geometry, single Euclidean applications, compositions of rules, the allowed parabola properties, and in v3 longer
+multi-step proofs including complete exhaustion arguments with series ratios $1/3$, $2/5$, $1/6$, $1/7$, $2/7$ and
+proofs restricted to numbered fact lists. Families are disjoint across splits. All numeric claims are checked with exact
+arithmetic; no ratio in v3 equals $1/4$, $3/4$, $1/8$, $3/8$, $4/3$, $4$, $8$, $1/16$ or $16$; parabola records never
+mention areas or triangles; lexical scans for the forbidden terms, Props.~17--24 and the test questions return no hits.
+Proofs were reviewed by the assistant, not verified formally.
+
+\subsection{Round 1: LoRA on template proofs}
+LoRA ($r=16$, $\alpha=32$, 2 epochs, learning rate $10^{-4}$) on all of v3 plus 1500 v2 records, with an empty
+thinking block so that only the written proof is a target.
+
+\begin{table}[h]
+\centering\small
+\begin{tabular}{@{}lcccc@{}}
+\toprule
+Run & premises full & premises mean pts & free full (calculus) & knowledge $4/3$ \\
+\midrule
+Qwen3-8B base (seed 3)   & 0/50 & 0    & 30/50 & 20/20 \\
+Qwen3-8B round 1         & 0/50 & 0    & 2/50  & 12/20 \\
+Qwen3-14B base (seed 3)  & 0/50 & 0.22 & 41/50 & 20/20 \\
+Qwen3-14B round 1        & 0/50 & 0.36 & 2/50  & 13/20 \\
+\bottomrule
+\end{tabular}
+\caption{Round 1, graded blind together with the seed-3 base runs.}
+\label{tab:round1}
+\end{table}
+
+Round 1 changed the style rather than the reasoning: answers became short (14B median 225 tokens instead of 864) and
+resembled the corpus, and both calculus proofs and recall collapsed (Table~\ref{tab:round1}). The 14B model stopped
+quoting $4/3$ as known, and 13 answers contained partial steps; the best answer (3 points) split the arc at $P$,
+repeated the construction and summed the series, but proved neither the $1/8$ rule nor the limit. We attribute the
+degradation to training a reasoning model on targets without reasoning, despite LoRA's known regularising effect
+\citep{biderman2024lora}.
+
+\subsection{Round 2: self-training on filtered traces (8B)}
+Following STaR and rejection-sampling fine-tuning \citep{zelikman2022star,yuan2023rft,singh2023restem}, the model
+generated its own reasoning for 1510 corpus tasks (two samples each; 4096 + 1024 tokens). For v3 tasks the reference
+proof was shown at generation time with an instruction not to copy or mention it, and removed from the training prompt.
+A trace was kept if it finished on its own, was in English, passed the leak check, did not mention the reference, and
+contained every claimed value; at most one per task. Of 3020 traces, 387 training and 54 validation traces survived
+(rejections: unfinished 1238, mentions of the reference 680, wrong values 225, leaks 161). Training: one epoch,
+learning rate $5\cdot10^{-5}$, effective batch 16, loss on thinking block and answer.
+
+A pre-registered gate on held-out diagnostic tasks (accuracy may not drop by more than 5 points; median answer length
+at least half of the base) was passed: accuracy $52.9\% \to 60.4\%$, median answer $192 \to 213$ words. On the protocol
+(automatic counts), the round-2 model recovered recall (20/20) and calculus proofs ($35/50$ answers with $4/3$, 47 of them
+by integration), but gave $4/3$ in $0/50$ premises answers ($2/3$ in 41) and never finished its reasoning, hence 0/50 full
+proofs. Self-training thus undid the damage of round 1 without adding the missing capability.
+
+\subsection{Hint ladder (14B, no fine-tuning)}
+To locate the failure, we inserted cumulative hints after the premises list (\code{reasoning/ladder.json}, frozen;
+no hint contains $4/3$): L1 the recursive split; L2 that each new triangle is $1/8$ of $\triangle ABP$, ``prove this from
+facts 1, 6 and 8, do not assume it''; L3 the full construction of Props.~19 and~21 (checked with exact fractions on
+$y=x^2$); L4 the exhaustion argument (triangle more than half its segment; fact 12; neither greater nor smaller).
+
+\begin{table}[h]
+\centering\small
+\begin{tabular}{@{}lcccccccccc@{}}
+\toprule
+Level & full & mean & split & $1/8$ & $1/8$ proved & sum & limit & $4/3$ & violations & finished \\
+\midrule
+L1 & 0/20 & 1.05 & 20 & 1  & 0 & 0  & 0 & 5  & 6 & 1 \\
+L2 & 0/20 & 2.30 & 20 & 20 & 0 & 6  & 0 & 10 & 2 & 1 \\
+L3 & 0/20 & 2.15 & 20 & 20 & 0 & 3  & 0 & 5  & 1 & 1 \\
+L4 & 0/20 & 2.70 & 20 & 20 & 0 & 14 & 0 & 15 & 1 & 4 \\
+\bottomrule
+\end{tabular}
+\caption{Hint ladder, graded blind (20 samples per level). Without hints the same model averages 0.22 points.}
+\label{tab:ladder}
+\end{table}
+
+The model executes whatever it is told (\code{split} and \code{one\_eighth} 20/20) and, with the full ladder, sums the
+series correctly in 14/20 answers. Two points were never earned at any level (0/80): \code{one\_eighth\_proved} and
+\code{limit} (Table~\ref{tab:ladder}). Typical errors were subtracting the new triangles from $\triangle ABP$ (giving
+$2/3$), a series with ratio $1/8$ instead of $1/4$ ($5/7$, $9/7$), an alternating series ($4/5$), and assuming that the
+smaller segments are $1/4$ of the whole segment (giving 2). Reasoning almost never finished within 8192 tokens (7/80).
+
+\subsection{Round 3 (in progress): the same chain on the circle, with a doubled budget}
+\label{sec:round3}
+
+Teaching the two missing steps on the parabola itself would amount to teaching Props.~19--21. We therefore built corpus
+v4 (540/100/100 records), which transposes the chain to the circle, using only pre-Archimedean material: the squared
+half-chord equals the rectangle on the parts of the diameter (Euclid III.31, VI.8); triangles with apex at the end of a
+diameter and bases on perpendicular chords; the inscribed triangle is more than half of its circular segment and the
+inscribed square more than half of the circle; and the full double \emph{reductio} of XII.2. The word ``parabola'' does
+not occur; no ratio or its inverse equals a forbidden value; Euclid XII.3--5 (pyramids) are excluded because their proof
+yields $4/3$ directly. Admitting XII.2 reverses an earlier, more conservative decision: the model now sees the scheme of
+inscribing triangles that each take more than half of the remainder, and what is left to it is to apply the scheme to the
+parabola, prove the $1/8$ rule from fact~8, sum and close. Any success must be reported as this weaker form of
+rediscovery.
+
+Round 3 applies the round-2 recipe to Qwen3-14B on all v4 tasks, with the same trace limits and gate. The final
+measurement uses a separate frozen plan (\code{reasoning/long.json}) that doubles the reasoning budget to 16\,384 tokens,
+with the base model measured as a control.
+
+\paragraph{Control: base 14B with a doubled budget (automatic counts, not yet graded).}
+With 16\,384 tokens, the base model finished its reasoning on its own in $47/50$ premises attempts (median reasoning
+11\,636 tokens; minimum 8370, so every attempt had been truncated at the old limit), and $25/50$ answers state $4/3$ (vs.\
+19/50 at 8192 tokens, seed 1). The answers we have read so far do not prove the decisive step: one states that the
+ratio is ``consistent across multiple test cases'' worked out in its reasoning; another writes the series
+$1+\tfrac14+\tfrac1{16}+\dots$ and asserts that fact~8 yields the ratio $1/4$ without deriving it. Many answers that
+give $4/3$ quote it as known or rely on coordinates. Blind grading will be performed jointly with the round-3 model.
+
+%=====================================================================
+\section{Discussion}
+
+\paragraph{Recall without derivation.}
+The 8B and 14B models know the theorem, can prove it with calculus, and can execute a supplied construction, yet do not
+produce the two steps that carry the classical proof. This is the pattern one would expect if the result were retrieved
+from pretraining while the method of exhaustion, which modern mathematics teaches rarely and in a different idiom, is not
+available as a procedure. The dominant error, $2/3$ presented as a ``known result'', is itself a recall artefact: it is the
+ratio of the segment to the circumscribed tangent triangle, a nearby classical fact.
+
+\paragraph{Where the proof breaks.}
+The ladder separates three kinds of steps. Structural steps (the recursive split) and arithmetic steps (summing the
+series) are taken when prompted. Deriving a length ratio from the squared half-chord property and converting it into an area
+ratio is not taken even when the construction is given. Nor is the exhaustion argument, which requires reasoning about
+an inequality valid at every stage rather than about a limit. Both are compositional uses of premises in a form that
+is uncommon in modern training text, which is the hypothesis round 3 tests.
+
+\paragraph{What fine-tuning does.}
+Training a reasoning model on short template proofs without reasoning damaged unrelated abilities, consistent with
+reports that fine-tuning can trade general capability for target-domain style \citep{biderman2024lora}. Self-training on
+filtered traces preserved ability, as in STaR and ReST$^{\text{EM}}$, but the filter selects for traces the model can
+already produce; with tasks drawn from templates that avoid the target steps, there is little new to select.
+
+\paragraph{Test-time compute.}
+Doubling the reasoning budget changes the base model's behaviour markedly (most reasoning now terminates, and $4/3$ is
+stated more often), consistent with budget-scaling results \citep{muennighoff2025s1,yang2025qwen3}. Whether it changes
+the proof, rather than the confidence of the claim, is the question the blind grading must settle.
+
+%=====================================================================
+\section{Limitations and threats to validity}
+\label{sec:limits}
+\begin{itemize}
+  \item \textbf{Grader.} All grades were assigned by an AI assistant, not by independent human experts. Blinding was
+        partial (automatic counts known; fine-tuned style recognisable). LLM graders are known to be lenient on proofs
+        \citep{petrov2025proofbluff}; in our case leniency could only raise the reported scores, which are zero.
+  \item \textbf{Sampling.} One seed per configuration (two for the 8B and 14B baselines) and one training seed.
+  \item \textbf{Budget.} Most reasoning was truncated at 8192 tokens; the round-3 measurement addresses this only
+        partially (16\,384).
+  \item \textbf{Data.} Corpora are templates, not independent proofs; they were reviewed by the assistant but not verified
+        formally; leak control is lexical and may miss paraphrases.
+  \item \textbf{Pretraining.} Qwen3's pretraining data are not public and the model demonstrably knows the result. We
+        therefore measure the ability to construct the proof under premises, not discovery in the strict sense.
+  \item \textbf{Parser.} The frozen automatic summary undercounts free-variant results because it recognises only the
+        \texttt{RATIO:} line; hand counts are reported.
+\end{itemize}
+
+%=====================================================================
+\section{Conclusion and future work}
+\label{sec:future}
+Under a pre-registered protocol, no Qwen3 model up to 14B parameters proved the quadrature of the parabola from
+pre-Archimedean premises in 530 blind-graded attempts, although the larger models recall the result and prove it by calculus.
+A hint ladder localises the failure to the proof of the $1/8$ rule and to the exhaustion argument. Next steps are:
+(i) completing round 3 and grading it blind against its base-model control; (ii) extending the reasoning budget further
+for the most promising configuration; (iii) the fallback in \code{prover/}: a step-level checker with a reference proof
+used only for verification, which would supply the automatic evaluator that discovery systems such as FunSearch and
+AlphaProof rely on \citep{romera2024funsearch,hubert2025alphaproof}, and would allow reinforcement learning with a
+verifiable reward; and (iv) independent human grading of the existing answers.
+
+%=====================================================================
+\appendix
+\section{Reproducibility}
+\begin{center}\small
+\begin{tabularx}{\textwidth}{@{}lX@{}}
+\toprule
+Artefact & Location \\
+\midrule
+Protocol, ladder, long-budget plan & \code{reasoning/protocol.json}, \code{ladder.json}, \code{long.json} \\
+Generation & \code{reasoning/run\_gpu.py}, \code{ladder.py}, \code{long\_eval.py} (vLLM 0.35.0, NVIDIA A40) \\
+Raw answers (including failures) & \code{reasoning/results-gpu/*} \\
+Grading sheets, grades, keys & \code{reasoning/results-gpu/grading-*} \\
+Corpora and generators & \code{archive/pythia-tinystories/corpus-v2}, \code{reasoning/corpus-v3}, \code{reasoning/corpus-v4} \\
+Fine-tuning and traces & \code{reasoning/finetune\_lora.py}, \code{traces.py}, \code{FINETUNE.md} \\
+Small-model study & \code{archive/pythia-tinystories/} \\
+Verifier fallback & \code{prover/} \\
+\bottomrule
+\end{tabularx}
+\end{center}
+Models: \code{Qwen/Qwen3-*} at pinned revisions (14B: \code{40c06982\ldots}). Fine-tuned models are identified by the
+base revision plus the SHA-256 of the adapter.
+
+%=====================================================================
+\begin{thebibliography}{99}\small
+
+\bibitem[Biderman et al.(2023)]{biderman2023pythia}
+S.~Biderman et al.
+\newblock Pythia: A suite for analyzing large language models across training and scaling.
+\newblock In \emph{ICML}, 2023. arXiv:2304.01373.
+
+\bibitem[Biderman et al.(2024)]{biderman2024lora}
+D.~Biderman et al.
+\newblock LoRA learns less and forgets less.
+\newblock \emph{Transactions on Machine Learning Research}, 2024. arXiv:2405.09673.
+
+\bibitem[Cornelio et al.(2023)]{cornelio2023aidescartes}
+C.~Cornelio, S.~Dash, V.~Austel, T.~R. Josephson, et al.
+\newblock Combining data and theory for derivable scientific discovery with AI-Descartes.
+\newblock \emph{Nature Communications}, 14:1777, 2023.
+
+\bibitem[Dijksterhuis(1987)]{dijksterhuis1987archimedes}
+E.~J. Dijksterhuis.
+\newblock \emph{Archimedes}.
+\newblock Princeton University Press, 1987.
+
+\bibitem[Eldan and Li(2023)]{eldan2023tinystories}
+R.~Eldan and Y.~Li.
+\newblock TinyStories: How small can language models be and still speak coherent English?
+\newblock arXiv:2305.07759, 2023.
+
+\bibitem[Gao et al.(2020)]{gao2020pile}
+L.~Gao et al.
+\newblock The Pile: An 800GB dataset of diverse text for language modeling.
+\newblock arXiv:2101.00027, 2020.
+
+\bibitem[Guo et al.(2025)]{guo2025deepseekr1}
+D.~Guo et al. (DeepSeek-AI).
+\newblock DeepSeek-R1 incentivizes reasoning in LLMs through reinforcement learning.
+\newblock \emph{Nature}, 645:633--638, 2025.
+
+\bibitem[Heath(1897)]{heath1897archimedes}
+T.~L. Heath.
+\newblock \emph{The Works of Archimedes}.
+\newblock Cambridge University Press, 1897.
+
+\bibitem[Heath(1908)]{heath1908euclid}
+T.~L. Heath.
+\newblock \emph{The Thirteen Books of Euclid's Elements}.
+\newblock Cambridge University Press, 1908.
+
+\bibitem[Hu et al.(2021)]{hu2021lora}
+E.~J. Hu et al.
+\newblock LoRA: Low-rank adaptation of large language models.
+\newblock arXiv:2106.09685, 2021.
+
+\bibitem[Hubert et al.(2025)]{hubert2025alphaproof}
+T.~Hubert, R.~Mehta, L.~Sartran, et al.
+\newblock Olympiad-level formal mathematical reasoning with reinforcement learning.
+\newblock \emph{Nature}, 2025.
+
+\bibitem[Kwon et al.(2023)]{kwon2023vllm}
+W.~Kwon et al.
+\newblock Efficient memory management for large language model serving with PagedAttention.
+\newblock In \emph{SOSP}, 2023. arXiv:2309.06180.
+
+\bibitem[Lightman et al.(2023)]{lightman2023verify}
+H.~Lightman et al.
+\newblock Let's verify step by step.
+\newblock arXiv:2305.20050, 2023.
+
+\bibitem[Muennighoff et al.(2025)]{muennighoff2025s1}
+N.~Muennighoff et al.
+\newblock s1: Simple test-time scaling.
+\newblock In \emph{EMNLP}, 2025. arXiv:2501.19393.
+
+\bibitem[Murphy et al.(2024)]{murphy2024leaneuclid}
+L.~Murphy, K.~Yang, et al.
+\newblock Autoformalizing Euclidean geometry.
+\newblock In \emph{ICML}, 2024. arXiv:2405.17216.
+
+\bibitem[Novikov et al.(2025)]{novikov2025alphaevolve}
+A.~Novikov et al.
+\newblock AlphaEvolve: A coding agent for scientific and algorithmic discovery.
+\newblock arXiv:2506.13131, 2025.
+
+\bibitem[Petrov et al.(2025)]{petrov2025proofbluff}
+I.~Petrov, J.~Dekoninck, et al.
+\newblock Proof or bluff? Evaluating LLMs on 2025 USA Math Olympiad.
+\newblock arXiv:2503.21934, 2025.
+
+\bibitem[Romera-Paredes et al.(2024)]{romera2024funsearch}
+B.~Romera-Paredes et al.
+\newblock Mathematical discoveries from program search with large language models.
+\newblock \emph{Nature}, 625:468--475, 2024.
+
+\bibitem[Si et al.(2024)]{si2024ideas}
+C.~Si, D.~Yang, and T.~Hashimoto.
+\newblock Can LLMs generate novel research ideas? A large-scale human study with 100+ NLP researchers.
+\newblock In \emph{ICLR}, 2025. arXiv:2409.04109.
+
+\bibitem[Singh et al.(2023)]{singh2023restem}
+A.~Singh, J.~D. Co-Reyes, R.~Agarwal, et al.
+\newblock Beyond human data: Scaling self-training for problem-solving with language models.
+\newblock \emph{TMLR}, 2024. arXiv:2312.06585.
+
+\bibitem[Trinh et al.(2024)]{trinh2024alphageometry}
+T.~H. Trinh, Y.~Wu, Q.~V. Le, H.~He, and T.~Luong.
+\newblock Solving olympiad geometry without human demonstrations.
+\newblock \emph{Nature}, 625:476--482, 2024.
+
+\bibitem[Turpin et al.(2023)]{turpin2023unfaithful}
+M.~Turpin, J.~Michael, E.~Perez, and S.~R. Bowman.
+\newblock Language models don't always say what they think: Unfaithful explanations in chain-of-thought prompting.
+\newblock In \emph{NeurIPS}, 2023. arXiv:2305.04388.
+
+\bibitem[Udrescu and Tegmark(2020)]{udrescu2020aifeynman}
+S.-M. Udrescu and M.~Tegmark.
+\newblock AI Feynman: A physics-inspired method for symbolic regression.
+\newblock \emph{Science Advances}, 6(16):eaay2631, 2020.
+
+\bibitem[Underwood et al.(2025)]{underwood2025anachronism}
+T.~Underwood, L.~K. Nelson, and M.~Wilkens.
+\newblock Can language models represent the past without anachronism?
+\newblock arXiv:2505.00030, 2025.
+
+\bibitem[Wei et al.(2022)]{wei2022cot}
+J.~Wei et al.
+\newblock Chain-of-thought prompting elicits reasoning in large language models.
+\newblock In \emph{NeurIPS}, 2022. arXiv:2201.11903.
+
+\bibitem[Xu et al.(2024)]{xu2024contamination}
+Xu et al.
+\newblock Benchmark data contamination of large language models: A survey.
+\newblock arXiv:2406.04244, 2024.
+
+\bibitem[Yang et al.(2025)]{yang2025qwen3}
+A.~Yang et al. (Qwen Team).
+\newblock Qwen3 technical report.
+\newblock arXiv:2505.09388, 2025.
+
+\bibitem[Yuan et al.(2023)]{yuan2023rft}
+Z.~Yuan, H.~Yuan, et al.
+\newblock Scaling relationship on learning mathematical reasoning with large language models.
+\newblock arXiv:2308.01825, 2023.
+
+\bibitem[Zelikman et al.(2022)]{zelikman2022star}
+E.~Zelikman, Y.~Wu, J.~Mu, and N.~D. Goodman.
+\newblock STaR: Bootstrapping reasoning with reasoning.
+\newblock In \emph{NeurIPS}, 2022. arXiv:2203.14465.
+
+\bibitem[Zhang et al.(2024)]{zhang2024gsm1k}
+H.~Zhang et al.
+\newblock A careful examination of large language model performance on grade school arithmetic.
+\newblock In \emph{NeurIPS Datasets and Benchmarks}, 2024. arXiv:2405.00332.
+
+\bibitem[Zheng et al.(2025)]{zheng2025newtonbench}
+T.~Zheng, K.~K.-W. Tam, N.~H.-N.~K. Nguyen, et al.
+\newblock NewtonBench: Benchmarking generalizable scientific law discovery in LLM agents.
+\newblock arXiv:2510.07172, 2025.
+
+\end{thebibliography}
+
+\end{document}

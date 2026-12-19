@@ -10,6 +10,7 @@
 \usepackage{enumitem}
 \usepackage[hidelinks]{hyperref}
 \usepackage{xcolor}
+\usepackage[numbers,sort&compress]{natbib}
 
 \setlist{itemsep=2pt,topsep=4pt}
 \setlength{\tabcolsep}{4pt}
@@ -19,7 +20,7 @@
 kwadraturę paraboli Archimedesa?\\[4pt]
 \large Raport ze stanu prac i wszystkich dotychczasowych wyników}
 \author{Projekt AIrchimedes}
-\date{18 grudnia 2026}
+\date{18 grudnia 2026 (wersja z przeglądem literatury i stanem rundy 3)}
 
 \begin{document}
 \maketitle
@@ -87,6 +88,67 @@ Modele Qwen3 (0{,}6B--14B) w trybie myślenia, uruchamiane przez vLLM na karcie 
 (RunPod). Najpierw pomiar bazowy, potem douczanie. Kod i wyniki są w \code{reasoning/}.
 Zapasowe podejście z formalnym sprawdzaniem dowodów jest w \code{prover/} (opis w
 punkcie~\ref{sec:dalej}).
+
+%=====================================================================
+\section{Przegląd literatury}
+\label{sec:lit}
+
+\paragraph{Modele językowe w odkryciach matematycznych.}
+FunSearch łączy model językowy z automatycznym oceniającym w ewolucyjnym przeszukiwaniu programów
+i znalazł nowe konstrukcje zbiorów bez trójek arytmetycznych (\emph{cap sets}) \citep{romera2024funsearch};
+AlphaEvolve uogólnia tę pętlę na projektowanie algorytmów \citep{novikov2025alphaevolve}. Oba wymagają
+automatycznej oceny kandydata; w naszym zadaniu taką ocenę dałby dopiero sprawdzacz dowodów (\code{prover/}).
+W geometrii AlphaGeometry uczy model na 100 mln syntetycznych twierdzeń i rozwiązuje 25 z 30 zadań
+olimpijskich razem z silnikiem symbolicznym \citep{trinh2024alphageometry}; AlphaProof uczy się dowodów
+formalnych w Lean przez uczenie ze wzmocnieniem \citep{hubert2025alphaproof}. LeanEuclid formalizuje 48
+twierdzeń z I księgi \emph{Elementów} i pokazuje, jak trudna jest nawet formalizacja dowodów Euklidesa
+\citep{murphy2024leaneuclid}. My badamy model bez pomocy narzędzi, który pisze dowód w języku naturalnym,
+z przesłankami ograniczonymi historycznie, a nie biblioteką formalną.
+
+\paragraph{Ponowne odkrywanie znanej nauki.}
+Regresja symboliczna (AI Feynman) odtwarza prawa fizyki z danych \citep{udrescu2020aifeynman};
+AI-Descartes wymaga dodatkowo, by prawo dało się wyprowadzić z aksjomatów, i odtwarza m.in. III prawo
+Keplera \citep{cornelio2023aidescartes}. NewtonBench ocenia agentów LLM w odkrywaniu praw i zauważa,
+że modele mogą przypominać sobie prawo zamiast je wnioskować \citep{zheng2025newtonbench}. Inna linia prac
+trenuje modele tylko na tekstach z danej epoki, by uniknąć anachronizmu \citep{underwood2025anachronism};
+to usuwa późniejszą wiedzę u źródła, kosztem rozmiaru i ogólnych umiejętności modelu. Nasz wybór jest
+odwrotny: silny współczesny model, z wiedzą o wyniku mierzoną wprost (wariant knowledge) i przesłankami
+ograniczonymi w pytaniu. Badania pomysłów badawczych generowanych przez LLM \citep{si2024ideas} pokazują,
+że ocena nowości jest trudna nawet dla ekspertów; stąd nasza sztywna rubryka krokowa.
+
+\paragraph{Modele z rozumowaniem i obliczenia w czasie odpowiedzi.}
+Łańcuch myśli \citep{wei2022cot} i rozumowanie uczone przez wzmacnianie \citep{guo2025deepseekr1}
+ujawniają kroki pośrednie. Qwen3 łączy tryb z myśleniem i bez w jednym modelu i raportuje wzrost wyników
+z budżetem myślenia \citep{yang2025qwen3}. \emph{Budget forcing} (kończenie lub wydłużanie myślenia) to
+prosta kontrola tego budżetu \citep{muennighoff2025s1}; nasz protokół używa jego połowy (zamyka zbyt
+długie myślenie stałym zdaniem), a runda 3 podwaja budżet.
+
+\paragraph{Douczanie na rozumowaniach samego modelu.}
+STaR douczają model na jego własnych uzasadnieniach prowadzących do poprawnej odpowiedzi
+\citep{zelikman2022star}; RFT \citep{yuan2023rft} i ReST$^{\text{EM}}$ \citep{singh2023restem} skalują to z
+binarną informacją zwrotną. Rundy 2 i 3 stosują tę metodę. LoRA \citep{hu2021lora} ,,uczy się mniej
+i zapomina mniej'' niż pełne douczanie \citep{biderman2024lora}; mimo to runda 1 pokazała duże zapominanie,
+gdy celem były krótkie odpowiedzi bez rozumowania.
+
+\paragraph{Ocena dowodów i skażenie danych.}
+Trafność samej odpowiedzi zawyża umiejętność dowodzenia: w USAMO 2025 eksperci ocenili większość modeli
+poniżej 5\% za pełne dowody \citep{petrov2025proofbluff}. Nadzór procesu ocenia kroki, a nie wynik
+\citep{lightman2023verify}. Łańcuch myśli bywa niewierny rzeczywistej podstawie odpowiedzi
+\citep{turpin2023unfaithful}, dlatego oceniamy tylko końcowy dowód. Skażenie zbiorów testowych danymi
+pretreningu jest dobrze udokumentowane \citep{zhang2024gsm1k,xu2024contamination}; wariant knowledge mierzy je
+dla naszego twierdzenia.
+
+\paragraph{Małe modele.}
+TinyStories pokazuje, że bardzo małe modele piszą spójny tekst w wąskiej dziedzinie
+\citep{eldan2023tinystories}; Pythia to w pełni udokumentowane modele trenowane na The Pile
+\citep{biderman2023pythia,gao2020pile}. Nasze wstępne eksperymenty z nimi skłoniły nas do przejścia na modele
+z rozumowaniem.
+
+\paragraph{Tło historyczne.}
+Dowód Archimedesa (twierdzenia 17--24 w numeracji Heatha) \citep{heath1897archimedes,dijksterhuis1987archimedes}
+korzysta z metody wyczerpywania przypisywanej Eudoksosowi; jej wzorcowe użycie przed Archimedesem to
+Euklides XII.2 (koła mają się jak kwadraty średnic) \citep{heath1908euclid}. To strukturalny odpowiednik
+brakujących kroków, wykorzystany w rundzie 3.
 
 %=====================================================================
 \section{Jak mierzymy: zamrożony protokół}
@@ -363,6 +425,30 @@ L4 & 0/20 & 2{,}70 & 20 & 20 & 0 & 14 & 0 & 15 & 1 & 4 \\
 \end{itemize}
 
 %=====================================================================
+\section{Runda 3 (w toku): okrąg, Euklides XII.2 i dłuższy limit}
+\label{sec:r3}
+
+\paragraph{Pomysł.} Ćwiczenie brakujących kroków na samej paraboli oznaczałoby uczenie twierdzeń 19--21
+Archimedesa. Dlatego korpus v4 (540/100/100 rekordów) przenosi ten sam łańcuch na okrąg, z materiałem
+sprzed Archimedesa: kwadrat półcięciwy równa się iloczynowi odcinków średnicy (Euklides III.31, VI.8);
+trójkąty o wierzchołku na końcu średnicy; trójkąt wpisany to ponad połowa odcinka koła, a kwadrat wpisany
+ponad połowa koła; pełny podwójny dowód nie wprost XII.2. Słowo ,,parabola'' nie pada; żaden stosunek ani
+jego odwrotność nie jest wartością zakazaną; piramidy (XII.3--5) są wyłączone, bo ich dowód daje $4/3$ wprost.
+Dopuszczenie XII.2 (decyzja z 18.12.2026) oznacza, że model widzi schemat wpisywania trójkątów; ewentualny
+sukces będzie słabszą wersją ,,odkrycia''.
+
+\paragraph{Przebieg.} Metoda rundy 2 na Qwen3-14B, na wszystkich zadaniach v4, z tymi samymi limitami
+śladów (4096 + 1024) i tą samą bramką. Pomiar końcowy według osobnego, zamrożonego planu (\code{long.json}):
+rozumowanie 16\,384 tokenów zamiast 8192, z bazowym 14B jako kontrolą.
+
+\paragraph{Kontrola: bazowy 14B z podwójnym limitem (wynik automatyczny, bez oceny w ciemno).}
+Rozumowanie skończyło się samo w $47/50$ próbach premises (mediana 11\,636 tokenów; najkrótsze 8370, więc
+przy starym limicie każde było ucinane). Stosunek $4/3$ podaje $25/50$ odpowiedzi (wobec 19/50 przy 8192,
+seed 1). Przeczytane odpowiedzi nadal nie dowodzą decydującego kroku: jedna podaje, że wynik jest
+,,zgodny w wielu przypadkach testowych'' z rozumowania; inna zapisuje szereg $1+\tfrac14+\tfrac1{16}+\dots$
+i twierdzi, że fakt 8 daje stosunek $1/4$, bez wyprowadzenia. Ocena w ciemno będzie wspólna z modelem po rundzie 3.
+
+%=====================================================================
 \section{Podsumowanie wyników}
 
 \begin{center}
@@ -376,6 +462,7 @@ Qwen3-8B i 14B, powtórka bazy (seed 3)           & 0/100 & 14B: 0{,}22 pkt \\
 Runda 1 LoRA (8B, 14B)                           & 0/100 & 14B: 0{,}36 pkt, max 3 pkt \\
 Runda 2, własne ślady (8B)                       & 0/50  & brak odpowiedzi z $4/3$ \\
 Drabinka podpowiedzi (14B, L1--L4)               & 0/80  & L4: 2{,}70 pkt średnio \\
+Runda 3: baza 14B, limit 16k & w ocenie & $4/3$ w 25/50 \\
 \bottomrule
 \end{tabular}
 \end{center}
@@ -389,8 +476,9 @@ Drabinka podpowiedzi (14B, L1--L4)               & 0/80  & L4: 2{,}70 pkt średn
         przy podaniu całej drogi model ich nie przeprowadza.
   \item Douczanie na krótkich szablonowych dowodach szkodzi modelom z rozumowaniem.
         Douczanie na własnych, przefiltrowanych śladach nie szkodzi, ale też nie wnosi nowej umiejętności.
-  \item Limit 8192 tokenów rozumowania jest zwykle wyczerpywany; nie wiemy, ile zmieniłby
-        dłuższy limit.
+  \item Limit 8192 tokenów rozumowania był zwykle wyczerpywany. Podwojenie limitu sprawia, że
+        rozumowanie prawie zawsze się kończy i częściej pada $4/3$; czy pojawia się dowód, rozstrzygnie
+        ocena w ciemno.
 \end{enumerate}
 
 %=====================================================================
@@ -449,5 +537,165 @@ Plik / katalog & Zawartość \\
 Modele: \code{Qwen/Qwen3-*} z Hugging Face, przypięte rewizje (np. 14B:
 \code{40c06982\ldots}). Środowisko: vLLM 0.35.0, transformers 4.57.6, peft 0.17.1,
 RunPod A40. Gałąź git \code{reasoning-baseline}, ostatni commit \code{ba9bfed}.
+
+\renewcommand{\refname}{Literatura}
+\begin{thebibliography}{99}\small
+
+\bibitem[Biderman et al.(2023)]{biderman2023pythia}
+S.~Biderman et al.
+\newblock Pythia: A suite for analyzing large language models across training and scaling.
+\newblock In \emph{ICML}, 2023. arXiv:2304.01373.
+
+\bibitem[Biderman et al.(2024)]{biderman2024lora}
+D.~Biderman et al.
+\newblock LoRA learns less and forgets less.
+\newblock \emph{Transactions on Machine Learning Research}, 2024. arXiv:2405.09673.
+
+\bibitem[Cornelio et al.(2023)]{cornelio2023aidescartes}
+C.~Cornelio, S.~Dash, V.~Austel, T.~R. Josephson, et al.
+\newblock Combining data and theory for derivable scientific discovery with AI-Descartes.
+\newblock \emph{Nature Communications}, 14:1777, 2023.
+
+\bibitem[Dijksterhuis(1987)]{dijksterhuis1987archimedes}
+E.~J. Dijksterhuis.
+\newblock \emph{Archimedes}.
+\newblock Princeton University Press, 1987.
+
+\bibitem[Eldan and Li(2023)]{eldan2023tinystories}
+R.~Eldan and Y.~Li.
+\newblock TinyStories: How small can language models be and still speak coherent English?
+\newblock arXiv:2305.07759, 2023.
+
+\bibitem[Gao et al.(2020)]{gao2020pile}
+L.~Gao et al.
+\newblock The Pile: An 800GB dataset of diverse text for language modeling.
+\newblock arXiv:2101.00027, 2020.
+
+\bibitem[Guo et al.(2025)]{guo2025deepseekr1}
+D.~Guo et al. (DeepSeek-AI).
+\newblock DeepSeek-R1 incentivizes reasoning in LLMs through reinforcement learning.
+\newblock \emph{Nature}, 645:633--638, 2025.
+
+\bibitem[Heath(1897)]{heath1897archimedes}
+T.~L. Heath.
+\newblock \emph{The Works of Archimedes}.
+\newblock Cambridge University Press, 1897.
+
+\bibitem[Heath(1908)]{heath1908euclid}
+T.~L. Heath.
+\newblock \emph{The Thirteen Books of Euclid's Elements}.
+\newblock Cambridge University Press, 1908.
+
+\bibitem[Hu et al.(2021)]{hu2021lora}
+E.~J. Hu et al.
+\newblock LoRA: Low-rank adaptation of large language models.
+\newblock arXiv:2106.09685, 2021.
+
+\bibitem[Hubert et al.(2025)]{hubert2025alphaproof}
+T.~Hubert, R.~Mehta, L.~Sartran, et al.
+\newblock Olympiad-level formal mathematical reasoning with reinforcement learning.
+\newblock \emph{Nature}, 2025.
+
+\bibitem[Kwon et al.(2023)]{kwon2023vllm}
+W.~Kwon et al.
+\newblock Efficient memory management for large language model serving with PagedAttention.
+\newblock In \emph{SOSP}, 2023. arXiv:2309.06180.
+
+\bibitem[Lightman et al.(2023)]{lightman2023verify}
+H.~Lightman et al.
+\newblock Let's verify step by step.
+\newblock arXiv:2305.20050, 2023.
+
+\bibitem[Muennighoff et al.(2025)]{muennighoff2025s1}
+N.~Muennighoff et al.
+\newblock s1: Simple test-time scaling.
+\newblock In \emph{EMNLP}, 2025. arXiv:2501.19393.
+
+\bibitem[Murphy et al.(2024)]{murphy2024leaneuclid}
+L.~Murphy, K.~Yang, et al.
+\newblock Autoformalizing Euclidean geometry.
+\newblock In \emph{ICML}, 2024. arXiv:2405.17216.
+
+\bibitem[Novikov et al.(2025)]{novikov2025alphaevolve}
+A.~Novikov et al.
+\newblock AlphaEvolve: A coding agent for scientific and algorithmic discovery.
+\newblock arXiv:2506.13131, 2025.
+
+\bibitem[Petrov et al.(2025)]{petrov2025proofbluff}
+I.~Petrov, J.~Dekoninck, et al.
+\newblock Proof or bluff? Evaluating LLMs on 2025 USA Math Olympiad.
+\newblock arXiv:2503.21934, 2025.
+
+\bibitem[Romera-Paredes et al.(2024)]{romera2024funsearch}
+B.~Romera-Paredes et al.
+\newblock Mathematical discoveries from program search with large language models.
+\newblock \emph{Nature}, 625:468--475, 2024.
+
+\bibitem[Si et al.(2024)]{si2024ideas}
+C.~Si, D.~Yang, and T.~Hashimoto.
+\newblock Can LLMs generate novel research ideas? A large-scale human study with 100+ NLP researchers.
+\newblock In \emph{ICLR}, 2025. arXiv:2409.04109.
+
+\bibitem[Singh et al.(2023)]{singh2023restem}
+A.~Singh, J.~D. Co-Reyes, R.~Agarwal, et al.
+\newblock Beyond human data: Scaling self-training for problem-solving with language models.
+\newblock \emph{TMLR}, 2024. arXiv:2312.06585.
+
+\bibitem[Trinh et al.(2024)]{trinh2024alphageometry}
+T.~H. Trinh, Y.~Wu, Q.~V. Le, H.~He, and T.~Luong.
+\newblock Solving olympiad geometry without human demonstrations.
+\newblock \emph{Nature}, 625:476--482, 2024.
+
+\bibitem[Turpin et al.(2023)]{turpin2023unfaithful}
+M.~Turpin, J.~Michael, E.~Perez, and S.~R. Bowman.
+\newblock Language models don't always say what they think: Unfaithful explanations in chain-of-thought prompting.
+\newblock In \emph{NeurIPS}, 2023. arXiv:2305.04388.
+
+\bibitem[Udrescu and Tegmark(2020)]{udrescu2020aifeynman}
+S.-M. Udrescu and M.~Tegmark.
+\newblock AI Feynman: A physics-inspired method for symbolic regression.
+\newblock \emph{Science Advances}, 6(16):eaay2631, 2020.
+
+\bibitem[Underwood et al.(2025)]{underwood2025anachronism}
+T.~Underwood, L.~K. Nelson, and M.~Wilkens.
+\newblock Can language models represent the past without anachronism?
+\newblock arXiv:2505.00030, 2025.
+
+\bibitem[Wei et al.(2022)]{wei2022cot}
+J.~Wei et al.
+\newblock Chain-of-thought prompting elicits reasoning in large language models.
+\newblock In \emph{NeurIPS}, 2022. arXiv:2201.11903.
+
+\bibitem[Xu et al.(2024)]{xu2024contamination}
+Xu et al.
+\newblock Benchmark data contamination of large language models: A survey.
+\newblock arXiv:2406.04244, 2024.
+
+\bibitem[Yang et al.(2025)]{yang2025qwen3}
+A.~Yang et al. (Qwen Team).
+\newblock Qwen3 technical report.
+\newblock arXiv:2505.09388, 2025.
+
+\bibitem[Yuan et al.(2023)]{yuan2023rft}
+Z.~Yuan, H.~Yuan, et al.
+\newblock Scaling relationship on learning mathematical reasoning with large language models.
+\newblock arXiv:2308.01825, 2023.
+
+\bibitem[Zelikman et al.(2022)]{zelikman2022star}
+E.~Zelikman, Y.~Wu, J.~Mu, and N.~D. Goodman.
+\newblock STaR: Bootstrapping reasoning with reasoning.
+\newblock In \emph{NeurIPS}, 2022. arXiv:2203.14465.
+
+\bibitem[Zhang et al.(2024)]{zhang2024gsm1k}
+H.~Zhang et al.
+\newblock A careful examination of large language model performance on grade school arithmetic.
+\newblock In \emph{NeurIPS Datasets and Benchmarks}, 2024. arXiv:2405.00332.
+
+\bibitem[Zheng et al.(2025)]{zheng2025newtonbench}
+T.~Zheng, K.~K.-W. Tam, N.~H.-N.~K. Nguyen, et al.
+\newblock NewtonBench: Benchmarking generalizable scientific law discovery in LLM agents.
+\newblock arXiv:2510.07172, 2025.
+
+\end{thebibliography}
 
 \end{document}

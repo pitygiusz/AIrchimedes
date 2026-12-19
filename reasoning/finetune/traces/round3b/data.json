@@ -1,0 +1,38 @@
+{
+  "parts": [
+    {
+      "folder": "finetune/traces/Qwen3-14B/data-euclid",
+      "data_sha256": "ed70ee4aabb1b36dfcefc98fd95b03dbeaf2e0d761b0f23eeec4870c73a34faa",
+      "tasks_sha256": "1414fc5f64cf32356243f59eef64c8a96b2194614569a478d75f1f701dc968bb",
+      "raw_sha256": "66226d13c572b372cab5a3a9c6521dc784ed0fd6b0bb215269fb9c5896ba77f0",
+      "rules": 2,
+      "scrub": true,
+      "euclid": "answer"
+    },
+    {
+      "folder": "finetune/traces/Qwen3-8B/data-euclid",
+      "data_sha256": "8716e19f3e83cb65ac138170210233d173dc4642a27809155bc8c798b299874d",
+      "tasks_sha256": "6a9a8b6a834857a468161e162062d507fd1e146f2cbda9738c00b88023d39f62",
+      "raw_sha256": "ebcbaffdd2a06053559057308e9f4d431fdc9b1f1e208be34d33da802d96d83f",
+      "rules": 2,
+      "scrub": true,
+      "euclid": "answer"
+    }
+  ],
+  "fields": [
+    "id",
+    "prompt",
+    "reasoning",
+    "completion"
+  ],
+  "files": {
+    "train.jsonl": {
+      "records": 1149,
+      "sha256": "01458445c05fdb3a9396a105b0b9564da9c87584a7afae9a584526824a1a4d6f"
+    },
+    "validation.jsonl": {
+      "records": 102,
+      "sha256": "5fc06db029c779d51e2184b65134e4c49c7f16df8590a34ead583d4ce03e84a3"
+    }
+  }
+}

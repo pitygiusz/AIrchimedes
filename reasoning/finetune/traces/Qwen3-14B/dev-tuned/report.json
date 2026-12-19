@@ -1,0 +1,31 @@
+{
+  "model": "Qwen3-14B-lora-circle-seed42",
+  "revision": "40c069824f4251a91eefaf281ebe4c544efd3e18+adapter-sha256:b4b3f4a0adac39a8be5b5fa14f56452e470c02f18d25958aa6bd1fb24c64b982",
+  "k": 2,
+  "seed": 7,
+  "limits": {
+    "reasoning": 4096,
+    "answer": 1024
+  },
+  "test": "v4",
+  "report": {
+    "diagnostic": {
+      "samples": 160,
+      "correct": 103,
+      "closed_reasoning": 110,
+      "median_answer_words": 203
+    },
+    "v4-test t_trapezoid": {
+      "samples": 100,
+      "correct": 0,
+      "closed_reasoning": 29,
+      "median_answer_words": 0
+    },
+    "v4-test t_ring": {
+      "samples": 100,
+      "correct": 4,
+      "closed_reasoning": 100,
+      "median_answer_words": 326
+    }
+  }
+}

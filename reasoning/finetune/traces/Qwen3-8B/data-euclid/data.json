@@ -1,0 +1,47 @@
+{
+  "tasks_sha256": "6a9a8b6a834857a468161e162062d507fd1e146f2cbda9738c00b88023d39f62",
+  "raw_sha256": "ebcbaffdd2a06053559057308e9f4d431fdc9b1f1e208be34d33da802d96d83f",
+  "verdicts": {
+    "wrong or missing value": 26,
+    "mentions the reference": 4,
+    "pi or coordinates": 209,
+    "ok": 1140,
+    "unfinished": 1238,
+    "leak": 161,
+    "unverified": 242
+  },
+  "max_tokens": null,
+  "scrub": true,
+  "euclid": "answer",
+  "rules": 2,
+  "fields": [
+    "id",
+    "prompt",
+    "reasoning",
+    "completion"
+  ],
+  "files": {
+    "train.jsonl": {
+      "records": 761,
+      "sha256": "470448b9f8fab9b6776f902bf3fb9309ba4eb5e960f0bac5cc00891d38cd4734",
+      "checked": 618,
+      "tasks": 1310,
+      "by_source": {
+        "v2": 308,
+        "v3": 453,
+        "v4": 0
+      }
+    },
+    "validation.jsonl": {
+      "records": 53,
+      "sha256": "7507480d27b2e4dd17facb9e3541b0b71c4b3c7e180b0aed37b62488857ac316",
+      "checked": 51,
+      "tasks": 200,
+      "by_source": {
+        "v2": 51,
+        "v3": 2,
+        "v4": 0
+      }
+    }
+  }
+}

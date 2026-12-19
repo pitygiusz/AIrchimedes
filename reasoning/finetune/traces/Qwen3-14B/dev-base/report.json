@@ -1,0 +1,31 @@
+{
+  "model": "Qwen/Qwen3-14B",
+  "revision": "40c069824f4251a91eefaf281ebe4c544efd3e18",
+  "k": 2,
+  "seed": 7,
+  "limits": {
+    "reasoning": 4096,
+    "answer": 1024
+  },
+  "test": "v4",
+  "report": {
+    "diagnostic": {
+      "samples": 160,
+      "correct": 97,
+      "closed_reasoning": 107,
+      "median_answer_words": 191
+    },
+    "v4-test t_trapezoid": {
+      "samples": 100,
+      "correct": 0,
+      "closed_reasoning": 12,
+      "median_answer_words": 0
+    },
+    "v4-test t_ring": {
+      "samples": 100,
+      "correct": 4,
+      "closed_reasoning": 100,
+      "median_answer_words": 321
+    }
+  }
+}

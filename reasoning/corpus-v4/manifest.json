@@ -1,0 +1,98 @@
+{
+  "version": "4.0",
+  "seed": 42,
+  "generator": "build_v4.py",
+  "generator_sha256": "776f2c46bf8d7586a353b5dc278fc6ec1b28a934e2e10b8439749a34fad63262",
+  "files": {
+    "train.jsonl": {
+      "records": 540,
+      "sha256": "1a6e37e92b1c4918d6a98e30df20f4c8decac5c69681a622d41970e1b377b9c3",
+      "bytes": 1012685,
+      "families": [
+        "a_chord_ratio",
+        "a_half_chord",
+        "b_apex",
+        "b_two_chords",
+        "c_more_than_half",
+        "c_square_half",
+        "d_circles",
+        "restricted_b_two_chords",
+        "restricted_c_more_than_half",
+        "restricted_d_circles"
+      ]
+    },
+    "validation.jsonl": {
+      "records": 100,
+      "sha256": "34f255c332914a2270dc3e4813222a8bd8b4d49ef59dc7a00aefda8320550ebb",
+      "bytes": 123383,
+      "families": [
+        "v_diameter",
+        "v_semicircles"
+      ]
+    },
+    "test.jsonl": {
+      "records": 100,
+      "sha256": "3ad78dacc2dfa78bbf62d807d4357e6465e374d981b4b82b6ebf403503f0f012",
+      "bytes": 115578,
+      "families": [
+        "t_ring",
+        "t_trapezoid"
+      ]
+    }
+  },
+  "model_input_fields": [
+    "prompt",
+    "completion"
+  ],
+  "metadata_not_for_model_prompt": [
+    "category",
+    "family_id",
+    "wording_style",
+    "generation_seed",
+    "theorems",
+    "parameters",
+    "numeric_claims",
+    "split"
+  ],
+  "forbidden_terms": [
+    "4/3",
+    "four thirds",
+    "four-thirds",
+    "1/4",
+    "one quarter",
+    "one fourth",
+    "a quarter of",
+    "1/8",
+    "one eighth",
+    "one-eighth",
+    "parabolic segment",
+    "segment of a parabola",
+    "segment of the parabola",
+    "quadrature",
+    "archimedes",
+    "3/4",
+    "three quarters",
+    "quarter",
+    "eighth",
+    "pyramid",
+    "xii.3",
+    "xii.4",
+    "xii.5",
+    "parabola",
+    "parabolic"
+  ],
+  "forbidden_patterns": [
+    "proposition\\s+(1[7-9]|2[0-4])\\b"
+  ],
+  "banned_values": [
+    "1/16",
+    "1/4",
+    "1/8",
+    "16",
+    "3/4",
+    "3/8",
+    "4",
+    "4/3",
+    "8"
+  ]
+}

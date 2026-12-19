@@ -54,6 +54,29 @@ class Verdict(unittest.TestCase):
             self.assertEqual(tr.verdict(task(), s), reason, reason)
         self.assertEqual(tr.verdict(task(claims=("5/7",)), sample()), "wrong or missing value")
 
+    def test_latex_fractions_count_as_values(self):
+        latex = sample(GOOD.replace("6/7", r"\dfrac{6}{7}"))
+        self.assertNotIn("6/7", latex["text"])
+        self.assertEqual(tr.verdict(task(), latex), "ok")
+
+    def test_scrub_cuts_reference_sentences_from_the_reasoning_only(self):
+        said = sample(GOOD.replace("Let me", "That matches the reference solution. Let me"))
+        self.assertEqual(tr.verdict(task(), said), "mentions the reference")
+        self.assertEqual(tr.verdict(task(), said, scrub=True), "ok")
+        reasoning, _ = tr.trace_parts(said, scrub=True)
+        self.assertNotIn("reference", reasoning.lower())
+        self.assertIn("Let me", reasoning)
+        in_answer = sample(GOOD.replace("</think>\n\n", "</think>\n\nAs the reference solution shows, "))
+        self.assertEqual(tr.verdict(task(), in_answer, scrub=True), "mentions the reference")
+
+    def test_euclid_drops_pi_and_coordinates_where_asked(self):
+        thinks = sample(GOOD.replace("Let me", "Put the centre at (0, 0). Let me"))
+        says = sample(GOOD.replace("So the parts", "With area pi r^2 = \\pi r^2, so the parts"))
+        self.assertEqual(tr.verdict(task(), thinks), "ok")
+        self.assertEqual(tr.verdict(task(), thinks, euclid="answer"), "ok")
+        self.assertEqual(tr.verdict(task(), thinks, euclid="all"), "pi or coordinates")
+        self.assertEqual(tr.verdict(task(), says, euclid="answer"), "pi or coordinates")
+
 
 class Pipeline(unittest.TestCase):
     def setUp(self):
@@ -75,6 +98,22 @@ class Pipeline(unittest.TestCase):
         test_prompts = {fl.norm(r["prompt"]) for r in fl.read_jsonl(fl.CORPUS_V3 / "test.jsonl")}
         self.assertFalse(any(fl.norm(t["prompt"]).startswith(p) for t in rows for p in test_prompts))
 
+    def test_round3_tasks_are_all_of_v4_with_their_own_leak_list(self):
+        out = self.tmp / "tasks3.jsonl"
+        tr.tasks(argparse.Namespace(v2=fl.CORPUS, v3=fl.CORPUS_V3, v4=fl.CORPUS_V4, recipe="round3", seed=42, out=out))
+        rows = fl.read_jsonl(out)
+        self.assertEqual([sum(t["split"] == s for t in rows) for s in ("train", "validation")], [540, 100])
+        self.assertTrue(all(t["source"] == "v4" and t["mode"] == "hint" for t in rows))
+        xii2 = GOOD.replace("Let me", "By Euclid XII.2, let me")
+        self.assertEqual(tr.verdict(task(source="v4"), sample(xii2)), "ok")
+        self.assertEqual(tr.verdict(task(source="v3"), sample(xii2)), "leak")
+        self.assertEqual(tr.verdict(task(source="v4"), sample(GOOD.replace("Let me", "On a parabola let me"))), "leak")
+
+    def test_too_long_samples_are_dropped_only_when_asked(self):
+        long = dict(sample(), tokens=9000)
+        self.assertEqual(tr.verdict(task(), long), "ok")
+        self.assertEqual(tr.verdict(task(), long, max_tokens=8000), "too long to train")
+
     def test_generate_and_filter_keep_one_checked_trace_per_task(self):
         tasks = [task(), task(id="v3-train-x-2", claims=()), task(id="v2-validation-y-3", split="validation",
                                                                  source="v2", mode="plain")]
@@ -84,8 +123,8 @@ class Pipeline(unittest.TestCase):
         class Fake:
             revision = "abc"
 
-            def __init__(self, model):
-                pass
+            def __init__(self, model, lim):
+                self.lim = lim
 
             def __call__(self, prompts, k, seed):
                 return [[sample(finish="length"), sample(), sample()][:k] for _ in prompts]
@@ -104,12 +143,18 @@ class Pipeline(unittest.TestCase):
         self.assertEqual(record["verdicts"], {"unfinished": 3, "ok": 4, "unverified": 2})
         self.assertEqual(record["files"]["train.jsonl"]["checked"], 1)
 
+        both = self.tmp / "both"
+        tr.combine(argparse.Namespace(data=[out / "data"], out=both))
+        self.assertEqual(fl.load_data(both, "train")[0], train)
+        with self.assertRaises(SystemExit):
+            tr.combine(argparse.Namespace(data=[out / "data", out / "data"], out=self.tmp / "twice"))
+
     def test_devcheck_scores_diagnostic_and_v3_test(self):
         class Fake:
             revision = "abc"
 
-            def __init__(self, model):
-                pass
+            def __init__(self, model, lim):
+                self.lim = lim
 
             def __call__(self, prompts, k, seed):
                 return [[sample("<think>\nok\n</think>\n\nANSWER: 20<|im_end|>")] * k for _ in prompts]
@@ -132,8 +177,8 @@ class Pipeline(unittest.TestCase):
         class Fake:
             revision = "abc"
 
-            def __init__(self, model):
-                pass
+            def __init__(self, model, lim):
+                self.lim = lim
 
             def __call__(self, prompts, k, seed):
                 return [[sample("<think>\nok\n</think>\n\n$\\boxed{20}$<|im_end|>")] * k for _ in prompts]
