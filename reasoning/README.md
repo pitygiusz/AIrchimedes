@@ -1,37 +1,69 @@
-# Test bazowy modeli z rozumowaniem
+# Modele z rozumowaniem: test bazowy, douczanie i pomiary ze wsparciem
 
-Mierzy, czy niezmieniony model Qwen3 potrafi znaleźć i udowodnić stosunek pola odcinka paraboli
-do pola trójkąta ABP, a potem douczanie LoRA wybranych modeli (plan i komendy w `FINETUNE.md`).
+Mierzy, czy model Qwen3 potrafi znaleźć i udowodnić stosunek pola odcinka paraboli do pola trójkąta ABP,
+najpierw bez zmian (test bazowy), potem po douczaniu LoRA (rundy 1–4, plan i przebiegi w `FINETUNE.md`).
+Pełny opis wyników: `../report/paper.pdf` i `../report/raport.pdf`.
+
+## Pliki
 
 | Plik | Rola |
 |---|---|
-| `protocol.json` | wersja 2: trzy warianty pytania, limity tokenów, losowanie, punktacja, reguła decyzji. Jego SHA-256 trafia do każdego przebiegu; nie zmieniać. |
+| `protocol.json` | wersja 2: trzy warianty pytania (knowledge, free, premises), limity tokenów, losowanie, punktacja, reguła decyzji. Jego SHA-256 trafia do każdego przebiegu; nie zmieniać. |
 | `run_reasoning.py` | Mac (MLX): `download`, `speed`, `run`; dla wszystkich wyników `sheet` (arkusz ocen w ciemno) i `summary` |
-| `run_gpu.py` | NVIDIA (vLLM): `download`, `check`, `run`; ten sam protokół, opis w `GPU.md` |
+| `run_gpu.py`, `GPU.md` | NVIDIA (vLLM): `download`, `check`, `run`; ten sam protokół |
+| `FINETUNE.md` | plan, reguły decyzji (ustalane przed eksperymentem), przebiegi i koszty rund 1–4 |
+| `finetune_lora.py` | `prepare` (dane bez metadanych, kontrola przecieku), `train`, `merge` (GPU); strata liczona w kawałkach |
+| `traces.py` | ślady rozumowania samego modelu (STaR/RFT): `tasks`, `generate` z ponawianiem, `filter`, `combine`, `devcheck` |
+| `upsample_round4.py` | runda 4: potrojenie przyjętych śladów trzech najsłabszych rodzin v5 |
+| `ladder.py`, `ladder.json`, `LADDER.md` | drabinka podpowiedzi L1–L4: pomiar ze wsparciem, osobno od protokołu |
+| `long_eval.py`, `long.json`, `long4.json` | premises i drabinka z długim limitem (16384 + 2048 tokenów): rundy 3 i 4 |
+| `corpus-v3/` | ogólne dowody, wyczerpywanie, parabola bez pól |
+| `corpus-v4/` | okrąg i Euklides XII.2 (wyczerpywanie koła) |
+| `corpus-v5/` | następny trójkąt w odcinku koła, rodziny na luki (m.in. `f_route`, `f_finish`, `f_route_letters`) |
 | `diagnostic/` | 80 zadań w 4 poziomach, `diagnose.py run MODEL`. Tylko pomiar, nigdy trening. |
-| `results/` | przebiegi z Maca, np. `Qwen3-0.6B-seed1` (etapy 1–2, przerwany przed etapem 3) |
-| `results-gpu/` | przebiegi z GPU (A40) i arkusze `grading-<model>/` |
-| `pilot-v1/` | pilotaż protokołu v1, nieliczony |
-| `finetune_lora.py` | `prepare` (Mac: mieszanka v3 + próbka v2 bez metadanych, kontrola przecieku), `train`, `merge` (GPU) |
-| `corpus-v3/` | korpus v3: ogólne dowody, wyczerpywanie, parabola bez pól; generator, projekt i granica przecieku |
-| `FINETUNE.md` | plan douczania 14B (z reguły protokołu) i 8B (dodatkowo), ustalony przed treningiem |
-| `finetune/` | `data/` (dane treningowe, `data.json` ze skrótami) i zapisy przebiegów treningu |
+| `finetune/` | dane treningowe, ślady i zapisy przebiegów (`settings.json`, `history.jsonl`); `.jsonl` z danymi i wagi poza gitem |
+| `results-gpu/` | odpowiedzi z GPU (A40) i arkusze ocen w ciemno `grading-*/` |
+| `results/`, `pilot-v1/` | przebiegi z Maca i pilotaż protokołu v1 (nieliczony) |
+| `test_*.py` | testy bez modelu: `python3 -m unittest discover -s reasoning` |
+
+Każdy korpus ma `DESIGN.md` (cel, rodziny, granica przecieku i jej przesunięcia), `README.md`,
+generator `build_v*.py` i `manifest.json` ze skrótami. Do treningu trafiają tylko pola `prompt`
+i `completion` podziału train.
 
 Każdy przebieg ma `settings.json` (model, rewizja, skrót protokołu, ziarno), a na GPU także
-`environment.json` (karta, wersje). Odpowiedzi są w `knowledge.jsonl`, `free.jsonl` i `premises.jsonl`.
+`environment.json` (karta, wersje). Odpowiedzi są w `knowledge.jsonl`, `free.jsonl` i `premises.jsonl`
+(drabinka i długi test: w plikach poziomów).
 
-Ocena: `run_reasoning.py sheet --results reasoning/results-gpu --runs <przebieg> --grading grading-<model>`,
-wpisanie punktów w `grades.jsonl`, potem `summary` z tymi samymi opcjami.
+Ocena: `sheet` tworzy arkusz w ciemno (`answers.md`, `key.json`), punkty wpisuje się do `grades.jsonl`,
+potem `summary` z tymi samymi opcjami. Rubryka: podział (split), 1/8, dowód 1/8, suma, granica,
+wniosek, plus naruszenia (wynik podany jako znany, rachunek współrzędnych w premises).
 
-## Wyniki testu bazowego (premises, seed 1)
+## Wyniki
 
-| Model | Pełne dowody | Średnia pkt | Klasa |
+Test bazowy (premises, seed 1):
+
+| Model | Pełne dowody | Średnia pkt | Odp. z 4/3 | Knowledge: zna 4/3 |
+|---|---|---|---|---|
+| Qwen3-0.6B | 0/50 | 0,00 | 5 | 0/20 |
+| Qwen3-1.7B | 0/50 | 0,00 | 13 | 11/20 |
+| Qwen3-4B | 0/50 | 0,00 | 2 | 20/20 |
+| Qwen3-8B | 0/50 | 0,00 | 3 | 20/20 |
+| Qwen3-14B | 0/50 | 0,14 | 19 | 20/20 |
+
+Douczanie i pomiary ze wsparciem (Qwen3-14B, o ile nie podano inaczej):
+
+| Eksperyment | Pełne dowody | Najlepszy wynik częściowy | Arkusz |
 |---|---|---|---|
-| Qwen3-0.6B | 0/50 | 0,00 | nie umie |
-| Qwen3-1.7B | 0/50 | 0,00 | nie umie |
-| Qwen3-4B | 0/50 | 0,00 | nie umie |
-| Qwen3-8B | 0/50 | 0,00 | nie umie |
-| Qwen3-14B | 0/50 | 0,14 | nie umie |
+| Runda 1 LoRA (8B, 14B), premises | 0/100 | 14B: 0,36 pkt | `grading-Qwen3-*-r1` |
+| Runda 2, własne ślady (8B), premises | 0/50 | 0 pkt | `grading-Qwen3-8B-r2` |
+| Drabinka bazy, L1–L4 | 0/80 | L4: 2,70 pkt | `grading-ladder-14B` |
+| Runda 3/3b, limit 16k, premises i L2–L4 | 0/160 | L4: 3,00 pkt | `grading-long-14B` |
+| Runda 4: baza i douczony, premises i L1–L4 | 0/210 | douczony L4: 3,45 pkt, granica 9/20 | `grading-long4` |
 
-Szczegóły i wariant free: `results-gpu/grading-<model>/README.md`. 8B i 14B uruchomiono tym
-samym protokołem, choć `protocol.json` wymienia tylko 0.6B–4B; pliku celowo nie zmieniano.
+W wariancie premises i na drabince żaden przebieg nie dowiódł kroku 1/8 (`one_eighth_proved` przyznano
+tylko dowodom całką w wariancie free). Bez podpowiedzi podział odcinka w P pojawił się najwyżej raz na 50
+odpowiedzi (14B baza i runda 1; po rundzie 4: 0/50). Reguła decyzji rundy 4
+wskazuje jako następny krok `../prover/` albo RL z nagrodą za kroki rubryki.
+
+8B i 14B uruchomiono tym samym protokołem, choć `protocol.json` wymienia tylko 0.6B–4B; pliku celowo
+nie zmieniano. Oceny wystawił asystent (Claude) w ciemno, nie niezależny człowiek.

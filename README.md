@@ -4,51 +4,86 @@ Czy model językowy, który nie umie udowodnić twierdzenia Archimedesa o polu o
 (4/3 pola wpisanego trójkąta), nauczy się tego po douczeniu na wcześniejszej wiedzy: *Elementach*
 Euklidesa i własnościach paraboli znanych przed Archimedesem?
 
-## Obecne podejście
+Opis całości: artykuł [report/paper.pdf](report/paper.pdf) (EN) i raport [report/raport.pdf](report/raport.pdf) (PL).
 
-1. **Test bazowy** ([reasoning/](reasoning/)): kolejne modele Qwen3 z trybem rozumowania dostają to samo
-   pytanie w trzech wariantach (wiedza, dowód dowolną metodą, dowód tylko z 12 podanych faktów).
-   Protokół i próg decyzji są zamrożone w [reasoning/protocol.json](reasoning/protocol.json).
-2. **Wybór modelu**: największy przetestowany model, który *nie potrafi* (najwyżej 1 pełny dowód na 50
-   w wariancie z 12 faktami).
-3. **Douczenie** (LoRA, jeszcze nie zaczęte) na korpusie wcześniejszej wiedzy, z kontrolą na
-   niezwiązanym materiale, i ponowny pomiar tym samym protokołem.
+## Podejście
+
+1. **Test bazowy** ([reasoning/](reasoning/)): modele Qwen3 z trybem rozumowania (0.6B–14B) dostają to
+   samo pytanie w trzech wariantach: wiedza, dowód dowolną metodą (free) i dowód tylko z 12 podanych
+   faktów (premises). Protokół jest zamrożony w [reasoning/protocol.json](reasoning/protocol.json).
+2. **Douczanie LoRA** (Qwen3-8B i 14B, karta A40 na Runpod) w czterech rundach: korpus dowodów (runda 1),
+   ślady rozumowania samego modelu (runda 2), okrąg i Euklides XII.2 z dłuższym limitem (rundy 3, 3b),
+   korpus v5 z ponawianiem prób (runda 4). Plan, reguły decyzji i przebiegi: [reasoning/FINETUNE.md](reasoning/FINETUNE.md).
+3. **Drabinka podpowiedzi** (L1–L4): ten sam problem z coraz większą częścią drogi Archimedesa
+   w pytaniu, tylko do pomiaru ([reasoning/LADDER.md](reasoning/LADDER.md)).
+4. **Ocena w ciemno** każdej serii według rubryki sześciu punktów (podział, 1/8, dowód 1/8, suma,
+   granica, wniosek) z regułami naruszeń.
 
 Rezerwowe podejście, model plus weryfikator dowodów, jest w [prover/](prover/).
 
-## Stan (17.12.2026)
+## Stan (20.12.2026)
 
-| Model | Pełne dowody, wariant z 12 faktami | Wynik |
+**Żaden model nie udowodnił twierdzenia z dozwolonych przesłanek: 0 pełnych dowodów na 950 prób.**
+
+| Eksperyment | Pełne dowody (premises) | Najlepszy wynik częściowy |
 |---|---|---|
-| Qwen3-0.6B | 0/50 (średnio 0 z 6 punktów) | nie potrafi |
-| Qwen3-1.7B, Qwen3-4B | test w toku | |
+| Archiwum: TinyStories, Pythia | 0 | — |
+| Qwen3 0.6B–14B, bez douczania (seed 1) | 0/250 | 14B: 0,14 pkt średnio |
+| Qwen3-8B i 14B, powtórka bazy (seed 3) | 0/100 | 14B: 0,22 pkt |
+| Runda 1 LoRA (8B, 14B) | 0/100 | 14B: 0,36 pkt |
+| Runda 2, własne ślady (8B) | 0/50 | 0 pkt |
+| Drabinka podpowiedzi (14B, L1–L4) | 0/80 | L4: 2,70 pkt |
+| Runda 3: baza 14B, limit 16k | 0/50 | 4/3 w 25/50, w tym 22 z naruszeniem |
+| Runda 3b: douczony 14B, premises i L2–L4 | 0/110 | L4: 3,00 pkt |
+| Runda 4: baza 14B, L1–L4 | 0/80 | L4: 2,80 pkt |
+| Runda 4: douczony 14B, premises i L1–L4 | 0/130 | L4: 3,45 pkt, granica 9/20 |
 
-Oceny wystawił asystent, nie niezależny oceniający; szczegóły w
-[reasoning/results-gpu/grading-Qwen3-0.6B/](reasoning/results-gpu/grading-Qwen3-0.6B/).
+Wnioski:
+- Modele od 4B wzwyż **znają wynik** (20/20) i dowodzą go całką (free do 41/50), ale nie z przesłanek.
+- Po douczaniu model z podpowiedziami składa dowód, sumuje szereg i (na L4) domyka granicę.
+  **Nigdy nie wyprowadził kroku 1/8** z przesłanek (Prop. 19–21), a bez podpowiedzi prawie nigdy
+  nie dzieli odcinka (najwyżej 1/50).
+- Douczanie na własnych śladach nie wzmocni kroku, którego model nie wytwarza. Według reguły
+  decyzji rundy 4 kolejny krok to [prover/](prover/) albo RL z nagrodą za kroki, ewentualnie
+  ślady kroku 1/8 napisane spoza modelu.
+
+Oceny wystawił asystent (Claude) w ciemno, nie niezależny człowiek. Arkusze:
+[reasoning/results-gpu/](reasoning/results-gpu/) (`grading-*`).
 
 ## Układ repozytorium
 
 ```
-reasoning/            test bazowy modeli z rozumowaniem (obecny etap)
+reasoning/            obecne podejście: test bazowy, douczanie, drabinka, długi test
   protocol.json       pytania, limity, punktacja, reguła decyzji (zamrożone)
-  run_reasoning.py    Mac, MLX; także arkusz ocen (sheet) i podsumowanie (summary)
+  run_reasoning.py    Mac (MLX); arkusz ocen w ciemno (sheet) i podsumowanie (summary)
   run_gpu.py, GPU.md  karta NVIDIA, vLLM (Runpod)
-  diagnostic/         80 zadań w 4 poziomach trudności, tylko do pomiaru
-  results/            wyniki z Maca
-  results-gpu/        wyniki z GPU i arkusze ocen
-  pilot-v1/           pilotaż protokołu v1, nieliczony
+  FINETUNE.md         plan i przebieg rund 1–4, reguły decyzji, koszty
+  finetune_lora.py    przygotowanie danych, trening i scalanie LoRA
+  traces.py           ślady rozumowania modelu (STaR/RFT) i ich filtr
+  ladder.py, long_eval.py   drabinka podpowiedzi i długi test (plany ladder.json, long.json, long4.json)
+  corpus-v3/ v4/ v5/  korpusy treningowe z generatorami, projektem i granicą przecieku
+  diagnostic/         80 zadań w 4 poziomach, tylko do pomiaru
+  finetune/           dane treningowe, ślady i zapisy przebiegów (bez wag)
+  results-gpu/        odpowiedzi z GPU i arkusze ocen w ciemno
+  results/, pilot-v1/ wyniki z Maca i pilotaż protokołu v1 (nieliczony)
+report/               artykuł (paper) i raport (PL), źródła LaTeX i PDF
 prover/               podejście rezerwowe: reguły, weryfikator, dowód referencyjny
 archive/              poprzednie podejście (TinyStories, Pythia, korpus v2), bez zmian
 AGENTS.md             zasady dla agentów i oceniających, w tym kontrola przecieku
 ```
 
+Wagi adapterów LoRA (`reasoning/models/`) i pliki `.jsonl` z danymi treningowymi i śladami
+(`reasoning/finetune/data/`, `reasoning/finetune/traces/`) nie są w repozytorium. Zostają manifesty ze
+skrótami SHA-256, ustawienia (`settings.json`) i historie treningu każdego przebiegu. Korpusy v3–v5
+są w repozytorium w całości i generują się deterministycznie.
+
 ## Zasady
 
-- Do modelu trafiają tylko zatwierdzone przykłady treningowe i pytania testowe; dowód referencyjny
-  ([prover/proofs/quadrature.prf](prover/proofs/quadrature.prf)), zadania diagnostyczne, walidacja
-  i test nigdy nie są danymi treningowymi.
+- Do modelu trafiają tylko zatwierdzone przykłady treningowe i pytania testowe. Dowód referencyjny
+  ([prover/proofs/quadrature.prf](prover/proofs/quadrature.prf)), zadania diagnostyczne, drabinka,
+  walidacja i test nigdy nie są danymi treningowymi.
 - Surowe odpowiedzi zostają zapisane, także nieudane. Wyniki z różnych maszyn nie są łączone w jedną próbę.
-- Pełna lista zakazanych treści treningowych jest w [AGENTS.md](AGENTS.md).
+- Granica przecieku i jej świadome przesunięcia są opisane w [AGENTS.md](AGENTS.md) i w `DESIGN.md` korpusów.
 
 ## Uruchomienie
 
@@ -58,5 +93,4 @@ python3 -m unittest discover -s prover
 python3 reasoning/run_reasoning.py summary --results reasoning/results-gpu
 ```
 
-Test na GPU: [reasoning/GPU.md](reasoning/GPU.md). Na Macu: środowisko `.venv-mlx` i modele na dysku
-zewnętrznym (`run_reasoning.py download|run`).
+Test i trening na GPU: [reasoning/GPU.md](reasoning/GPU.md), [reasoning/FINETUNE.md](reasoning/FINETUNE.md).

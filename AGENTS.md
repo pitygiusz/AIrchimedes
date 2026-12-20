@@ -4,7 +4,20 @@
 
 Sprawdzić, czy mały model językowy, po douczeniu na wybranych twierdzeniach Euklidesa i wcześniejszych własnościach paraboli, sam wyprowadzi stosunek pola odcinka paraboli do pola wpisanego trójkąta i poda poprawny dowód dla dowolnej cięciwy. Wynik referencyjny to 4/3. **Treść tego pliku służy Codexowi i oceniającym. Do modelu trafiają tylko zatwierdzone przykłady treningowe i pytanie testowe ze skryptu.**
 
-## Stan prac i pliki
+## Obecne podejście: `reasoning/` (stan 20.12.2026)
+
+Szczegóły w `README.md`, `reasoning/README.md`, `reasoning/FINETUNE.md` i w `report/` (paper EN, raport PL).
+
+- Test bazowy Qwen3 0.6B–14B z rozumowaniem według zamrożonego `reasoning/protocol.json` (warianty knowledge, free, premises). Nie zmieniaj protokołu; jego SHA-256 jest w każdym przebiegu. Premises: 0 pełnych dowodów we wszystkich modelach; od 4B modele znają wynik 4/3 (20/20) i dowodzą go całką w free.
+- Douczanie LoRA na A40 (Runpod): runda 1 (korpus v3), runda 2 (własne ślady 8B), rundy 3/3b (korpus v4: okrąg i XII.2, długi limit), runda 4 (korpus v5, ślady z ponawianiem, kontrola bazy na długim limicie). Drabinka podpowiedzi L1–L4 (`ladder.py`, `long_eval.py`) to pomiar ze wsparciem, raportowany osobno, nigdy jako odkrycie.
+- Łącznie 950 prób, 0 pełnych dowodów z przesłanek. Po rundzie 4 model z podpowiedziami składa dowód, sumuje szereg i na L4 domyka granicę (9/20), ale `one_eighth_proved` = 0 w premises i na drabince; podział bez podpowiedzi najwyżej 1/50. Reguła decyzji rundy 4 dała „brak postępu”: następny krok to `prover/` albo RL z nagrodą za kroki rubryki; ślady spoza modelu wymagają osobnej decyzji użytkownika.
+- Każdą serię ocenia się w ciemno (`sheet` → `grades.jsonl` → `summary`), rubryka: split, one_eighth, one_eighth_proved, sum, limit, conclusion, plus naruszenia. Oceniał asystent, nie niezależny człowiek; tak to opisuj.
+- Reguły decyzji i plan zapisuje się w `FINETUNE.md` przed eksperymentem. Nie zmieniaj ich po zobaczeniu wyników.
+- Do optymalizatora trafiają tylko pola `prompt`/`completion` podziału train (korpus lub przyjęte ślady). Pytanie protokołu, drabinka, zadania diagnostyczne, walidacja, test i metadane nigdy nie są wejściem treningu ani kryterium wyboru checkpointu.
+- Wagi adapterów (`reasoning/models/`) i pliki `.jsonl` danych treningowych i śladów są poza gitem; zostają manifesty z SHA-256, `settings.json` i historie. Korpusy v3–v5 są w repozytorium i generują się deterministycznie.
+- Maszyny Runpod: twórz tylko za zgodą użytkownika na koszt, usuwaj po zakończeniu, podawaj czasy w strefie warszawskiej.
+
+## Poprzednie podejście (archiwum): stan prac i pliki
 
 - Układ od 17.12.2026: obecne podejście (test bazowy modeli Qwen3 z rozumowaniem, potem douczenie) jest w `reasoning/`, podejście rezerwowe z weryfikatorem w `prover/`. Wszystkie pliki poprzedniego podejścia opisane w tej sekcji (skrypty TinyStories i Pythii, korpusy, `corpus-v2/`, foldery przebiegów, `.model-cache/`) przeniesiono bez zmian do `archive/pythia-tinystories/`; ścieżki w punktach poniżej są względem tego folderu.
 
@@ -23,7 +36,7 @@ Sprawdzić, czy mały model językowy, po douczeniu na wybranych twierdzeniach E
 - Użytkownik wykonał pełny przebieg `pythia-full-20261212-140649`: 100 rekordów, 8 epok, 200 aktualizacji, seed 42. Strata treningowa spadła z 2,5605 do 0,18284. Ani przed, ani po treningu żadna z pięciu generacji nie podała właściwego stosunku ani poprawnego dowodu (0/5 w obu etapach). Po treningu teksty mają 16–32 tokeny i wszystkie kończą się EOS; limit 512 nie jest przyczyną porażki. Odpowiedzi mylą punkty, odcinki i pola, np. AB = P i stosunek pól równy twice AB. Brak spójnej argumentacji do rozstrzygnięcia dozwoloności użytej metody; nie stwierdzono poprawnej zewnętrznej metody dowodu. `review.json` i `analysis.json` dokumentują przegląd asystenta. Nie wykonano testu transferu przesłanek po tym pełnym treningu, więc nie diagnozuj na podstawie samej straty przetrenowania lub zapominania. Wcześniejsze 6/18 dotyczyło innego zadania i innego treningu.
 - Zapis wag pełnej Pythii zakończył się ENOSPC już po zapisaniu wszystkich odpowiedzi i historii. SHA-256 obu plików generacji i kopii zatwierdzonego korpusu potwierdzono. Wyniki są kompletne, ale brak dostrojonych wag i stanu optymalizatora do wznowienia; pozostały jedynie konfiguracje modelu. Pięć odpowiedzi to jeden greedy i cztery próbki z jednego modelu, nie pięć niezależnych treningów.
 
-## Uruchomienie i ocena
+## Uruchomienie i ocena (poprzednie podejście, archiwum)
 
 ### Nowy korpus v2
 
@@ -73,6 +86,7 @@ Skrypt zapisuje `settings.json`, `before.json`, `training.json` i `after.json` w
 ## Kontrola przecieku i zakres publikacji
 
 - Trening może obejmować definicje, konstrukcje, proporcje, pola wielokątów, skończone ciągi geometryczne i wyczerpywanie na figurach innych niż parabola. Zadania o paraboli mogą ćwiczyć cięciwy, styczne i proporcję kwadratów połówek cięciw.
+- Świadome przesunięcia granicy (decyzje użytkownika, opisane w `reasoning/corpus-v*/DESIGN.md`): v4 ćwiczy wyczerpywanie koła (XII.2); v5 ćwiczy na kole następny trójkąt w odcinku, a rodziny `f_route`, `f_finish` i `f_route_letters` pokazują drogę Archimedesa na okręgu i na krzywych z prawem sześcianów lub czwartych potęg oraz szkielet wyczerpywania z dowolnym stałym ilorazem. Nadal zakazane w treningu: słowo „parabola”, wartości 1/4, 3/4, 1/8, 3/8, 4/3, 4, 8, 1/16, 16 w stosunkach, prawo kwadratów z k = 2 i punkt Y w połowie AP. Każde dalsze przesunięcie wymaga decyzji użytkownika i opisu w artykule.
 - Do testu należą pole odcinka paraboli, współczynnik 4/3, rekurencyjne wpisywanie trójkątów, reguła 1/4 oraz dowód wyczerpywania odcinka tą konstrukcją. Audytuj nowe rekordy pod kątem równoważnych sformułowań i podpowiedzi. Zachowaj identyfikatory źródeł. Przeszukanie obu oryginalnych plików TinyStories nie wykazało śladu rozwiązania w sprawdzanych wzorcach. Skan leksykalny mógł pominąć parafrazy.
 - Po pilotażu można porównać rozmiary TinyStories w tym samym protokole. Pythia lub Qwen3 Base mogą służyć jako punkty odniesienia z szerszym pretreningiem. Raportuj najmniejszy skuteczny wariant spośród przetestowanych, przy określonym budżecie prób.
 - Do artykułu przewidziano zbiór do douczenia, kod, ustawienia i wyniki. Wagi są opcjonalne. Karta TinyStories-33M deklaruje MIT. Zbiór oryginalnych opowiadań TinyStories ma osobną licencję CDLA-Sharing-1.0.
