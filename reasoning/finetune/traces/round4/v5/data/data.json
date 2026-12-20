@@ -1,0 +1,139 @@
+{
+  "tasks_sha256": "32e836e527708a8083abd5a294628719e66134f9af5467e19dfb66f259a29b2e",
+  "raw_sha256": "03c9a75a7cf59bd233ae7598a2db5f0dc5b6408db6cbb75baaa1728524ee6e25",
+  "verdicts": {
+    "ok": 415,
+    "unfinished": 504,
+    "leak": 102,
+    "pi or coordinates": 151,
+    "overwrites its result": 9,
+    "wrong or missing value": 9,
+    "misses a required step": 125,
+    "mentions the reference": 9
+  },
+  "by_family": {
+    "e_generations": {
+      "samples": 81,
+      "accepted": 48,
+      "yield": 0.593
+    },
+    "e_next_triangle": {
+      "samples": 35,
+      "accepted": 23,
+      "yield": 0.657
+    },
+    "e_sagitta": {
+      "samples": 31,
+      "accepted": 26,
+      "yield": 0.839
+    },
+    "f_apex_line": {
+      "samples": 53,
+      "accepted": 2,
+      "yield": 0.038
+    },
+    "f_check_claim": {
+      "samples": 106,
+      "accepted": 36,
+      "yield": 0.34
+    },
+    "f_compose": {
+      "samples": 93,
+      "accepted": 41,
+      "yield": 0.441
+    },
+    "f_finish": {
+      "samples": 130,
+      "accepted": 29,
+      "yield": 0.223
+    },
+    "f_open_split": {
+      "samples": 111,
+      "accepted": 36,
+      "yield": 0.324
+    },
+    "f_route": {
+      "samples": 159,
+      "accepted": 2,
+      "yield": 0.013
+    },
+    "f_route_letters": {
+      "samples": 161,
+      "accepted": 2,
+      "yield": 0.012
+    },
+    "f_square_law": {
+      "samples": 40,
+      "accepted": 14,
+      "yield": 0.35
+    },
+    "restricted_e_generations": {
+      "samples": 30,
+      "accepted": 26,
+      "yield": 0.867
+    },
+    "restricted_e_next_triangle": {
+      "samples": 34,
+      "accepted": 24,
+      "yield": 0.706
+    },
+    "restricted_f_route": {
+      "samples": 99,
+      "accepted": 44,
+      "yield": 0.444
+    },
+    "v_from_chord": {
+      "samples": 87,
+      "accepted": 25,
+      "yield": 0.287
+    },
+    "v_larger_segment": {
+      "samples": 74,
+      "accepted": 37,
+      "yield": 0.5
+    }
+  },
+  "weak_families": [
+    "f_apex_line",
+    "f_route",
+    "f_route_letters"
+  ],
+  "max_tokens": null,
+  "scrub": true,
+  "euclid": "answer",
+  "overwrite": true,
+  "structure": true,
+  "rules": 2,
+  "fields": [
+    "id",
+    "prompt",
+    "reasoning",
+    "completion"
+  ],
+  "files": {
+    "train.jsonl": {
+      "records": 353,
+      "sha256": "fe6c36ecffa6e0c62db28f6a87cf5cd95ca62081a9ac0fb3ff710cc1e1c0f6ec",
+      "checked": 353,
+      "tasks": 594,
+      "by_source": {
+        "v2": 0,
+        "v3": 0,
+        "v4": 0,
+        "v5": 353
+      }
+    },
+    "validation.jsonl": {
+      "records": 62,
+      "sha256": "2d636552a4a9fcb4e33d1661be2997409a7118990369c3a74e965d501817ba13",
+      "checked": 62,
+      "tasks": 100,
+      "by_source": {
+        "v2": 0,
+        "v3": 0,
+        "v4": 0,
+        "v5": 62
+      }
+    }
+  }
+}

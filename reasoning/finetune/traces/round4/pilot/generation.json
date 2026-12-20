@@ -1,0 +1,45 @@
+{
+  "model": "Qwen3-14B-lora-circle2-seed42",
+  "revision": "40c069824f4251a91eefaf281ebe4c544efd3e18+adapter-sha256:eae6db141a89279bd4819c627c671ca8df18206e459077bf88b8442262ac9f60",
+  "tasks_sha256": "32f631a83f97059d6a83d1de6c9f7451f9eb75ca82ec7d6e999b7136c4e7a878",
+  "k": null,
+  "retry": {
+    "tries": 1,
+    "tries_gap": 1,
+    "gap_families": [
+      "e_generations",
+      "f_check_claim",
+      "f_compose",
+      "f_finish",
+      "f_open_split",
+      "f_route",
+      "f_route_letters",
+      "restricted_f_route"
+    ],
+    "judge": {
+      "scrub": true,
+      "euclid": "answer",
+      "overwrite": true,
+      "structure": true
+    },
+    "rounds": [
+      {
+        "round": 1,
+        "tasks": 70,
+        "accepted": 20
+      }
+    ]
+  },
+  "seed": 42,
+  "sampling": {
+    "temperature": 0.6,
+    "top_p": 0.95,
+    "top_k": 20
+  },
+  "limits": {
+    "reasoning": 4096,
+    "answer": 2048
+  },
+  "minutes": 29.1,
+  "raw_sha256": "419d6552418e6ebce9d46099e93a76ab460a1a76eb914d8e2388265a139b7c41"
+}

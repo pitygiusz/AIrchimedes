@@ -1,0 +1,45 @@
+== waiting for generation (pid 3988)
+round 3: 25 of 219 accepted, 415 of 694 tasks done
+{"verdicts": {"ok": 415, "unfinished": 504, "leak": 102, "pi or coordinates": 151, "overwrites its result": 9, "wrong or missing value": 9, "misses a required step": 125, "mentions the reference": 9}, "weak_families": ["f_apex_line", "f_route", "f_route_letters"], "train.jsonl": 353, "validation.jsonl": 62}
+{"train.jsonl": 853, "validation.jsonl": 164}
+{"picked": 6, "added": 12, "train": 865}
+== train
+Loading checkpoint shards:   0%|          | 0/8 [00:00<?, ?it/s]Loading checkpoint shards:  38%|███▊      | 3/8 [00:00<00:00, 18.61it/s]Loading checkpoint shards:  62%|██████▎   | 5/8 [00:00<00:00, 19.03it/s]Loading checkpoint shards: 100%|██████████| 8/8 [00:00<00:00, 22.56it/s]
+/root/train/lib/python3.12/site-packages/triton/knobs.py:504: UserWarning: TRITON_DEFAULT_FP_FUSION is unset: defaulting to FP fusion ENABLED for backward compatibility in Triton 3.9. The default will change to DISABLED in Triton 3.10; set TRITON_DEFAULT_FP_FUSION=1 to keep fusion enabled or =0 to adopt the new default early and silence this warning.
+  warn_once(FP_FUSION_DEFAULT_WARNING)
+{"epoch": 0, "validation_loss": 0.34188251682129184}
+[W1220 11:33:12.609688755 CUDACachingAllocator.cpp:643] expandable_segments: memory mapping failed with OOM on device 0 while trying to map 20971520 bytes (free: 14483456, total: 47699722240).
+[W1220 11:49:27.616767624 CUDACachingAllocator.cpp:643] expandable_segments: memory mapping failed with OOM on device 0 while trying to map 20971520 bytes (free: 3997696, total: 47699722240).
+{"step": 10, "epoch": 1, "loss": 0.2814297613732158, "grad_norm": 0.0861581489443779, "lr": 4.672897196261683e-05, "minutes": 18.27}
+[W1220 11:52:46.196860478 CUDACachingAllocator.cpp:643] expandable_segments: memory mapping failed with OOM on device 0 while trying to map 20971520 bytes (free: 3997696, total: 47699722240).
+[W1220 11:53:38.907737277 CUDACachingAllocator.cpp:643] expandable_segments: memory mapping failed with OOM on device 0 while trying to map 20971520 bytes (free: 8192000, total: 47699722240).
+[W1220 11:54:21.624599464 CUDACachingAllocator.cpp:643] expandable_segments: memory mapping failed with OOM on device 0 while trying to map 20971520 bytes (free: 14483456, total: 47699722240).
+[W1220 11:54:48.352934504 CUDACachingAllocator.cpp:643] expandable_segments: memory mapping failed with OOM on device 0 while trying to map 20971520 bytes (free: 6094848, total: 47699722240).
+[W1220 11:55:28.850677265 CUDACachingAllocator.cpp:643] expandable_segments: memory mapping failed with OOM on device 0 while trying to map 20971520 bytes (free: 12386304, total: 47699722240).
+[W1220 11:55:39.547161747 CUDACachingAllocator.cpp:643] expandable_segments: memory mapping failed with OOM on device 0 while trying to map 20971520 bytes (free: 14483456, total: 47699722240).
+[W1220 11:56:24.268142447 CUDACachingAllocator.cpp:643] expandable_segments: memory mapping failed with OOM on device 0 while trying to map 20971520 bytes (free: 12386304, total: 47699722240).
+[W1220 11:58:17.542359353 CUDACachingAllocator.cpp:643] expandable_segments: memory mapping failed with OOM on device 0 while trying to map 20971520 bytes (free: 3997696, total: 47699722240).
+[W1220 12:05:11.873501351 CUDACachingAllocator.cpp:643] expandable_segments: memory mapping failed with OOM on device 0 while trying to map 20971520 bytes (free: 6094848, total: 47699722240).
+[W1220 12:08:27.016723040 CUDACachingAllocator.cpp:643] expandable_segments: memory mapping failed with OOM on device 0 while trying to map 20971520 bytes (free: 3997696, total: 47699722240).
+{"step": 20, "epoch": 1, "loss": 0.30287159187013113, "grad_norm": 0.11257216334342957, "lr": 4.205607476635514e-05, "minutes": 36.15}
+[W1220 12:09:41.902725398 CUDACachingAllocator.cpp:643] expandable_segments: memory mapping failed with OOM on device 0 while trying to map 20971520 bytes (free: 14483456, total: 47699722240).
+[W1220 12:10:14.286064122 CUDACachingAllocator.cpp:643] expandable_segments: memory mapping failed with OOM on device 0 while trying to map 20971520 bytes (free: 12386304, total: 47699722240).
+[W1220 12:11:20.719105107 CUDACachingAllocator.cpp:643] expandable_segments: memory mapping failed with OOM on device 0 while trying to map 20971520 bytes (free: 3997696, total: 47699722240).
+[W1220 12:11:41.743587748 CUDACachingAllocator.cpp:643] expandable_segments: memory mapping failed with OOM on device 0 while trying to map 20971520 bytes (free: 12386304, total: 47699722240).
+[W1220 12:13:02.401825718 CUDACachingAllocator.cpp:643] expandable_segments: memory mapping failed with OOM on device 0 while trying to map 20971520 bytes (free: 3997696, total: 47699722240).
+[W1220 12:13:02.523852045 CUDACachingAllocator.cpp:643] expandable_segments: memory mapping failed with OOM on device 0 while trying to map 20971520 bytes (free: 20774912, total: 47699722240).
+Traceback (most recent call last):
+  File "/workspace/reasoning/finetune_lora.py", line 445, in <module>
+    main()
+  File "/workspace/reasoning/finetune_lora.py", line 441, in main
+    args.fn(args)
+  File "/workspace/reasoning/finetune_lora.py", line 360, in train
+    (loss / tokens).backward()
+  File "/root/train/lib/python3.12/site-packages/torch/_tensor.py", line 647, in backward
+    torch.autograd.backward(
+  File "/root/train/lib/python3.12/site-packages/torch/autograd/__init__.py", line 406, in backward
+    _engine_run_backward(
+  File "/root/train/lib/python3.12/site-packages/torch/autograd/graph.py", line 1113, in _engine_run_backward
+    return Variable._execution_engine.run_backward(  # Calls into the C++ engine to run the backward pass
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+torch.OutOfMemoryError: CUDA out of memory. Tried to allocate 4.23 GiB. GPU 0 has a total capacity of 44.42 GiB of which 3.79 GiB is free. Including non-PyTorch memory, this process has 40.63 GiB memory in use. Of the allocated memory 39.93 GiB is allocated by PyTorch, and 380.46 MiB is reserved by PyTorch but unallocated. expandable_segments is enabled. If instead the process is running out of virtual address space (VSZ), expandable segments may be over-reserving VA (each segment reserves ~9/8 of device memory, times the number of streams); reduce it via PYTORCH_CUDA_ALLOC_CONF expandable_segments_reserve / expandable_segments_reserve_by_class.

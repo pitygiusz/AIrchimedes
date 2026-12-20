@@ -1,0 +1,131 @@
+{
+  "tasks_sha256": "32f631a83f97059d6a83d1de6c9f7451f9eb75ca82ec7d6e999b7136c4e7a878",
+  "raw_sha256": "419d6552418e6ebce9d46099e93a76ab460a1a76eb914d8e2388265a139b7c41",
+  "verdicts": {
+    "unfinished": 29,
+    "wrong or missing value": 6,
+    "pi or coordinates": 4,
+    "ok": 20,
+    "overwrites its result": 2,
+    "leak": 6,
+    "misses a required step": 3
+  },
+  "by_family": {
+    "e_generations": {
+      "samples": 7,
+      "accepted": 0,
+      "yield": 0.0
+    },
+    "e_next_triangle": {
+      "samples": 3,
+      "accepted": 2,
+      "yield": 0.667
+    },
+    "e_sagitta": {
+      "samples": 3,
+      "accepted": 2,
+      "yield": 0.667
+    },
+    "f_apex_line": {
+      "samples": 3,
+      "accepted": 0,
+      "yield": 0.0
+    },
+    "f_check_claim": {
+      "samples": 7,
+      "accepted": 2,
+      "yield": 0.286
+    },
+    "f_compose": {
+      "samples": 7,
+      "accepted": 3,
+      "yield": 0.429
+    },
+    "f_finish": {
+      "samples": 7,
+      "accepted": 3,
+      "yield": 0.429
+    },
+    "f_open_split": {
+      "samples": 6,
+      "accepted": 0,
+      "yield": 0.0
+    },
+    "f_route": {
+      "samples": 6,
+      "accepted": 0,
+      "yield": 0.0
+    },
+    "f_route_letters": {
+      "samples": 6,
+      "accepted": 0,
+      "yield": 0.0
+    },
+    "f_square_law": {
+      "samples": 3,
+      "accepted": 1,
+      "yield": 0.333
+    },
+    "restricted_e_generations": {
+      "samples": 3,
+      "accepted": 0,
+      "yield": 0.0
+    },
+    "restricted_e_next_triangle": {
+      "samples": 3,
+      "accepted": 3,
+      "yield": 1.0
+    },
+    "restricted_f_route": {
+      "samples": 6,
+      "accepted": 4,
+      "yield": 0.667
+    }
+  },
+  "weak_families": [
+    "e_generations",
+    "f_apex_line",
+    "f_open_split",
+    "f_route",
+    "f_route_letters",
+    "restricted_e_generations"
+  ],
+  "max_tokens": null,
+  "scrub": true,
+  "euclid": "answer",
+  "overwrite": true,
+  "structure": true,
+  "rules": 2,
+  "fields": [
+    "id",
+    "prompt",
+    "reasoning",
+    "completion"
+  ],
+  "files": {
+    "train.jsonl": {
+      "records": 20,
+      "sha256": "8a83d5efdbdf023b6e042b3365422c0764e5fb610b5d6b8d684f548e296cc901",
+      "checked": 20,
+      "tasks": 70,
+      "by_source": {
+        "v2": 0,
+        "v3": 0,
+        "v4": 0,
+        "v5": 20
+      }
+    },
+    "validation.jsonl": {
+      "records": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "checked": 0,
+      "tasks": 0,
+      "by_source": {
+        "v2": 0,
+        "v3": 0,
+        "v4": 0,
+        "v5": 0
+      }
+    }
+  }
+}

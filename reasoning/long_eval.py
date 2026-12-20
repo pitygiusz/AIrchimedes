@@ -1,5 +1,6 @@
 #!/usr/bin/env python3
-"""The premises question and the hint ladder with a longer reasoning limit (plan in long.json).
+"""The premises question and the hint ladder with a longer reasoning limit (plan in long.json; round 4:
+--plan long4.json, which adds level L1 and a base control on the ladder, in folders named long4-...).
 Kept apart from the protocol test, whose limits do not change.
 
   show     (any) print every item's question and the limits
@@ -25,6 +26,11 @@ import run_reasoning as rr  # noqa: E402
 
 PLAN = HERE / "long.json"
 RESULTS = HERE / "results-gpu"
+
+
+def set_plan(path):
+    global PLAN
+    PLAN = Path(path) if Path(path).is_absolute() else HERE / Path(path).name
 
 
 def plan():
@@ -59,7 +65,7 @@ def kind(revision):
 
 def show(args):
     p, digest = plan()
-    print(f"long.json {digest[:12]}: limits {p['limits']}, context {p['context']}")
+    print(f"{PLAN.name} {digest[:12]}: limits {p['limits']}, context {p['context']}")
     for name, q in questions().items():
         print(f"===== {name} ({p['items'][name]['samples']} samples)\n{q}\n")
 
@@ -76,7 +82,7 @@ def run(args, make_runner=None, describe=None):
     which = kind(runner.revision)
     if which is None:
         sys.exit(f"Revision {runner.revision} is neither a pinned model in long.json nor fine-tuned from one.")
-    out = args.results / f"long-{args.model.split('/')[-1]}-seed{args.seed}"
+    out = args.results / f"{p.get('prefix', 'long')}-{args.model.split('/')[-1]}-seed{args.seed}"
     lim = p["limits"]
     settings = {"model": args.model, "revision": runner.revision, "plan": which, "long_sha256": digest,
                 "protocol_sha256": proto_digest, "seed": args.seed, "limits": lim, "context": p["context"],
@@ -185,7 +191,9 @@ def main():
         q.add_argument("--runs", nargs="+", required=True, help="e.g. long-Qwen3-14B-seed1")
         q.add_argument("--grading", required=True, help="folder of the grading sheet inside --results")
         q.set_defaults(fn=fn)
+    p.add_argument("--plan", type=Path, default=PLAN, help="frozen plan file (round 4: long4.json)")
     args = p.parse_args()
+    set_plan(args.plan)
     args.fn(args)
 
 

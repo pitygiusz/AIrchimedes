@@ -1,0 +1,64 @@
+{
+  "parts": [
+    {
+      "folder": "reasoning/finetune/traces/round4/v5/data",
+      "data_sha256": "4457d637315fbf8d14a93582b9fba87031914d4c024c3c784796bf44ea72de7f",
+      "train_taken": "all",
+      "seed": 42,
+      "tasks_sha256": "32e836e527708a8083abd5a294628719e66134f9af5467e19dfb66f259a29b2e",
+      "raw_sha256": "03c9a75a7cf59bd233ae7598a2db5f0dc5b6408db6cbb75baaa1728524ee6e25",
+      "rules": 2,
+      "scrub": true,
+      "euclid": "answer",
+      "overwrite": true,
+      "structure": true
+    },
+    {
+      "folder": "reasoning/finetune/traces/round3b",
+      "data_sha256": "43286a739f390360bf4f2d2e8d3c78906dc2d5263b274604765f4304f826cdbe",
+      "train_taken": 500,
+      "seed": 42,
+      "tasks_sha256": null,
+      "raw_sha256": null,
+      "rules": null,
+      "scrub": null,
+      "euclid": null,
+      "overwrite": null,
+      "structure": null
+    }
+  ],
+  "fields": [
+    "id",
+    "prompt",
+    "reasoning",
+    "completion"
+  ],
+  "files": {
+    "train.jsonl": {
+      "records": 865,
+      "sha256": "53b56335b4e2078a5d5d50a6ba1b0be97bac3564876c487f9579c07fcf9ff3d9"
+    },
+    "validation.jsonl": {
+      "records": 164,
+      "sha256": "b811e3982703a706777ac5d095ca0491deddbab3d72a01799093276e06ed3f56"
+    }
+  },
+  "upsample": {
+    "families": [
+      "f_route",
+      "f_route_letters",
+      "f_apex_line"
+    ],
+    "factor": 3,
+    "ids": [
+      "v5-train-f_apex_line-11238441",
+      "v5-train-f_apex_line-5df43781",
+      "v5-train-f_route-6d47a3c4",
+      "v5-train-f_route-ed8977aa",
+      "v5-train-f_route_letters-64a61977",
+      "v5-train-f_route_letters-e423d0ee"
+    ],
+    "added": 12,
+    "why": "few accepted traces in these families; user chose x3 on 2026-12-20"
+  }
+}

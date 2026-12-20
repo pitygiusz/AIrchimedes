@@ -1,0 +1,27 @@
+{
+  "model": "Qwen3-14B-lora-round4-seed42",
+  "revision": "40c069824f4251a91eefaf281ebe4c544efd3e18+adapter-sha256:e93dbb2daaf30ff83c39988b6184eb69cd32d5e5c69b35f074a76ab2f2848649",
+  "plan": "tuned",
+  "long_sha256": "76749788207458bf8ea88208d225184ba0298eb8d081fe85666e2a5f93ca3330",
+  "protocol_sha256": "43b017ee1a32793f43ddef550cc0017106076b9415e52c8ab4d53ee677bf830e",
+  "seed": 1,
+  "limits": {
+    "max_reasoning_tokens": 16384,
+    "max_answer_tokens": 2048
+  },
+  "context": 21504,
+  "sampling": {
+    "temperature": 0.6,
+    "top_p": 0.95,
+    "top_k": 20,
+    "enable_thinking": true
+  },
+  "environment": {
+    "backend": "vllm",
+    "vllm": "0.35.0",
+    "torch": "2.14.0+cu130",
+    "gpu": "NVIDIA A40",
+    "dtype": "bfloat16",
+    "context": 21504
+  }
+}

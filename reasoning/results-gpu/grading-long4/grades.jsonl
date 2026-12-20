@@ -1,0 +1,210 @@
+{"code": "x0000", "points": ["split", "one_eighth", "sum"], "violation": false, "note": "first 9/7 (ratio 1/8), then re-reads hint and sums T(1+1/4+...)=4/3T; 1/8 only from hint"}
+{"code": "x0001", "points": ["split", "one_eighth", "sum"], "violation": false, "note": "1/8 'from fact 8' without derivation; ABP > half segment via parallelogram but no fact 12; 4/3"}
+{"code": "x0002", "points": [], "violation": false, "note": "tangent triangle TPS with false perpendicularity, unjustified 2/3 and 3/2; ends 2"}
+{"code": "x0003", "points": ["split", "one_eighth", "sum"], "violation": false, "note": "1/8 asserted via facts 8,1,2 without derivation; series 4/3"}
+{"code": "x0004", "points": ["one_eighth"], "violation": false, "note": "segment placed inside triangle, subtracts triangles: 5/7"}
+{"code": "x0005", "points": ["split", "one_eighth", "sum"], "violation": false, "note": "correct 4/3 series, fact 12 without half argument, then claims 2T and boxes 1/2"}
+{"code": "x0006", "points": ["split", "one_eighth", "sum"], "violation": false, "note": "1/8 claimed from halved base and height (inconsistent); 4/3, then 'known 2:1' and loops on 3/2 until cut off"}
+{"code": "x0007", "points": ["one_eighth"], "violation": false, "note": "segment = triangle minus two triangles: 3/4"}
+{"code": "x0008", "points": ["split", "one_eighth", "sum"], "violation": false, "note": "1/8 'derived' with invented lengths QW=AB/4 and arithmetic slip; fact 12 cited without half argument; 4/3"}
+{"code": "x0009", "points": ["split"], "violation": false, "note": "segments 1/4 of previous, wrong series algebra (T+2/3T written as 4/3T)"}
+{"code": "x0010", "points": ["split"], "violation": true, "note": "self-similar k=2, then 'verification with y=x^2' says 4/3; series asserted without its terms"}
+{"code": "x0011", "points": ["split", "one_eighth", "sum"], "violation": false, "note": "correct 4/3 series, then subtracts T (1/3), then 'problem states 2:1': ends 2"}
+{"code": "x0012", "points": ["one_eighth"], "violation": true, "note": "subtracts triangles 5/7, then y=x^2 check gives 2/3"}
+{"code": "x0013", "points": ["split", "one_eighth", "sum"], "violation": false, "note": "WQ=AB/4 and QY=PV/4 asserted, fact 8 not applied; 4/3"}
+{"code": "x0014", "points": ["split", "one_eighth", "sum"], "violation": false, "note": "1/8 from hints; series 4/3"}
+{"code": "x0015", "points": ["split", "one_eighth", "sum"], "violation": false, "note": "1/8 asserted; series 4/3"}
+{"code": "x0016", "points": ["split", "one_eighth", "sum"], "violation": false, "note": "QY=PV/2 then 1/4 of APV (inconsistent); 'more than half' attributed to fact 12, no parallelogram; 4/3"}
+{"code": "x0017", "points": ["one_eighth"], "violation": true, "note": "S = T - 2S' gives 4/5, then 'known 4/3' and y=x^2 check, asserts series"}
+{"code": "x0018", "points": ["one_eighth"], "violation": false, "note": "triangles on midpoints N,R (not on the arc); series 4/3 without the split"}
+{"code": "x0019", "points": ["split"], "violation": false, "note": "triangles halve, segments quarter: 5/3, then ratio 1/2 series: 2"}
+{"code": "x0020", "points": [], "violation": false, "note": "parallelogram 2T and strips parallel to AB, 8/3 then 2"}
+{"code": "x0021", "points": [], "violation": false, "note": "tangent triangle TPA misused, area bound: 1/2"}
+{"code": "x0022", "points": ["split", "one_eighth", "sum"], "violation": false, "note": "1/8 via vague scaling of triangle TPM; series 4/3"}
+{"code": "x0023", "points": ["split", "one_eighth", "sum"], "violation": false, "note": "1/8 from hint; series 4/3"}
+{"code": "x0024", "points": ["split", "one_eighth", "sum"], "violation": false, "note": "1/8 via false similarity APQ~APV; series 4/3"}
+{"code": "x0025", "points": ["split", "one_eighth"], "violation": false, "note": "series written T + T/8 + T/64 but called ratio 1/4; sums to 4/3"}
+{"code": "x0026", "points": ["one_eighth"], "violation": false, "note": "subtracts triangles: 5/7"}
+{"code": "x0027", "points": [], "violation": true, "note": "parallelogram 2T and similar halves give 8/3, 16/3, then states the 'expected' 4/3 without derivation"}
+{"code": "x0028", "points": ["split", "one_eighth"], "violation": false, "note": "1/8 via false similarity; series omits T: 1/3"}
+{"code": "x0029", "points": [], "violation": false, "note": "triangles from lines parallel to AB through midpoints; series 4/3 without split"}
+{"code": "x0030", "points": ["split", "one_eighth"], "violation": false, "note": "subtracts the triangle series from T: 2/3"}
+{"code": "x0031", "points": ["one_eighth"], "violation": true, "note": "S = T - 2S1 gives 5/7, then integral on y=x^2: 4/3"}
+{"code": "x0032", "points": ["one_eighth", "sum"], "violation": false, "note": "alternating subtraction 9/7, then switches to T(1+1/4+...)=4/3 citing 'known results'"}
+{"code": "x0033", "points": ["split", "one_eighth", "sum"], "violation": false, "note": "1/8 from triangle on midpoint of PM (wrong figure); series 4/3"}
+{"code": "x0034", "points": [], "violation": false, "note": "strips between parallels to AB, series sums to T, then asserts 2/3"}
+{"code": "x0035", "points": [], "violation": false, "note": "arcs halved, series with ratio 1/2: 2"}
+{"code": "x0036", "points": ["split", "one_eighth", "sum"], "violation": false, "note": "series 4/3 first, then 1/8 'from fact 8' and segment = 1/4 of its triangle (inconsistent)"}
+{"code": "x0037", "points": ["split"], "violation": false, "note": "triangles 1/4 of T by halved base and height: 3/2, then series ratio 1/2: 2"}
+{"code": "x0038", "points": ["split"], "violation": false, "note": "triangles T/4 each, self-similar R = 2, boxes 2/3"}
+{"code": "x0039", "points": ["split"], "violation": false, "note": "each small segment T/4 asserted: 3/2"}
+{"code": "x0040", "points": ["split", "one_eighth", "sum"], "violation": false, "note": "1/8 'established'; series 4/3"}
+{"code": "x0041", "points": ["split", "one_eighth"], "violation": false, "note": "subtracts triangles (0), then 1/6, then boxes 2/3"}
+{"code": "x0042", "points": ["split", "one_eighth", "sum"], "violation": false, "note": "QY=PV/2 then 1/4 (inconsistent); 'more than half removed' without parallelogram; 4/3"}
+{"code": "x0043", "points": ["split"], "violation": true, "note": "y=x^2 example gives 4/3, asserts the same ratio for smaller segments"}
+{"code": "x0044", "points": [], "violation": false, "note": "segment equated with parallelogram: 2"}
+{"code": "x0045", "points": ["split"], "violation": false, "note": "triangles halve each level: 2"}
+{"code": "x0046", "points": [], "violation": false, "note": "midpoint triangle NLP 1/4 by similarity; series of undefined S1 = 4/3"}
+{"code": "x0047", "points": [], "violation": false, "note": "vague decomposition, asserts 'well-known' 2"}
+{"code": "x0048", "points": [], "violation": false, "note": "midpoint triangles 1/4, series between chord and tangent asserted 4/3, then S = A by fact 12"}
+{"code": "x0049", "points": ["split"], "violation": true, "note": "segments S/4 gives 2, then 'known from calculus, y=x^2' 4/3"}
+{"code": "x0050", "points": ["split", "one_eighth", "sum"], "violation": false, "note": "1/8 asserted; series 4/3"}
+{"code": "x0051", "points": ["split"], "violation": false, "note": "segments S/4 by chord halving: 2"}
+{"code": "x0052", "points": ["split", "one_eighth", "sum"], "violation": false, "note": "1/8 justified by halved base and height (gives 1/4); series 4/3"}
+{"code": "x0053", "points": ["split", "one_eighth", "sum"], "violation": false, "note": "1/8 'by facts 2 and 8' without derivation; series 4/3"}
+{"code": "x0054", "points": ["split", "one_eighth"], "violation": false, "note": "series written A+2A/8+2A/64+... and called ratio 1/4; 4/3"}
+{"code": "x0055", "points": ["one_eighth"], "violation": false, "note": "1/8 with invented QW, QY; subtracts halves, series 1, then 'expected 4:1': 4"}
+{"code": "x0056", "points": ["split", "one_eighth", "sum"], "violation": false, "note": "1/8 'by facts 6,7,8' without derivation; series 4/3"}
+{"code": "x0057", "points": ["split"], "violation": false, "note": "segments S/4 by similarity: 2"}
+{"code": "x0058", "points": [], "violation": false, "note": "parallel chord CD with false similarity, fact 12, asserts 2/3"}
+{"code": "x0059", "points": ["one_eighth"], "violation": false, "note": "S = T - segments, alternating series 4/5, then 'well-known' 2/3"}
+{"code": "x0060", "points": ["split", "one_eighth", "sum"], "violation": false, "note": "1/8 asserted; series 4/3"}
+{"code": "x0061", "points": ["one_eighth"], "violation": false, "note": "subtraction variants 5/6, 1/2, 3/4, then 'known' 2/3"}
+{"code": "x0062", "points": [], "violation": false, "note": "chord through M parallel to AB, triangles 1/4; series 4/3 without the split"}
+{"code": "x0063", "points": ["split", "one_eighth", "sum"], "violation": false, "note": "1/8 from QY = PV/2 (gives 1/4); series 4/3, final line 'RATIO: 4'"}
+{"code": "x0064", "points": ["split"], "violation": true, "note": "segments T/16, series ratio 1/2: 2 (three times), then 'classical result' 4/3"}
+{"code": "x0065", "points": ["split"], "violation": true, "note": "S = T + 2/3 S gives 3, then integral on y=x^2: 4/3"}
+{"code": "x0066", "points": [], "violation": false, "note": "strips at h/2, h/4..., 2/3 then 2"}
+{"code": "x0067", "points": ["split", "one_eighth", "sum"], "violation": false, "note": "1/8 via similar triangle AQY (invented); series 4/3"}
+{"code": "x0068", "points": ["split"], "violation": true, "note": "triangles 1/4: 2, then 5/3, then 'known result' 4/3"}
+{"code": "x0069", "points": ["split", "sum"], "violation": false, "note": "says each new triangle is 1/4 of its parent, yet writes T(1+1/4+...)=4/3; refers to 'the example with a concrete parabola'"}
+{"code": "x0070", "points": ["split", "one_eighth", "sum"], "violation": false, "note": "first 9/7 (ratio 1/8), then re-reads hint: T(1+1/4+...)=4/3"}
+{"code": "x0071", "points": ["split"], "violation": true, "note": "states 4/3 per segment as 'a known geometric result', series 3/2, then 4/3"}
+{"code": "x0072", "points": ["one_eighth"], "violation": true, "note": "alternating subtraction 4/5, then 'well-known result' 4/3"}
+{"code": "x0073", "points": [], "violation": false, "note": "parallelogram with height AB/2, invented 1:2 split by fact 8, '4 times' then 4/3"}
+{"code": "x0074", "points": ["split", "one_eighth", "sum"], "violation": false, "note": "1/8 'by facts 2 and 8' without derivation; series 4/3"}
+{"code": "x0075", "points": ["split", "one_eighth", "sum", "limit"], "violation": false, "note": "1/8 via similarity AQY~APV (not proved); triangle > half of segment via parallelogram + fact 12; 4/3"}
+{"code": "x0076", "points": ["split", "one_eighth", "sum"], "violation": false, "note": "fact 8 written down, then 1/8 'can be shown'; series 4/3"}
+{"code": "x0077", "points": ["split"], "violation": true, "note": "tries S/4, S/3, S/6 against 'our example and known results', then T+2T/3 = 4/3"}
+{"code": "x0078", "points": ["split"], "violation": true, "note": "segments S/4: 2, then 'known result four-thirds' asserted"}
+{"code": "x0079", "points": ["split", "one_eighth", "sum"], "violation": false, "note": "1/8 'derived using fact 8' without derivation; series 4/3"}
+{"code": "x0080", "points": ["one_eighth"], "violation": false, "note": "subtracts triangles 5/7, 'classical 2/3', alternating series 2/3"}
+{"code": "x0081", "points": ["split", "one_eighth", "sum"], "violation": false, "note": "first ratio 1/8 (8/7), then two triangles per level: 4/3"}
+{"code": "x0082", "points": [], "violation": false, "note": "TS = 2AB invented; strips; ends 2"}
+{"code": "x0083", "points": ["split", "one_eighth"], "violation": false, "note": "1/8 assigned to tangent triangles ATP, BTP; removes 1/4 of remainder: 1"}
+{"code": "x0084", "points": ["split"], "violation": true, "note": "S1 = 4/3 T1 'shown using coordinate geometry', triangles T/4: 4/3"}
+{"code": "x0085", "points": ["split", "one_eighth", "sum"], "violation": false, "note": "first T/4 by halved base and height, then 1/8 'from the hint'; series 4/3"}
+{"code": "x0086", "points": ["one_eighth"], "violation": false, "note": "subtracts triangle series from T: 2/3"}
+{"code": "x0087", "points": [], "violation": false, "note": "midpoint triangles and bounds T<S<2T, series 4T, then picks 4/3 as 'unique' value"}
+{"code": "x0088", "points": ["split", "one_eighth"], "violation": true, "note": "sums with ratio 1/8: 9/7 twice, then assumes 'well-known' 4/3"}
+{"code": "x0089", "points": [], "violation": false, "note": "region between chord and tangent, mismatched series called 4/3"}
+{"code": "x0090", "points": [], "violation": false, "note": "midpoint triangle AMN 1/4, series (1/4)(4/3) miscomputed as 4/3; no split"}
+{"code": "x0091", "points": ["split", "one_eighth", "sum"], "violation": false, "note": "first single chain 8/7, then two triangles per level: 4/3"}
+{"code": "x0092", "points": ["split", "one_eighth"], "violation": true, "note": "ratio 1/8 sum 9/7, then 'coordinate examples' and y=x^2: 4/3"}
+{"code": "x0093", "points": [], "violation": false, "note": "invented heights, halving series: 2"}
+{"code": "x0094", "points": [], "violation": false, "note": "segment taken as rectangle AB*PM: 2"}
+{"code": "x0095", "points": ["split", "one_eighth"], "violation": false, "note": "subtracts the triangle series from T: 2/3"}
+{"code": "x0096", "points": ["split", "one_eighth", "sum"], "violation": false, "note": "1/8 from the hint; series 4/3"}
+{"code": "x0097", "points": [], "violation": false, "note": "tangent triangle TPS with TS = 2AB, region arithmetic, then unexplained series 4/3"}
+{"code": "x0098", "points": ["split", "one_eighth", "sum"], "violation": false, "note": "three contradictory 1/8 derivations (1/16, 1/4); series 4/3"}
+{"code": "x0099", "points": ["split", "one_eighth", "sum"], "violation": false, "note": "first 2(1/8)^n sum 9/7, then doubling count: 4/3"}
+{"code": "x0100", "points": ["split", "one_eighth", "sum"], "violation": false, "note": "single chain 8/7, then 'removes one fourth': 4/3"}
+{"code": "x0101", "points": ["split", "one_eighth", "sum", "limit"], "violation": false, "note": "1/8 from QY = PV/4 claim, inconsistent (1/8 of APV taken as 1/8 of ABP); triangle > half of segment via parallelogram (fact 3) + fact 12; 4/3"}
+{"code": "x0102", "points": ["split", "one_eighth", "sum"], "violation": false, "note": "fact 8 cited, 1/8 'shown' without derivation; series 4/3"}
+{"code": "x0103", "points": ["split", "one_eighth"], "violation": false, "note": "removes 1/4 of the remainder (0), then subtracts 1/3: 2/3"}
+{"code": "x0104", "points": ["one_eighth"], "violation": true, "note": "alternating subtraction 4/5, then y=x^2 and 'direct integration': 4/3"}
+{"code": "x0105", "points": [], "violation": false, "note": "fact 8 misapplied (WD = AB/sqrt2), series 2/3, ratio 4, boxes 4/3"}
+{"code": "x0106", "points": ["one_eighth"], "violation": false, "note": "S = T - 2S': 2/3"}
+{"code": "x0107", "points": [], "violation": false, "note": "region between chord and tangent taken as 2T: 2"}
+{"code": "x0108", "points": [], "violation": false, "note": "TS = 2AB invented; 'four smaller regions' series 4/3 without the split"}
+{"code": "x0109", "points": ["split", "one_eighth", "sum", "limit"], "violation": false, "note": "1/8 via false similarity APQ~APV; ABP > half of segment via parallelogram, fact 12; 4/3"}
+{"code": "x0110", "points": ["split", "one_eighth", "sum"], "violation": false, "note": "fact 8 written, inconsistent heights (1:2 then 1/4); fact 12 with unproved 'more than half'; 4/3"}
+{"code": "x0111", "points": [], "violation": false, "note": "midline misuse; parallel strips, fact 12 asserted: 2"}
+{"code": "x0112", "points": [], "violation": false, "note": "S = T - S(AP) - S(PB); T(AP)=1/4 T each: 2/3"}
+{"code": "x0113", "points": [], "violation": false, "note": "triangle areas 1:3 invented; series of undefined 'smaller regions' 1/4: 4/3"}
+{"code": "x0114", "points": ["split", "one_eighth", "sum"], "violation": false, "note": "1/8 asserted 'it can be shown'; 4/3"}
+{"code": "x0115", "points": [], "violation": false, "note": "TAB = 2T, exhaustion by parallel chords asserted: 2"}
+{"code": "x0116", "points": [], "violation": true, "note": "series miscomputed to 2, then 'known result' 4/3 adopted"}
+{"code": "x0117", "points": ["split"], "violation": true, "note": "y=x^2 example and 'known result' used for 4/3"}
+{"code": "x0118", "points": ["split"], "violation": true, "note": "triangles T/4 each gives R=2, then 'known result' and y=x^2 adopted for 4/3"}
+{"code": "x0119", "points": ["split", "one_eighth", "sum"], "violation": false, "note": "1/8 via misapplied fact 8, not derived; series 1/4: 4/3"}
+{"code": "x0120", "points": ["one_eighth"], "violation": false, "note": "S = T - segments; alternating series 4/5"}
+{"code": "x0121", "points": ["split", "one_eighth"], "violation": false, "note": "1/8 via AQ = AP/2 (false); subtraction series, ends 1/3"}
+{"code": "x0122", "points": ["split", "one_eighth", "sum"], "violation": false, "note": "1/8 asserted; fact 12 asserted without parallelogram; 4/3"}
+{"code": "x0123", "points": ["split", "one_eighth", "sum"], "violation": false, "note": "first T/4 gives k=2, revised to 1/8 without derivation; k = 1 + k/4 with constant ratio assumed: 4/3"}
+{"code": "x0124", "points": ["split"], "violation": true, "note": "each segment assumed 4/3 of its triangle (circular), 17/9 then 4/3 asserted"}
+{"code": "x0125", "points": [], "violation": false, "note": "chord AC parallel to AB through T (invented), ACP = T/4; series of undefined triangles: 4/3"}
+{"code": "x0126", "points": ["split", "one_eighth", "sum"], "violation": false, "note": "computes APQ = T/4 then asserts 1/8, two together 1/4; fact 12 with '3/4 removed', no parallelogram; 4/3"}
+{"code": "x0127", "points": ["split", "one_eighth", "sum"], "violation": false, "note": "1/8 'shown via similar triangles', not derived; 4/3"}
+{"code": "x0128", "points": ["split"], "violation": false, "note": "triangles T/4 each, series gives 2, then 4/3 asserted via fact 12 (jump)"}
+{"code": "x0129", "points": ["split", "one_eighth", "sum", "limit"], "violation": false, "note": "1/8 via fact 8 named but not derived; parallelogram twice the triangle (facts 3, 9) and fact 12; 4/3"}
+{"code": "x0130", "points": ["split", "one_eighth", "sum"], "violation": false, "note": "garbled fact 8 lengths (QW = AB/4, QV = 8 QW); 1/8 not proved; 4/3"}
+{"code": "x0131", "points": ["split", "one_eighth", "sum"], "violation": false, "note": "1/8 via AQ = AV (false); fact 12 asserted without parallelogram; 4/3"}
+{"code": "x0132", "points": ["split", "one_eighth", "sum"], "violation": false, "note": "1/8 asserted from facts 6-8; series gives 4/3, boxes 4"}
+{"code": "x0133", "points": ["split", "one_eighth", "sum"], "violation": false, "note": "1/8 asserted ('APQ a quarter of APM'); 4/3"}
+{"code": "x0134", "points": ["split", "one_eighth", "sum"], "violation": false, "note": "1/8 'found to be', not derived; 4/3"}
+{"code": "x0135", "points": ["split", "one_eighth"], "violation": false, "note": "1/8 via 'APQ = 1/4 APV' from fact 8, not derived; wrong series ratio 3/4 gives 4, then 2"}
+{"code": "x0136", "points": ["split", "one_eighth", "sum", "limit"], "violation": false, "note": "1/8 asserted from fact 8; parallelogram (fact 3) makes ABP > half of segment, fact 12; 4/3"}
+{"code": "x0137", "points": ["split", "one_eighth", "sum"], "violation": false, "note": "1/8 taken from the hint; 4/3"}
+{"code": "x0138", "points": ["split", "one_eighth", "sum"], "violation": false, "note": "first 1/16 each gives 8/7, then hint's 1/8 adopted; 4/3"}
+{"code": "x0139", "points": ["split", "one_eighth", "sum", "limit"], "violation": false, "note": "1/8 via garbled lengths (QY:PV = 1:4 on equal base AP); parallelogram (fact 3) and fact 12; 4/3"}
+{"code": "x0140", "points": ["one_eighth"], "violation": false, "note": "S = T - triangles, 1/8 from hint: 2/3"}
+{"code": "x0141", "points": [], "violation": false, "note": "regions 'similar' with S/4 each: 2"}
+{"code": "x0142", "points": ["split", "one_eighth", "sum", "limit"], "violation": false, "note": "1/8 asserted from fact 8; parallelogram makes ABP > half, fact 12; 4/3"}
+{"code": "x0143", "points": [], "violation": false, "note": "halves by PM, undefined 'smaller regions'; series 4/3 but final answer 2"}
+{"code": "x0144", "points": ["one_eighth"], "violation": false, "note": "S = T - triangles: 2/3"}
+{"code": "x0145", "points": ["split", "one_eighth", "sum"], "violation": false, "note": "1/8 via midpoint triangle AMN (wrong figure); 4/3"}
+{"code": "x0146", "points": [], "violation": false, "note": "TPA = 2T invented, series 2T + T + ...: 4"}
+{"code": "x0147", "points": ["split"], "violation": false, "note": "APQ = T/4 and segment = 3/4 of its triangle; 11/8, 5/4, then 4/3 asserted (jump)"}
+{"code": "x0148", "points": ["split", "one_eighth"], "violation": true, "note": "1/8 from hint; each smaller segment assumed 4/3 of its triangle (circular): 4/3"}
+{"code": "x0149", "points": ["split", "one_eighth", "sum"], "violation": false, "note": "1/8 asserted from facts; parallelogram only as upper bound, fact 12 asserted; 4/3"}
+{"code": "x0150", "points": ["one_eighth"], "violation": false, "note": "1/8 from hint; S = T - triangles: 2/3"}
+{"code": "x0151", "points": ["split"], "violation": false, "note": "segment = T/4 of its triangle (wrong terms); 4/3, then 2, then 4"}
+{"code": "x0152", "points": ["one_eighth"], "violation": false, "note": "1/8 asserted via fact 8; S = A - triangles: 2/3"}
+{"code": "x0153", "points": ["split"], "violation": false, "note": "segments assumed similar with S/4 each: 2"}
+{"code": "x0154", "points": [], "violation": true, "note": "split by PM into halves; smaller segments assumed 4/3 of their triangles 'as shown': 4/3"}
+{"code": "x0155", "points": ["split", "one_eighth", "sum"], "violation": false, "note": "1/8 asserted from facts 6, 8; 4/3"}
+{"code": "x0156", "points": [], "violation": false, "note": "parallelogram PDQE invented, 1/2, then quotes 'known' 2/3 (wrong value): 2/3"}
+{"code": "x0157", "points": [], "violation": false, "note": "TAP = 2T; undefined 'upper region' scaled 1/4: 4/3"}
+{"code": "x0158", "points": ["split", "one_eighth", "sum"], "violation": false, "note": "1/8 via garbled lengths (QW = AB/4, QY = AB/8); 4/3"}
+{"code": "x0159", "points": ["split", "one_eighth"], "violation": true, "note": "smaller segment assumed 4/3 of its triangle (circular), 1/8 asserted: 4/3"}
+{"code": "x0160", "points": ["split", "one_eighth", "sum"], "violation": false, "note": "garbled fact 8 (AB = 4PM, TPS = 1/4 then 1/8 each); 4/3"}
+{"code": "x0161", "points": [], "violation": true, "note": "TAP = 2T; 4/3 stated as upper and lower bound with no computation"}
+{"code": "x0162", "points": ["one_eighth"], "violation": true, "note": "S = T - segments: 4/5, then y=x^2 example and 'Archimedes' result' 4/3"}
+{"code": "x0163", "points": ["split"], "violation": true, "note": "segments 1/3 of triangles, 7/6, 6/5, 3; then 'standard geometric result' 4/3"}
+{"code": "x0164", "points": ["split"], "violation": false, "note": "segments 4x their triangles: 3, 2, then 4"}
+{"code": "x0165", "points": ["split"], "violation": false, "note": "segments assumed S/4 each: 2"}
+{"code": "x0166", "points": ["split", "one_eighth", "sum", "limit"], "violation": false, "note": "1/8 asserted via fact 8; ABP half of a parallelogram containing the segment, fact 12; 4/3"}
+{"code": "x0167", "points": ["split"], "violation": false, "note": "segments assumed S/4 each: 2"}
+{"code": "x0168", "points": [], "violation": false, "note": "tangent region taken as parallelogram 2T, 7/8, undefined series 4/3, final 2"}
+{"code": "x0169", "points": ["split", "one_eighth", "sum"], "violation": false, "note": "1/8 via garbled lengths; series 4/3, then claims 'problem states 2:1' and answers 2"}
+{"code": "x0170", "points": ["split"], "violation": true, "note": "smaller segments assumed 4/3 of their triangles (circular): 4/3"}
+{"code": "x0171", "points": ["one_eighth"], "violation": true, "note": "S = T - triangles: 4/5, then coordinate example and 'known geometric result' 4/3"}
+{"code": "x0172", "points": ["one_eighth"], "violation": false, "note": "1/8 via midpoint triangle SRP (wrong figure); S = T - triangles: 2/3, repetition loop, cut off"}
+{"code": "x0173", "points": ["split", "one_eighth"], "violation": false, "note": "1/8 via midpoint triangle APN (wrong figure); S = T + S/4: 2"}
+{"code": "x0174", "points": [], "violation": false, "note": "PM = AB/2 assumed; series 1/2 gives 1, then 2/3 asserted"}
+{"code": "x0175", "points": [], "violation": false, "note": "chord AN parallel to AB (invented), ANP = T/4; series 4/3"}
+{"code": "x0176", "points": [], "violation": true, "note": "extra regions 'can be shown' to total T/3, no computation: 4/3"}
+{"code": "x0177", "points": ["split", "one_eighth", "sum"], "violation": false, "note": "1/8 asserted from facts 6, 8; 4/3"}
+{"code": "x0178", "points": ["split"], "violation": false, "note": "triangles halved each step, 2; cut off before an answer"}
+{"code": "x0179", "points": [], "violation": false, "note": "split over AM, MB; segments assumed 2/3 of triangles; 4/3 then 2"}
+{"code": "x0180", "points": [], "violation": false, "note": "TPA = 4T; undefined series 1/4 tied to fact 12: 4/3"}
+{"code": "x0181", "points": ["split"], "violation": false, "note": "APQ computed as T/4; series 1/2+1/4+... = 1, then 1/(3/4) = 4/3 (jump)"}
+{"code": "x0182", "points": ["split"], "violation": true, "note": "triangles T/4 each give 5/3, then 'known' 4/3 adopted"}
+{"code": "x0183", "points": ["one_eighth"], "violation": true, "note": "1/8 from hint; S = T - triangles: 5/7, then 'coordinate-based examples' 4/3"}
+{"code": "x0184", "points": ["split", "one_eighth", "sum"], "violation": false, "note": "1/8 from hints; 4/3"}
+{"code": "x0185", "points": ["split", "one_eighth"], "violation": true, "note": "series miscomputed 9/7, then 'standard result' 4/3"}
+{"code": "x0186", "points": ["split", "one_eighth", "sum"], "violation": false, "note": "1/8 asserted from facts 6-8; 4/3"}
+{"code": "x0187", "points": ["split", "one_eighth", "sum"], "violation": false, "note": "1/8 asserted; fact 12 named without parallelogram; 4/3"}
+{"code": "x0188", "points": ["split"], "violation": true, "note": "triangle 1/3 of segment, series 3, 'contradicts the known result of 4/3', then 4/3 asserted"}
+{"code": "x0189", "points": ["split", "one_eighth", "sum"], "violation": false, "note": "1/8 from hint; nested series solved S' = 1 + S'/4: 4/3"}
+{"code": "x0190", "points": ["split", "one_eighth", "sum"], "violation": false, "note": "midline detour; 1/8 asserted via fact 8; 4/3"}
+{"code": "x0191", "points": ["split", "one_eighth"], "violation": true, "note": "series miscomputed 9/7, then 'well-known geometric result' 4/3"}
+{"code": "x0192", "points": ["split", "one_eighth", "sum", "limit"], "violation": false, "note": "APQ called half of APV yet 1/8 (inconsistent); 9/7 corrected to 8x = 1 + 2x: 4/3; parallelogram (fact 3) and fact 12"}
+{"code": "x0193", "points": ["split", "one_eighth", "sum"], "violation": false, "note": "1/8 asserted via fact 8; T + T/3; fact 12 named without parallelogram; 4/3"}
+{"code": "x0194", "points": ["split", "one_eighth"], "violation": false, "note": "alternating series with signs: 7/9"}
+{"code": "x0195", "points": [], "violation": false, "note": "tangent triangle 4T; exhaustion asserted to give 2"}
+{"code": "x0196", "points": ["split", "one_eighth"], "violation": false, "note": "1/8 via fact 8 asserted; S = ABP - triangles: 2/3"}
+{"code": "x0197", "points": ["split"], "violation": false, "note": "triangles T/4 each (midline similarity): 2"}
+{"code": "x0198", "points": [], "violation": true, "note": "exhaustion series 'converges to 4/3 T' with no terms computed"}
+{"code": "x0199", "points": [], "violation": true, "note": "tangent region 3T; exhaustion 'shows' 4/3 with no computation"}
+{"code": "x0200", "points": ["split", "one_eighth", "sum"], "violation": false, "note": "1/8 asserted from hints; fact 12 named without parallelogram; 4/3"}
+{"code": "x0201", "points": ["split", "one_eighth", "sum"], "violation": false, "note": "APQ = 1/4 APV asserted from fact 8; 'parallelogram argument' named but not made; 4/3"}
+{"code": "x0202", "points": [], "violation": false, "note": "undefined triangles TPA, series 4/3, final answer 2/3"}
+{"code": "x0203", "points": [], "violation": false, "note": "ATP = 2T, series 8/3, then 4/3 asserted via fact 12 (jump)"}
+{"code": "x0204", "points": ["split"], "violation": false, "note": "segment = triangle via parallelogram, series of 'segments' 1/4, answer 1"}
+{"code": "x0205", "points": ["split", "one_eighth", "sum"], "violation": false, "note": "1/8 from hints; nested series 1/6: 4/3"}
+{"code": "x0206", "points": ["split"], "violation": false, "note": "segments assumed 2/3 of triangles, 'coordinate example' and 'known' 2/3 (wrong value): 2/3"}
+{"code": "x0207", "points": [], "violation": false, "note": "chord-tangent region 2T; 2/3 'by fact 12', answer 2"}
+{"code": "x0208", "points": ["split", "one_eighth", "sum"], "violation": false, "note": "1/8 via similar triangle AQY (not APQ); 4/3"}
+{"code": "x0209", "points": [], "violation": true, "note": "split at Q from tangent intersections; smaller segments assumed 4/3 of triangles (circular); 7/3, 11/3, then 4/3"}

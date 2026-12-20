@@ -237,11 +237,41 @@ def batch_loss(model, batch, pad, device):
     """Summed target-token loss and the number of target tokens."""
     import torch
     ids, mask, labels = (t.to(device) for t in collate(batch, pad))
-    logits = model(input_ids=ids, attention_mask=mask).logits[:, :-1].float()
+    logits = model(input_ids=ids, attention_mask=mask).logits[:, :-1]
     target = labels[:, 1:]
-    loss = torch.nn.functional.cross_entropy(logits.reshape(-1, logits.size(-1)), target.reshape(-1),
-                                             ignore_index=-100, reduction="sum")
-    return loss, int((target != -100).sum())
+    return chunked_loss(logits, target), int((target != -100).sum())
+
+
+def _chunk_ce(logits, target):
+    return torch_ce(logits.float().reshape(-1, logits.size(-1)), target.reshape(-1))
+
+
+def torch_ce(logits, target):
+    import torch
+    return torch.nn.functional.cross_entropy(logits, target, ignore_index=-100, reduction="sum")
+
+
+def chunked_loss(logits, target, chunk=1024):
+    """Summed cross-entropy in float32, computed over position chunks.
+
+    Round 4 (2026-12-20): one float32 copy of the logits of a 7500-token trace is about 4.2 GiB and ran
+    an A40 out of memory. Each chunk is upcast inside a checkpoint, so only the model's own logits stay in
+    memory and the float32 chunk is recomputed in the backward pass. Same loss up to float summation order.
+    """
+    import torch
+    from torch.utils.checkpoint import checkpoint
+    total = 0.0
+    for s in range(0, logits.size(1), chunk):
+        part, tgt = logits[:, s:s + chunk], target[:, s:s + chunk]
+        if not bool((tgt != -100).any()):
+            continue
+        if torch.is_grad_enabled() and part.requires_grad:
+            total = total + checkpoint(_chunk_ce, part, tgt, use_reentrant=False)
+        else:
+            total = total + _chunk_ce(part, tgt)
+    if not torch.is_tensor(total):
+        total = logits.sum() * 0.0
+    return total
 
 
 def validation_loss(model, examples, size, pad, device):

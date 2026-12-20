@@ -1,0 +1,47 @@
+{
+  "model": "Qwen/Qwen3-14B",
+  "revision": "40c069824f4251a91eefaf281ebe4c544efd3e18",
+  "script_sha256": "c04477f75a43bc4d363a35127c7031a2eee0f6a2a174614cdf33040eadd7caf9",
+  "data": {
+    "train_sha256": "53b56335b4e2078a5d5d50a6ba1b0be97bac3564876c487f9579c07fcf9ff3d9",
+    "validation_sha256": "b811e3982703a706777ac5d095ca0491deddbab3d72a01799093276e06ed3f56",
+    "train_records": 865,
+    "validation_records": 164,
+    "longest_tokens": 7480,
+    "target_tokens": 3471639
+  },
+  "format": "chat turn with the model's own reasoning; loss on thinking block, completion and <|im_end|>",
+  "data_dir": "reasoning/finetune/traces/round4/data",
+  "tag": "round4",
+  "remeasure_seed3": "/workspace/reasoning/results-gpu/Qwen3-14B-seed3",
+  "skip_remeasure_check": false,
+  "hyperparameters": {
+    "epochs": 2,
+    "lr": 5e-05,
+    "micro_batch": 1,
+    "accumulation": 16,
+    "warmup": 0.03,
+    "rank": 16,
+    "alpha": 32,
+    "dropout": 0.05,
+    "max_tokens": 7800,
+    "seed": 42,
+    "targets": [
+      "q_proj",
+      "k_proj",
+      "v_proj",
+      "o_proj",
+      "gate_proj",
+      "up_proj",
+      "down_proj"
+    ]
+  },
+  "optimizer_steps": 110,
+  "warmup_steps": 3,
+  "trainable_parameters": 64225280,
+  "device": "cuda",
+  "gpu": "NVIDIA A40",
+  "torch": "2.16.0+cu132",
+  "transformers": "4.57.6",
+  "peft": "0.17.1"
+}

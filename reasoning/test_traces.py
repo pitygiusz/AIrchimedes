@@ -77,6 +77,26 @@ class Verdict(unittest.TestCase):
             checked += fam in tr.STRUCTURE
         self.assertEqual(checked, 54 * 5)
 
+    def test_unasked_intermediate_ratio_is_not_required_but_still_known(self):
+        rows = {r["family_id"]: r for r in fl.read_jsonl(fl.CORPUS_V5 / "train.jsonl")}
+        gen = rows["e_generations"]
+        self.assertEqual(tr.claim_values(gen), tr.all_values(gen)[1:])
+        self.assertEqual(tr.claim_values(rows["f_open_split"]), tr.all_values(rows["f_open_split"])[1:])
+        self.assertEqual(tr.claim_values(rows["e_next_triangle"]), tr.all_values(rows["e_next_triangle"]))
+        self.assertEqual(tr.claim_values(rows["f_compose"]), tr.all_values(rows["f_compose"]))
+        # the intermediate value in a box is still a value of the task, not a switch
+        t = task(id=gen["id"], source="v5", claims=tr.claim_values(gen), values=tr.all_values(gen))
+        n, d = tr.all_values(gen)[0].split("/")
+        boxed = GOOD.replace("of the whole.", r"of the whole. \boxed{\frac{%s}{%s}}" % (n, d))
+        self.assertTrue(tr.overwrites(t, boxed.split("</think>")[1]) is False)
+
+    def test_check_claim_may_name_the_claimed_and_the_correct_value(self):
+        t = task(id="v5-train-f_check_claim-1", source="v5")
+        text = "The claim states that the ratio is 1/2, but the correct ratio is 6/7, and the parts are 6/7 and 1/7."
+        self.assertFalse(tr.overwrites(t, text))
+        self.assertTrue(tr.overwrites(task(), text))
+        self.assertTrue(tr.overwrites(t, text + r" \boxed{1/2}"))
+
     def test_overwrite_rule_only_when_asked(self):
         switch = GOOD.replace("So the parts", "This contradicts the expected answer, so the parts")
         self.assertEqual(tr.verdict(task(), sample(switch)), "ok")
@@ -367,3 +387,26 @@ class TraceEncoding(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class Upsample(unittest.TestCase):
+    def test_weak_families_tripled_and_loadable(self):
+        import upsample_round4 as up
+        with tempfile.TemporaryDirectory() as d:
+            d = Path(d)
+            ids = ["v5-train-f_route-a1", "v5-train-restricted_f_route-b2", "v5-train-f_route_letters-c3",
+                   "v5-train-f_apex_line-d4", "v4-train-b_apex-e5"]
+            rows = [{"id": i, "prompt": "Q", "reasoning": "r", "completion": "c"} for i in ids]
+            files = {}
+            for split, part in (("train", rows), ("validation", rows[:1])):
+                p = d / f"{split}.jsonl"
+                p.write_text("".join(json.dumps(r) + "\n" for r in part))
+                files[p.name] = {"records": len(part), "sha256": fl.sha256(p)}
+            fl.write_json(d / "data.json", {"files": files})
+            self.assertEqual(up.upsample(d), {"picked": 3, "added": 6, "train": 11})
+            got, _ = fl.load_data(d, "train")
+            self.assertEqual(sum(r["id"].startswith("v5-train-f_route-a1") for r in got), 3)
+            self.assertEqual(sum("restricted" in r["id"] for r in got), 1)
+            self.assertEqual(len(fl.load_data(d, "validation")[0]), 1)
+            with self.assertRaises(SystemExit):
+                up.upsample(d)

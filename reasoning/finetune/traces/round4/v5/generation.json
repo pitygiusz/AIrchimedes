@@ -1,0 +1,55 @@
+{
+  "model": "Qwen3-14B-lora-circle2-seed42",
+  "revision": "40c069824f4251a91eefaf281ebe4c544efd3e18+adapter-sha256:eae6db141a89279bd4819c627c671ca8df18206e459077bf88b8442262ac9f60",
+  "tasks_sha256": "32e836e527708a8083abd5a294628719e66134f9af5467e19dfb66f259a29b2e",
+  "k": null,
+  "retry": {
+    "tries": 2,
+    "tries_gap": 3,
+    "gap_families": [
+      "e_generations",
+      "f_check_claim",
+      "f_compose",
+      "f_finish",
+      "f_open_split",
+      "f_route",
+      "f_route_letters",
+      "restricted_f_route"
+    ],
+    "judge": {
+      "scrub": true,
+      "euclid": "answer",
+      "overwrite": true,
+      "structure": true
+    },
+    "rounds": [
+      {
+        "round": 1,
+        "tasks": 694,
+        "accepted": 283
+      },
+      {
+        "round": 2,
+        "tasks": 411,
+        "accepted": 107
+      },
+      {
+        "round": 3,
+        "tasks": 219,
+        "accepted": 25
+      }
+    ]
+  },
+  "seed": 42,
+  "sampling": {
+    "temperature": 0.6,
+    "top_p": 0.95,
+    "top_k": 20
+  },
+  "limits": {
+    "reasoning": 5120,
+    "answer": 2048
+  },
+  "minutes": 636.0,
+  "raw_sha256": "03c9a75a7cf59bd233ae7598a2db5f0dc5b6408db6cbb75baaa1728524ee6e25"
+}

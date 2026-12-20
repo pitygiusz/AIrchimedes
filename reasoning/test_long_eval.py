@@ -85,5 +85,34 @@ class Tests(unittest.TestCase):
             self.assertEqual(len(report), 5)
 
 
+    def test_round4_plan_adds_level_one_and_a_base_control(self):
+        self.addCleanup(le.set_plan, le.HERE / "long.json")
+        old, _ = le.plan()
+        le.set_plan("long4.json")
+        new, _ = le.plan()
+        self.assertEqual(new["limits"], old["limits"])
+        self.assertEqual(new["context"], old["context"])
+        self.assertEqual(new["base"], old["base"])          # same frozen protocol and ladder
+        self.assertEqual(new["plans"]["base"], ["L1-split", "L2-quarter", "L3-route", "L4-limit"])
+        self.assertEqual(new["plans"]["tuned"], ["premises", "L1-split", "L2-quarter", "L3-route", "L4-limit"])
+        qs = le.questions()
+        self.assertIn("Hint 1.", qs["L1-split"])
+        self.assertNotIn("Hint 2.", qs["L1-split"])
+        with tempfile.TemporaryDirectory() as tmp, contextlib.redirect_stdout(io.StringIO()):
+            res = Path(tmp)
+            base, tuned = fake(PIN), fake(f"{PIN}+adapter-sha256:abc")
+            env = lambda: {"gpu": "A40"}  # noqa: E731
+            le.run(argparse.Namespace(model="Qwen/Qwen3-14B", seed=1, batch=50, results=res), base, env)
+            le.run(argparse.Namespace(model="Qwen3-14B-lora-round4-seed42", seed=1, batch=50, results=res), tuned, env)
+            self.assertEqual(len(list((res / "long4-Qwen3-14B-seed1").glob("*.jsonl"))), 4)
+            self.assertEqual(len(list((res / "long4-Qwen3-14B-lora-round4-seed42-seed1").glob("*.jsonl"))), 5)
+            self.assertEqual(sum(a[1] for a in base.asked), 80)
+            self.assertEqual(sum(a[1] for a in tuned.asked), 130)
+            g = argparse.Namespace(results=res, runs=["long4-Qwen3-14B-seed1", "long4-Qwen3-14B-lora-round4-seed42-seed1"],
+                                   grading="grading-long4")
+            le.sheet(g)
+            self.assertEqual(len(json.loads((res / "grading-long4" / "key.json").read_text())), 210)
+
+
 if __name__ == "__main__":
     unittest.main()

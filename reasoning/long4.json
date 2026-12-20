@@ -1,0 +1,58 @@
+{
+ "version": 2,
+ "purpose": "Round 4 long test: the premises question and the whole hint ladder L1-L4 for the round-4 model, and the ladder L1-L4 for the base model as a control at the same limits. Same limits as long.json; reported apart from the protocol test.",
+ "base": {
+  "protocol": "protocol.json",
+  "protocol_sha256": "43b017ee1a32793f43ddef550cc0017106076b9415e52c8ab4d53ee677bf830e",
+  "ladder": "ladder.json",
+  "ladder_sha256": "f5e197450741bd5148f874e8c66ca42bc82c1a0ad1e6b56cb8d077b57195cbc2"
+ },
+ "limits": {
+  "max_reasoning_tokens": 16384,
+  "max_answer_tokens": 2048
+ },
+ "context": 21504,
+ "models": {
+  "Qwen/Qwen3-14B": "40c069824f4251a91eefaf281ebe4c544efd3e18"
+ },
+ "items": {
+  "premises": {
+   "source": "protocol",
+   "samples": 50
+  },
+  "L1-split": {
+   "source": "ladder",
+   "samples": 20
+  },
+  "L2-quarter": {
+   "source": "ladder",
+   "samples": 20
+  },
+  "L3-route": {
+   "source": "ladder",
+   "samples": 20
+  },
+  "L4-limit": {
+   "source": "ladder",
+   "samples": 20
+  }
+ },
+ "plans": {
+  "base": [
+   "L1-split",
+   "L2-quarter",
+   "L3-route",
+   "L4-limit"
+  ],
+  "tuned": [
+   "premises",
+   "L1-split",
+   "L2-quarter",
+   "L3-route",
+   "L4-limit"
+  ]
+ },
+ "rule": "Same questions, sampling, forced ending and rubric as protocol.json and ladder.json; only the two limits differ. A fine-tuned model counts as tuned only if its revision is the pinned base revision plus an adapter. Graded blind in one sheet with both runs (round-4 model and base control). The decision rule of the protocol (at least 5 of 50 full proofs) is applied to premises; the ladder is reported per level.",
+ "frozen": "2026-12-19, before any round-4 sample was generated.",
+ "prefix": "long4"
+}

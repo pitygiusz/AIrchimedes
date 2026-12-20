@@ -107,8 +107,22 @@ def missing_step(task, answer):
 
 # ---------- tasks (Mac) ----------
 
-def claim_values(row):
+# v5 families whose first claim (the next triangle : the first) is a step of the proof that the question does
+# not ask for; the round-4 yield trial showed correct answers that leave it implicit. It still counts as a
+# value of the task for the overwrite check.
+UNASKED_FIRST = {"e_generations", "restricted_e_generations", "f_open_split"}
+
+
+def all_values(row):
     return [c["value"] for c in row.get("numeric_claims", [])]
+
+
+def claim_values(row):
+    """The values an answer must contain."""
+    values = all_values(row)
+    if row.get("id", "").startswith("v5-") and row.get("family_id") in UNASKED_FIRST:
+        return values[1:]
+    return values
 
 
 def tasks(args):
@@ -130,7 +144,8 @@ def tasks(args):
             out += [{"id": r["id"], "split": split, "source": source, "mode": "hint",
                      "prompt": r["prompt"] + FINAL,
                      "gen_prompt": r["prompt"] + FINAL + HINT.format(reference=r["completion"]),
-                     "claims": claim_values(r), "reference_words": len(r["completion"].split())} for r in rows]
+                     "claims": claim_values(r), "values": all_values(r),
+                     "reference_words": len(r["completion"].split())} for r in rows]
     families = getattr(args, "families", None)
     if families:
         unknown = set(families) - {family_of(t) for t in out}
@@ -280,11 +295,14 @@ def boxed_value(answer):
 
 
 def overwrites(task, answer):
-    """True if the answer switches away from its own result (phrases), or boxes a value the task does not have."""
-    if OVERWRITE.search(answer):
+    """True if the answer switches away from its own result (phrases), or boxes a value the task does not have.
+    In f_check_claim the answer has to name the claimed and the correct value ("the claim states that the ratio
+    is", "the correct ratio is"), so only the boxed value is checked there (round-4 yield trial)."""
+    if family_of(task) != "f_check_claim" and OVERWRITE.search(answer):
         return True
     value = boxed_value(answer)
-    return bool(task["claims"]) and value is not None and value not in {Fraction(v) for v in task["claims"]}
+    values = task.get("values") or task["claims"]
+    return bool(values) and value is not None and value not in {Fraction(v) for v in values}
 
 
 def split_trace(text):

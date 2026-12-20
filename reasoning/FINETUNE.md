@@ -428,3 +428,60 @@ Wcześniejsze szacunki zakładały 650–850 śladów v5; filtr bierze jednak na
 więc trening jest krótszy. Saldo RunPod (odczyt 2026-12-19): 2,73 USD, więc potrzebne doładowanie
 ok. 5 USD; z zapasem na powtórkę próby wydajności lub dłuższe rozumowanie ok. 7–8 USD. Cenę A40 i saldo
 trzeba sprawdzić tuż przed startem.
+
+### Przebieg rundy 4 (2026-12-19/20, maszyna A40, czas warszawski)
+
+- **Środowisko:** NVIDIA A40 (sterownik 595.112.13), SECURE, CA-MTL-1, 0,59 USD/h. Generowanie: vLLM 0.35.0,
+  torch 2.14.0+cu130. Trening: torch 2.16.0+cu132, transformers 4.57.6, peft 0.17.1 (wersje, rewizja bazy,
+  SHA-256 skryptu i danych są też w `settings.json` przebiegu).
+- **Próba wydajności:** 20/70 przyjętych; 29 śladów uciętych przy 4096 + 2048. Poprawki przed pełnym
+  generowaniem: limit 5120 + 2048 (trening `--max-tokens 7800`), wartości pośrednie, o które polecenie
+  nie pyta, nie są wymagane (`UNASKED_FIRST`), w `f_check_claim` reguła nadpisywania sprawdza tylko
+  `\boxed{}`. Na tych samych próbkach 28/70.
+- **Kontrola 6b** (baza, L1–L4): 2 h 44 min.
+- **Ślady:** runda 1: 283/694 przyjętych (5 h 18 min, średnio 5672 tokeny, ok. 1/3 do limitu);
+  runda 2: +107/411. Po dwóch rundach train 328/594. Prawie zero w `f_route` (2/54; model liczy na
+  współrzędnych), `f_route_letters` (1/54) i `f_apex_line` (2/27; ślady nie mieszczą się w limicie).
+  Runda 3: 219 zadań z rodzin na luki.
+- **Zmiana planu przed treningiem (decyzja użytkownika 2026-12-20):** przyjęte ślady z `f_route`,
+  `f_route_letters` i `f_apex_line` idą do treningu trzykrotnie (`upsample_round4.py` po `combine`;
+  kopie mają id `…-copy1`, `…-copy2`, lista w `data.json` → `upsample`). Walidacja bez zmian. Ryzyko:
+  przy kilku różnych tekstach powtórzenie sprzyja zapamiętaniu liczb i zdań, nie metody; raportujemy
+  to przy wyniku L3.
+- **Odtwarzalność:** surowe próby (`v5/raw.jsonl`, także odrzucone) zostają; z nich `filter`,
+  `combine` i `upsample_round4.py` dają deterministycznie ten sam plik treningowy (SHA-256 w
+  `data.json`). Samo generowanie (losowanie, vLLM) i trening na GPU nie są bitowo powtarzalne.
+  Nakładka LoRA po epoce 2 (ok. 246 MiB, SHA-256 `e93dbb2d…` zgodny z historią treningu) leży lokalnie
+  w `models/Qwen3-14B-lora-round4-seed42-adapter/epoch-2/`; katalog `models/` nie trafia do repozytorium.
+- **Runda 3 śladów:** +25/219 z rodzin na luki. Razem 415/694 zadań v5 z przyjętym śladem. Werdykty
+  filtra dla wszystkich prób: ok 415, niedokończone 504, π/współrzędne 151, brak kroku 125, przeciek 102,
+  nadpisanie 9, zła wartość 9, wzmianki 9. Rodziny `f_apex_line`, `f_route` i `f_route_letters`
+  skończyły z 2 przyjętymi śladami każda; po potrojeniu (`upsample_round4.py`) dane treningowe to
+  865 śladów (353 v5 + 500 z 3b + 12 kopii), walidacja 164.
+- **Trening i brak pamięci:** pierwsza próba przerwała się ok. kroku 21 (`torch.OutOfMemoryError`,
+  4,23 GiB na logity float32 przykładu ok. 7500 tokenów; 68 przykładów ma ponad 6500 tokenów, w tym
+  wszystkie kopie `f_apex_line`). Zamiast usuwać długie przykłady, `finetune_lora.py` liczy teraz stratę
+  kawałkami po 1024 tokeny z checkpointingiem (`chunked_loss`); strata i gradient są identyczne
+  (sprawdzone na Macu), pamięć 40 GB zamiast 45 GB. Nieudany przebieg zachowano jako
+  `finetune/Qwen3-14B-lora-round4-seed42-oom1/`. Powtórka: strata walidacyjna 0,342 → 0,235 (epoka 1)
+  → 0,226 (epoka 2), 205,7 min.
+- **Długi test:** 6a (model po rundzie 4) 16:52–19:45 20.12, ok. 2 h 53 min; 6b (baza) 2 h 44 min.
+- **Czas i koszt:** maszyna działała od 19.12 22:17 do 20.12 20:27 (22,1 h; ok. 40 min bezczynności po
+  końcu 6a). Generowanie śladów trwało ok. 2 razy dłużej niż w szacunku (dłuższe odpowiedzi v5 przy wyższym
+  limicie, trzy rundy). Rzeczywisty koszt z salda RunPod: ok. 13,4 USD (szacunek: 7,3 USD).
+
+### Wynik rundy 4 (ocena w ciemno 2026-12-20)
+
+Szczegóły i tabela: `results-gpu/grading-long4/README.md` (210 odpowiedzi, oceniał asystent).
+
+- **Reguła decyzji: brak postępu.** `one_eighth_proved` 0/20 na L2 i 0/20 na L3; `split` na premises
+  0/50. Pełnych dowodów 0/210; reguła protokołu (5/50 na premises) nie spełniona.
+- Na premises model po rundzie 4 jest podobny do modelu po 3b: 0 punktów, 4/3 bez naruszenia 17/50
+  (po 3b 18/50), naruszeń 8 (po 3b 10).
+- Z podpowiedziami lepiej niż baza przy tym samym limicie: `sum` na L2/L3/L4 15/13/20 (baza 7/5/17),
+  naruszenia na L2–L4 0 (baza 13), argument graniczny na L4 9/20 (baza 0, po 3b 1).
+- Wynik częściowy: błąd „odcinek = trójkąt minus mniejsze odcinki” prawie zniknął (koniec 2/3 na L2/L3:
+  0 i 1 wobec 3 i 9 w bazie). Nowy błąd: stały iloraz S/4 lub T/4 bez uzasadnienia, wynik 2
+  (L1 7/20, premises 18/50).
+- **Decyzja:** zgodnie z regułą kończymy douczanie na własnych śladach modelu. Dalej podejście
+  z weryfikatorem (`prover/`) albo uczenie przez wzmacnianie z nagrodą za kroki rubryki.
