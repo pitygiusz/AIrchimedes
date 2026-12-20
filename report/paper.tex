@@ -244,17 +244,17 @@ Model & \multicolumn{3}{c}{premises} & free & knowledge \\
 \cmidrule(lr){2-4}
  & full proofs & mean points & answers with $4/3$ & full proofs (calculus) & states $4/3$ \\
 \midrule
-Qwen3-0.6B & 0/50 & 0    & ---  & 0/50  & --- \\
-Qwen3-1.7B & 0/50 & 0    & ---  & 32/50 & --- \\
-Qwen3-4B   & 0/50 & 0    & 2    & 26/50 & --- \\
-Qwen3-8B   & 0/50 & 0    & 3    & 34/50 & --- \\
-Qwen3-14B  & 0/50 & 0.14 & 19   & 41/50 & --- \\
+Qwen3-0.6B & 0/50 & 0 & 5 & 0/50 & 0/20 \\
+Qwen3-1.7B & 0/50 & 0 & 13 & 32/50 & 11/20 \\
+Qwen3-4B & 0/50 & 0 & 2 & 26/50 & 20/20 \\
+Qwen3-8B & 0/50 & 0 & 3 & 34/50 & 20/20 \\
+Qwen3-14B & 0/50 & 0.14 & 19 & 41/50 & 20/20 \\
 \midrule
-Qwen3-8B (seed 3)  & 0/50 & 0    & ---  & 30/50 & 20/20 \\
-Qwen3-14B (seed 3) & 0/50 & 0.22 & ---  & 41/50 & 20/20 \\
+Qwen3-8B (seed 3) & 0/50 & 0 & 1 & 30/50 & 20/20 \\
+Qwen3-14B (seed 3) & 0/50 & 0.22 & 20 & 41/50 & 20/20 \\
 \bottomrule
 \end{tabular}
-\caption{Baseline (seed 1 unless noted). ``---'': not counted. Free-variant proofs were counted by the grader under
+\caption{Baseline (seed 1 unless noted). ``Answers with $4/3$'' and ``states $4/3$'' count answers whose \texttt{RATIO:} line gives $4/3$ (automatic parser), regardless of the argument. Free-variant proofs were counted by the grader under
 the rubric; the automatic parser undercounts them because many answers give the ratio only in \texttt{\textbackslash boxed\{\}}.}
 \label{tab:baseline}
 \end{table}

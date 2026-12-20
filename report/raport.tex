@@ -247,18 +247,18 @@ Model & \multicolumn{3}{c}{premises (właściwy test)} & free & knowledge \\
 \cmidrule(lr){2-4}
  & pełne dowody & śr. punkty & odp. z $4/3$ & pełne dowody (całką) & z $4/3$ \\
 \midrule
-Qwen3-0.6B & 0/50 & 0    & --- & 0/50  & --- \\
-Qwen3-1.7B & 0/50 & 0    & --- & 32/50 & --- \\
-Qwen3-4B   & 0/50 & 0    & 2   & 26/50 & --- \\
-Qwen3-8B   & 0/50 & 0    & 3   & 34/50 & --- \\
-Qwen3-14B  & 0/50 & 0{,}14 & 19 & 41/50 & --- \\
+Qwen3-0.6B & 0/50 & 0 & 5 & 0/50 & 0/20 \\
+Qwen3-1.7B & 0/50 & 0 & 13 & 32/50 & 11/20 \\
+Qwen3-4B & 0/50 & 0 & 2 & 26/50 & 20/20 \\
+Qwen3-8B & 0/50 & 0 & 3 & 34/50 & 20/20 \\
+Qwen3-14B & 0/50 & 0{,}14 & 19 & 41/50 & 20/20 \\
 \midrule
-Qwen3-8B (seed 3)  & 0/50 & 0    & --- & 30/50 & 20/20 \\
-Qwen3-14B (seed 3) & 0/50 & 0{,}22 & --- & 41/50 & 20/20 \\
+Qwen3-8B (seed 3) & 0/50 & 0 & 1 & 30/50 & 20/20 \\
+Qwen3-14B (seed 3) & 0/50 & 0{,}22 & 20 & 41/50 & 20/20 \\
 \bottomrule
 \end{tabular}
 \end{center}
-{\small ,,---'' = nie zliczano w ocenie. Wynik free liczony ręcznie według rubryki; skrypt
+{\small Kolumny z $4/3$ liczą odpowiedzi, których linia \code{RATIO:} podaje $4/3$ (parser automatyczny), bez względu na uzasadnienie. Wynik free liczony ręcznie według rubryki; skrypt
 \code{summary} podaje mniej, bo rozpoznaje tylko linię \code{RATIO:}, a część odpowiedzi
 podaje wynik jedynie w \code{\textbackslash boxed\{\}}.}
 
