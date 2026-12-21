@@ -576,3 +576,54 @@ na platformie Antigravity), więc samo generowanie nie jest powtarzalne; powtarz
 plik treningowy (SHA-256). Ślady v6 są ok. 2 razy krótsze niż własne ślady modelu, co może skracać
 rozumowanie przy długim limicie; raportujemy długość odpowiedzi. Przed publikacją danych lub wag trzeba
 sprawdzić warunki korzystania dostawcy nauczyciela.
+
+### Przebieg rundy 5 (2026-12-21, maszyna A40, czas warszawski)
+
+- **Środowisko:** NVIDIA A40, 0,59 USD/h, maszyna od 11:19. Trening: torch 2.16.0+cu132, transformers
+  4.57.6, peft 0.17.1; generowanie: vLLM 0.35.0 (wersje, rewizja bazy, SHA-256 skryptu i danych w
+  `finetune/Qwen3-14B-lora-round5-seed42/settings.json`).
+- **Trening od bazy** zgodnie z planem: train 1381 / validation 264 (SHA-256 train `1826a470…`), najdłuższy
+  przykład 7480 tokenów, 4,49 mln tokenów celu, 174 kroki optymalizatora. Strata walidacyjna 0,514 → 0,331
+  (epoka 1) → 0,308 (epoka 2), 274,6 min, koniec ok. 16:00. Nakładka po epoce 2: SHA-256 `9ed9241d…`
+  (lokalnie w `models/Qwen3-14B-lora-round5-seed42-adapter/`, poza repozytorium).
+- **Scalenie:** 16:03–16:09. **Długi test** (`long4.json`, seed 1): 16:09–18:14, wyniki w
+  `results-gpu/long4-Qwen3-14B-lora-round5-seed42-seed1/`.
+- **Kroki 4–5 (devcheck):** po kroku 3 saldo wynosiło 4,97 USD, więc zgodnie z decyzją użytkownika
+  uruchomiono oba: model po rundzie 5 18:17–19:10, baza 19:10–20:37. Wyniki w
+  `finetune/traces/round5/dev-tuned/` i `dev-base/` (SHA-256 zgodne z maszyną), log `round5/all5b.log`.
+- **Czas i koszt:** maszyna od 11:19 do 20:40 (ok. 9,4 h), ok. 5,5 USD (0,59 USD/h; saldo po usunięciu
+  3,50 USD). Plan zakładał 6–6,5 USD.
+
+### Wynik rundy 5 (ocena w ciemno 2026-12-21)
+
+Szczegóły i tabela: `results-gpu/grading-long5/README.md` (260 odpowiedzi: runda 5 i ponownie runda 4,
+oceniał asystent).
+
+- **Reguła decyzji: brak postępu.** `one_eighth_proved` 0/20 na L2 i 0/20 na L3; `split` na premises
+  3/50 (próg 5/50). Pełnych dowodów 0/260.
+- Zmiany względem rundy 4 (ten sam arkusz): pierwsze podziały w P bez podpowiedzi (3/50 wobec 0/50),
+  argument graniczny na L4 14/20 (9/20), `sum` na L2/L3 18/17 (15/14), naruszeń 2 (6). Gorzej na L4:
+  `sum` 13/20 (20/20).
+- Nowy dominujący błąd: wynik 4 zamiast 4/3 (premises 23/50, L2 10/20), często po poprawnej sumie 4/3 T.
+  Krok 1/8 nadal tylko z błędnych rachunków.
+- Ponowna ocena rundy 4 zgadza się z `grading-long4` w punktach kroków (różnice o 1), różni się w
+  naruszeniach (premises 3 wobec 8).
+- **Przeniesienie na `k = 5` (warunek konieczny): nie spełnione.** `devcheck`, k = 1, limit 5120 + 2048,
+  ocena automatyczna wartości (nie dowodu):
+
+  | Zadania | baza | po r5 |
+  |---|---|---|
+  | diagnostyczne (80) | 62 | 59 |
+  | `t_transfer_k5_letters` (40) | 0 | 1 |
+  | `t_transfer_k5_midpoint` (40) | 0 | 2 |
+  | `t_transfer_open_exhaust` (40) | 18 | 26 |
+
+  Baza we wszystkich 80 zadaniach `k = 5` liczy na współrzędnych i nie kończy w limicie. Model po rundzie 5
+  kończy rozumowanie w ok. połowie z nich, ale podaje złe wartości: stosuje prawo piątych potęg, a potem
+  źle składa stosunek pól (np. 25/64 zamiast 17355/65536) albo podaje iloraz bez rachunku (np. URB = ½ UBJ
+  zamiast 15/64). Ogólny schemat
+  wyczerpywania z dowolnym ilorazem wychodzi częściej niż w bazie (26 wobec 18).
+- **Zapominanie: nie.** Na zadaniach diagnostycznych spadek o 3 zadania (3,75 pp), poniżej progu 10 pp.
+- **Decyzja:** zgodnie z regułą kończymy SFT. Ślady nauczyciela na analogiach nauczyły rachunku dla
+  znanych `k`, nie metody: nie przenosi się na `k = 5` ani na `k = 2`. Dalej `prover/` albo RL z nagrodą
+  za kroki rubryki (osobna decyzja użytkownika).

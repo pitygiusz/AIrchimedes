@@ -20,7 +20,7 @@
 kwadraturę paraboli Archimedesa?\\[4pt]
 \large Raport ze stanu prac i wszystkich dotychczasowych wyników}
 \author{Projekt AIrchimedes}
-\date{20 grudnia 2026 (wersja z wynikami rundy 4)}
+\date{21 grudnia 2026 (wersja z wynikami rundy 5)}
 
 \begin{document}
 \maketitle
@@ -31,7 +31,7 @@ Sprawdzamy, czy model językowy, któremu dajemy tylko wiedzę dostępną przed 
 (twierdzenia Euklidesa i kilka znanych wcześniej własności paraboli), sam udowodni,
 że pole odcinka paraboli to $4/3$ pola wpisanego trójkąta, dla dowolnej cięciwy.
 Przetestowaliśmy modele Qwen3 od 0{,}6B do 14B parametrów w trybie rozumowania,
-cztery rundy douczania (LoRA), ,,drabinkę podpowiedzi'' i podwojony limit rozumowania. \textbf{Dotąd żaden model
+pięć rund douczania (LoRA), ,,drabinkę podpowiedzi'' i podwojony limit rozumowania. \textbf{Dotąd żaden model
 nie podał pełnego dowodu w dozwolonych przesłankach} (0 pełnych dowodów we wszystkich
 przebiegach). Gdy wolno używać całek, większe modele dowodzą wyniku bez trudu
 (14B: 41/50), a pytane wprost wiedzą, że odpowiedź to $4/3$. Drabinka podpowiedzi
@@ -46,7 +46,10 @@ rachunku $1/8$ na okręgu i poprawne składanie odcinka. Z podpowiedziami model 
 samym limicie (13--20/20 wobec 5--17/20), nie cytuje wyniku, prawie przestał odejmować mniejsze odcinki i w 9/20
 odpowiedzi na ostatnim poziomie daje rozumowanie graniczne. Bez podpowiedzi nadal nie dzieli odcinka (0/50) i nadal
 nikt nie udowodnił reguły $1/8$ (0/40), więc według reguły ustalonej przed eksperymentem kończymy douczanie na
-własnych śladach. Łącznie oceniono w ciemno 950 prób w dozwolonych przesłankach.
+własnych śladach. Runda 5 była świadomą ablacją: ślady pisał zewnętrzny model-nauczyciel, na figurach z innymi
+prawami potęg ($k = 3, 4, 6, 3/2$). Dała pierwsze podziały bez podpowiedzi (3/50, próg 5/50) i częstsze rozumowanie
+graniczne (14/20), ale reguły $1/8$ nadal nikt nie udowodnił, a rachunek nie przeniósł się na odłożone $k = 5$
+(3/80 wobec 0/80 bazy). Kończymy douczanie nadzorowane. Łącznie oceniono w ciemno 1080 prób w dozwolonych przesłankach.
 \end{abstract}
 
 \tableofcontents
@@ -588,6 +591,84 @@ czyli \textbf{brak postępu}. Kończymy douczanie na własnych śladach modelu.
 Szczegóły: \code{reasoning/results-gpu/grading-long4/README.md}.
 
 %=====================================================================
+\section{Runda 5: ślady zewnętrznego nauczyciela na innych prawach potęg}
+
+\paragraph{Po co.} Runda 4 pokazała, że uczenie na własnych śladach nie wzmocni kroku, którego model prawie nigdy
+nie robi. W rundzie 5 (decyzja użytkownika przed eksperymentem) poprawne ślady tego kroku pisał zewnętrzny
+model-nauczyciel. To świadome przesunięcie granicy przecieku: nauczyciel pokazuje metodę na bliskich analogiach
+paraboli, więc ewentualny sukces byłby przeniesieniem metody od nauczyciela, a nie odkryciem.
+
+\paragraph{Dane.} Korpus v6 (\code{reasoning/corpus-v6}, 516 zadań treningowych w 12 rodzinach, walidacja 100,
+test 120) ćwiczy odpowiednik kroku $1/8$ na figurach z prawem półcięciw w potędze $k = 3, 4, 6, 3/2$ (nigdy $k = 2$),
+podział odcinka bez podpowiedzi, podwójną sprzeczność i program nauczania od L4 do L0. Ślady przeszły ten sam filtr
+co wcześniej, z zakazem współrzędnych i $\pi$ także w rozumowaniu. Potęga $k = 5$ jest tylko w teście, jako
+sprawdzian przeniesienia. Nauczyciel działał na platformie bez przypiętej wersji modelu, więc samego generowania
+nie da się powtórzyć; powtarzalne są filtr i plik treningowy (SHA-256).
+
+\paragraph{Przebieg (21.12.2026, czas warszawski).} Trening od bazy na 1381 śladach (v6 razem z danymi rundy 4),
+dwie epoki jak w rundzie 4; strata walidacyjna $0{,}514 \to 0{,}331 \to 0{,}308$, 275 min. Długi test według
+zamrożonego \code{long4.json} 16:09--18:14, potem kontrola przeniesienia i zapominania. Maszyna działała 9,4 h
+(11:19--20:40), koszt ok. 5,5 USD.
+
+\paragraph{Wynik (ocena w ciemno, 260 odpowiedzi).} W jednym arkuszu oceniono 130 odpowiedzi rundy 5 i ponownie
+130 odpowiedzi rundy 4 (kontrola zgodności oceny).
+\begin{center}
+\small
+\begin{tabular}{@{}llccccccccc@{}}
+\toprule
+Model & Pytanie & pełne & śr. pkt & split & 1/8 & 1/8 dow. & sum & limit & $4/3$ (bez narusz.) & narusz. \\
+\midrule
+runda 4  & premises & 0/50 & 0{,}00 & 0  & 0  & 0 & 0  & 0  & 25 (22) & 3 \\
+runda 4  & L1       & 0/20 & 1{,}00 & 20 & 0  & 0 & 0  & 0  & 9 (6)   & 3 \\
+runda 4  & L2       & 0/20 & 2{,}65 & 18 & 20 & 0 & 15 & 0  & 15 (15) & 0 \\
+runda 4  & L3       & 0/20 & 2{,}60 & 19 & 19 & 0 & 14 & 0  & 11 (11) & 0 \\
+runda 4  & L4       & 0/20 & 3{,}45 & 20 & 20 & 0 & 20 & 9  & 19 (19) & 0 \\
+runda 5  & premises & 0/50 & 0{,}06 & 3  & 0  & 0 & 0  & 0  & 19 (18) & 1 \\
+runda 5  & L1       & 0/20 & 0{,}95 & 19 & 0  & 0 & 0  & 0  & 10 (9)  & 1 \\
+runda 5  & L2       & 0/20 & 2{,}80 & 20 & 18 & 0 & 18 & 0  & 6 (6)   & 0 \\
+runda 5  & L3       & 0/20 & 2{,}80 & 19 & 20 & 0 & 17 & 0  & 11 (11) & 0 \\
+runda 5  & L4       & 0/20 & 3{,}05 & 19 & 15 & 0 & 13 & 14 & 11 (11) & 0 \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\paragraph{Reguła decyzji.} Bez zmian względem rundy 4. Wynik: dowód $1/8$ 0/20 na L2 i 0/20 na L3, podział
+w premises 3/50 (próg 5/50), czyli \textbf{brak postępu}. Pełnych dowodów 0/260.
+
+\paragraph{Przeniesienie i zapominanie.} Osobny test (\code{traces.py devcheck}, limit 5120 + 2048, automatyczna
+ocena samych wartości liczbowych, nie dowodu):
+\begin{center}
+\small
+\begin{tabular}{@{}lcc@{}}
+\toprule
+Zadania & baza & runda 5 \\
+\midrule
+diagnostyczne (80)                       & 62 & 59 \\
+$k = 5$, punkty z literami (40)          & 0  & 1 \\
+$k = 5$, konstrukcja przez środek (40)   & 0  & 2 \\
+otwarte wyczerpywanie, dowolny iloraz (40) & 18 & 26 \\
+\bottomrule
+\end{tabular}
+\end{center}
+Warunek konieczny (przeniesienie na $k = 5$) nie jest spełniony. Baza liczy na współrzędnych i nie kończy w limicie;
+model po rundzie 5 kończy w ok. połowie zadań, ale podaje złe wartości (np. $25/64$ zamiast $17355/65536$).
+Zapominania nie ma: spadek o 3 zadania diagnostyczne (3,75 pp, próg 10 pp).
+
+\paragraph{Co widać.}
+\begin{itemize}
+  \item Pierwsze podziały odcinka bez podpowiedzi (3/50), ale każdy kończy się złym ilorazem.
+  \item Reguły $1/8$ nadal nikt nie wyprowadza; model częściej próbuje, zawsze z błędnych długości
+        ($QY = AB/8$, $AQ = AP/2$, pole innego trójkąta, $1/4$ nazwane $1/8$).
+  \item Rozumowanie graniczne na L4 w 14/20 odpowiedzi (runda 4: 9/20); na L4 mniej poprawnych sum (13 wobec 20),
+        bo model przelicza podane $1/8$ od nowa, błędnie.
+  \item Nowy dominujący błąd: wynik 4 zamiast $4/3$ (premises 23/50, L2 10/20), często zaraz po poprawnej sumie
+        (,,$4/3 : 1 = 4 : 1$''). Na L2 12 z 18 poprawnych sum kończy się innym wynikiem (runda 4: 1 z 15).
+  \item Ponowna ocena rundy 4 zgadza się z poprzednią w krokach rubryki (różnice najwyżej o 1), ale daje mniej
+        naruszeń (premises 3 wobec 8). Rundy porównujemy na ocenach z tego samego arkusza.
+\end{itemize}
+Szczegóły: \code{reasoning/results-gpu/grading-long5/README.md}, \code{reasoning/FINETUNE.md}.
+
+%=====================================================================
 \section{Podsumowanie wyników}
 
 \begin{center}
@@ -606,6 +687,7 @@ Runda 3: baza 14B, limit 16k                     & 0/50  & $4/3$ w 25/50 (22 nar
 Runda 3b: douczony 14B, 16k, premises i L2--L4  & 0/110 & L4: 3{,}00 pkt, sum 19/20 \\
 Runda 4: baza 14B, 16k, L1--L4                   & 0/80  & L4: 2{,}80 pkt, sum 17/20 \\
 Runda 4: douczony 14B, 16k, premises i L1--L4   & 0/130 & L4: 3{,}45 pkt, sum 20/20, limit 9/20 \\
+Runda 5: nauczyciel, 14B, 16k & 0/130 & L4: limit 14/20 \\
 \bottomrule
 \end{tabular}
 \end{center}
@@ -628,6 +710,10 @@ Runda 4: douczony 14B, 16k, premises i L1--L4   & 0/130 & L4: 3{,}45 pkt, sum 20
   \item Runda 4 potwierdza ten podział: składania odcinka i rozumowania granicznego model się nauczył (z podpowiedziami),
         rachunku $1/8$ nie. Uczenie na własnych śladach wzmacnia tylko kroki, które model czasem już robi; dla
         rachunku $1/8$ prawie nie dał poprawnych śladów (po 2 na 54 zadania w rodzinie), więc nie było czego wzmacniać.
+  \item Runda 5 dostarczyła poprawnych śladów spoza modelu i wynik jest ten sam: model uczy się rachunku dla potęg,
+        które widział, a nie metody (nie przenosi go na $k = 5$ ani na parabolę). Ślady na bliskich analogiach
+        zwiększają częstość kroków strukturalnych (podział, granica), ale dodają też nowe błędy powierzchowne
+        (wynik 4 zamiast $4/3$).
 \end{enumerate}
 
 %=====================================================================
@@ -642,6 +728,8 @@ Runda 4: douczony 14B, 16k, premises i L1--L4   & 0/130 & L4: 3{,}45 pkt, sum 20
   \item \textbf{Decyzje oceniającego:} granica między nieuzasadnionym skokiem do $4/3$ po własnym błędnym
         rachunku (nie naruszenie) a podaniem $4/3$ bez rachunku (naruszenie) wymaga osądu; każda ocena ma
         notatkę w \code{grades.jsonl}.
+  \item \textbf{Nauczyciel rundy 5} bez przypiętej wersji modelu: ślady nie są do odtworzenia, plik treningowy tak.
+  \item \textbf{Ponowna ocena} tych samych odpowiedzi rundy 4 zmieniła liczbę naruszeń (premises 3 wobec 8).
   \item \textbf{Dane:} szablony, bez formalnej weryfikacji dowodów; kontrola przecieku leksykalna.
   \item \textbf{Pretrening:} nie wiemy, co Qwen3 widział w pretreningu; z wariantu knowledge
         wiadomo, że zna wynik $4/3$. ,,Odkrycie'' w ścisłym sensie nie jest więc możliwe do
@@ -656,16 +744,15 @@ Runda 4: douczony 14B, 16k, premises i L1--L4   & 0/130 & L4: 3{,}45 pkt, sum 20
 \section{Możliwe dalsze kroki}
 \label{sec:dalej}
 \begin{enumerate}
-  \item \textbf{Podejście z weryfikatorem} (\code{prover/}), zgodnie z regułą decyzji po rundzie 4: program
+  \item \textbf{Podejście z weryfikatorem} (\code{prover/}), zgodnie z regułą decyzji po rundach 4 i 5: program
         sprawdzający dowody krok po kroku z referencyjnym dowodem kwadratury (używanym tylko do sprawdzania,
         nigdy jako dane treningowe). Mogłoby posłużyć do uczenia przez wzmacnianie z nagrodą za kroki rubryki,
-        przede wszystkim za rachunek $1/8$.
-  \item \textbf{Poprawne ślady rachunku $1/8$ spoza modelu} (napisane albo sprawdzone), bo uczenie na własnych
-        śladach nie wybierze kroku, którego model nie robi.
+        przede wszystkim za rachunek $1/8$, trenowane tylko na analogiach, żeby parabola została testem.
+  \item Pomiar bazowy nowszych otwartych modeli (np. Qwen4) według tego samego zamrożonego protokołu.
   \item Niezależna ocena istniejących odpowiedzi przez człowieka.
 \end{enumerate}
 Koszt przebiegów GPU był niewielki (karta A40 około 0{,}59 USD/h; sama drabinka około 1{,}4 USD,
-cała runda 4 około 13{,}4 USD); dalsze kroki wymagają doładowania konta RunPod.
+cała runda 4 około 13{,}4 USD, runda 5 około 5{,}5 USD); dalsze kroki wymagają doładowania konta RunPod.
 
 %=====================================================================
 \section{Odtwarzalność: gdzie co jest}
@@ -679,10 +766,10 @@ Plik / katalog & Zawartość \\
 \code{reasoning/run\_gpu.py} & uruchamianie protokołu na GPU (vLLM), arkusze ocen, podsumowania \\
 \code{reasoning/results-gpu/Qwen3-*} & surowe odpowiedzi wszystkich przebiegów (także nieudanych) \\
 \code{reasoning/results-gpu/grading-*} & arkusze ocen, oceny (\code{grades.jsonl}), klucze i opisy \\
-\code{reasoning/corpus-v3/}, \code{corpus-v4/}, \code{corpus-v5/}, \code{archive/\ldots/corpus-v2/} & korpusy treningowe z generatorami i manifestami \\
-\code{reasoning/finetune\_lora.py}, \code{FINETUNE.md} & douczanie LoRA, plany i wyniki rund 1--4 \\
-\code{reasoning/traces.py}, \code{finetune/traces/} & rundy 2--4: generowanie, filtr, bramka; dane rund 3b i 4 w \code{finetune/traces/round3b}, \code{round4} (z \code{upsample\_round4.py}) \\
-\code{reasoning/long.json}, \code{long4.json}, \code{long\_eval.py} & plany i uruchamianie oceny z długim limitem (rundy 3 i 4) \\
+\code{reasoning/corpus-v3/}--\code{corpus-v6/}, \code{archive/\ldots/corpus-v2/} & korpusy treningowe z generatorami i manifestami \\
+\code{reasoning/finetune\_lora.py}, \code{FINETUNE.md} & douczanie LoRA, plany i wyniki rund 1--5 \\
+\code{reasoning/traces.py}, \code{finetune/traces/} & rundy 2--5: generowanie, filtr, bramka; dane rund 3b, 4 i 5 w \code{finetune/traces/round3b}, \code{round4} (z \code{upsample\_round4.py}), \code{round5} (z \code{dev-tuned}, \code{dev-base}) \\
+\code{reasoning/long.json}, \code{long4.json}, \code{long\_eval.py} & plany i uruchamianie oceny z długim limitem (rundy 3--5) \\
 \code{reasoning/ladder.json}, \code{ladder.py}, \code{LADDER.md} & drabinka podpowiedzi \\
 \code{prover/} & zapasowe podejście z weryfikatorem dowodów \\
 \code{archive/pythia-tinystories/} & pierwsze podejście (TinyStories, Pythia) \\
@@ -691,7 +778,7 @@ Plik / katalog & Zawartość \\
 \end{center}
 Modele: \code{Qwen/Qwen3-*} z Hugging Face, przypięte rewizje (np. 14B:
 \code{40c06982\ldots}). Środowisko: vLLM 0.35.0, transformers 4.57.6, peft 0.17.1,
-RunPod A40. Gałąź git \code{reasoning-baseline}, stan z 20 grudnia 2026.
+RunPod A40. Gałąź git \code{reasoning-baseline}, stan z 21 grudnia 2026.
 
 \renewcommand{\refname}{Literatura}
 \begin{thebibliography}{99}\small

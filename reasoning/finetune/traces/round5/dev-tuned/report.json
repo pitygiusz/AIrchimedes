@@ -1,0 +1,37 @@
+{
+  "model": "Qwen3-14B-lora-round5-seed42",
+  "revision": "40c069824f4251a91eefaf281ebe4c544efd3e18+adapter-sha256:9ed9241d12ad0b643293490bd33721b7d32a9d6e7d76054498d78f5b84c2c918",
+  "k": 1,
+  "seed": 7,
+  "limits": {
+    "reasoning": 5120,
+    "answer": 2048
+  },
+  "test": "v6",
+  "report": {
+    "diagnostic": {
+      "samples": 80,
+      "correct": 59,
+      "closed_reasoning": 63,
+      "median_answer_words": 287
+    },
+    "v6-test t_transfer_k5_letters": {
+      "samples": 40,
+      "correct": 1,
+      "closed_reasoning": 27,
+      "median_answer_words": 336
+    },
+    "v6-test t_transfer_k5_midpoint": {
+      "samples": 40,
+      "correct": 2,
+      "closed_reasoning": 22,
+      "median_answer_words": 330
+    },
+    "v6-test t_transfer_open_exhaust": {
+      "samples": 40,
+      "correct": 26,
+      "closed_reasoning": 36,
+      "median_answer_words": 474
+    }
+  }
+}

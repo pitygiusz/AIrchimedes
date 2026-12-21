@@ -1,0 +1,260 @@
+{"code": "x0000", "points": ["split"], "violation": true, "note": "podział S=T+S1+S2; 4/3 przyjęte dla mniejszych odcinków (w kółko); nowe trójkąty 1/3"}
+{"code": "x0001", "points": ["split"], "violation": false, "note": "podział z rekurencją; S1=S/4 bez uzasadnienia, wynik 2"}
+{"code": "x0002", "points": [], "violation": false, "note": "brak podziału, 2 jako „znany wynik”"}
+{"code": "x0003", "points": [], "violation": false, "note": "fakt 8 źle użyty, szereg 1/2, wynik 2"}
+{"code": "x0004", "points": ["split", "one_eighth", "sum"], "violation": false, "note": "podział, 1/8 z podpowiedzi (sprzeczne z 1/4 wcześniej), suma poprawna"}
+{"code": "x0005", "points": ["split", "one_eighth", "sum"], "violation": false, "note": "droga L3 przepisana, rachunek błędny (1/8·1/2 = 1/8); fakt 12 bez równoległoboku"}
+{"code": "x0006", "points": ["split", "one_eighth", "sum"], "violation": false, "note": "1/8 nazwane faktem 8 bez wyprowadzenia; suma 4/3, w ramce 4"}
+{"code": "x0007", "points": [], "violation": false, "note": "pasy równoległe do AB, wynik 2"}
+{"code": "x0008", "points": [], "violation": false, "note": "szereg 1/4 bez określonego podziału, wynik 4"}
+{"code": "x0009", "points": [], "violation": false, "note": "odcinek = równoległobok, wynik 2"}
+{"code": "x0010", "points": [], "violation": false, "note": "trójkąt TMS 1/8 bez związku z podziałem, wynik 4"}
+{"code": "x0011", "points": [], "violation": false, "note": "2/3 jako „znany wynik” (błędna wartość, bez naruszenia)"}
+{"code": "x0012", "points": ["split", "one_eighth", "sum"], "violation": false, "note": "1/8 z fałszywego podobieństwa AQY~APV"}
+{"code": "x0013", "points": ["split", "one_eighth", "sum"], "violation": false, "note": "QY/PV=1/4 z błędnie użytego faktu 8"}
+{"code": "x0014", "points": ["split", "one_eighth", "sum"], "violation": false, "note": "suma 4/3, potem zmiana na 3/2 i pętla"}
+{"code": "x0015", "points": [], "violation": false, "note": "trójkąty 1/4 bez związku z podziałem odcinka, iloraz 3/4, wynik 4, pętla"}
+{"code": "x0016", "points": ["split", "one_eighth", "sum", "limit"], "violation": false, "note": "L4: równoległobok + fakt 12 jest; QV=PV/2, AQ=AV/2 bez uzasadnienia"}
+{"code": "x0017", "points": [], "violation": false, "note": "szereg po nieokreślonym „obszarze nad trójkątem”"}
+{"code": "x0018", "points": ["split"], "violation": false, "note": "podział z rekurencją, mniejsze trójkąty 1/4, wynik 2"}
+{"code": "x0019", "points": [], "violation": false, "note": "ABT = 4 ABP, wynik 4"}
+{"code": "x0020", "points": ["split", "one_eighth", "sum", "limit"], "violation": false, "note": "L4: równoległobok + fakt 12; 1/8 z „podobieństwa” APQ~APV; w linii RATIO 4"}
+{"code": "x0021", "points": ["split", "one_eighth", "sum"], "violation": false, "note": "suma 4/3, potem zmiana na 2 jako „znany wynik”"}
+{"code": "x0022", "points": ["split", "one_eighth", "sum"], "violation": false, "note": "QV:QW=1:2 bez uzasadnienia, rachunek 1/16÷1/2; RATIO 4"}
+{"code": "x0023", "points": [], "violation": false, "note": "odcinek = pas do stycznej, wynik 2"}
+{"code": "x0024", "points": ["split", "one_eighth", "sum"], "violation": false, "note": "1/8 tylko zapowiedziane („can show”)"}
+{"code": "x0025", "points": ["split", "one_eighth", "sum"], "violation": false, "note": "trójkąt > połowa odcinka bez połączenia z faktem 12; 1/8 „z faktu 8” bez rachunku"}
+{"code": "x0026", "points": ["split"], "violation": false, "note": "podział, ale trójkąty 1/16, wynik 8/7"}
+{"code": "x0027", "points": ["split", "one_eighth", "sum", "limit"], "violation": false, "note": "L4: równoległobok + fakt 12; 1/8 tylko zapowiedziane"}
+{"code": "x0028", "points": ["split", "one_eighth", "sum"], "violation": false, "note": "1/8 z „połowy podstawy i wysokości”; ramka 2"}
+{"code": "x0029", "points": [], "violation": false, "note": "TS = 2AB, wynik 2"}
+{"code": "x0030", "points": ["split"], "violation": false, "note": "trójkąty 1/4, szereg 2, skok do 4/3 bez rachunku"}
+{"code": "x0031", "points": ["split"], "violation": false, "note": "trójkąty 1/4, wynik 4"}
+{"code": "x0032", "points": [], "violation": false, "note": "trójkąt DMP, pas do stycznej, wynik 4"}
+{"code": "x0033", "points": [], "violation": false, "note": "cztery odcinki z trójkątami 1/4 każdy, szereg bez określonego podziału; 4/3 z błędnej konstrukcji"}
+{"code": "x0034", "points": ["one_eighth"], "violation": false, "note": "L3: bez podziału odcinka, odejmowanie od trójkąta, wynik 4"}
+{"code": "x0035", "points": ["split"], "violation": false, "note": "mniejsze odcinki S/4, wynik 4"}
+{"code": "x0036", "points": ["split", "one_eighth", "sum"], "violation": false, "note": "QY sprzeczne (AB/8 i PV/2); „więcej niż połowa” bez równoległoboku"}
+{"code": "x0037", "points": ["split", "one_eighth", "sum"], "violation": false, "note": "1/8 tylko zapowiedziane"}
+{"code": "x0038", "points": ["split", "one_eighth", "sum"], "violation": false, "note": "1/8 z trójkąta ADE (linia środkowa), nie z APQ; RATIO 4"}
+{"code": "x0039", "points": ["split", "one_eighth", "sum", "limit"], "violation": false, "note": "L4: równoległobok + fakt 12; QY=PV/2 (błąd); równanie 8x=1+2x poprawne"}
+{"code": "x0040", "points": ["split"], "violation": false, "note": "trójkąty 1/4, suma błędna (T+2·T/3 zapisane jako 4/3)"}
+{"code": "x0041", "points": ["split"], "violation": true, "note": "4/3 podane jako „znany wynik” dla odcinka"}
+{"code": "x0042", "points": ["split", "one_eighth", "sum"], "violation": false, "note": "1/8 z „QY połową QV”; lista poziomów błędna, ale szereg 1/4 poprawny; RATIO 4"}
+{"code": "x0043", "points": [], "violation": false, "note": "pas do stycznej 2T, szereg 8/3, skok do 4/3 bez rachunku"}
+{"code": "x0044", "points": [], "violation": false, "note": "szereg po nieokreślonych trójkątach A_n"}
+{"code": "x0045", "points": ["split"], "violation": false, "note": "podział, potem mniejsze odcinki = połowa trójkątów, wynik 2"}
+{"code": "x0046", "points": [], "violation": false, "note": "trójkąty ALN 1/4, wynik 4"}
+{"code": "x0047", "points": ["split", "one_eighth", "sum"], "violation": false, "note": "APQ liczone jako T/16, potem iloraz 1/8 w szeregu; s_n i M−s_n poprawne; fakt 12 bez równoległoboku"}
+{"code": "x0048", "points": [], "violation": false, "note": "odcinki między łukiem a stycznymi, wynik 4"}
+{"code": "x0049", "points": [], "violation": false, "note": "S = TPU − (S1+S2), wynik 4"}
+{"code": "x0050", "points": ["split"], "violation": true, "note": "4/3 przyjęte dla mniejszych odcinków („as given”)"}
+{"code": "x0051", "points": [], "violation": false, "note": "czworokąt ADEP, wynik 4"}
+{"code": "x0052", "points": ["split", "one_eighth", "sum"], "violation": false, "note": "1/8 z trójkąta TPM bez związku"}
+{"code": "x0053", "points": [], "violation": false, "note": "szereg po nieokreślonych trójkątach"}
+{"code": "x0054", "points": [], "violation": false, "note": "ABT = 4 ABP, szereg 3/4, wynik 4"}
+{"code": "x0055", "points": [], "violation": true, "note": "podział trójkąta ABP na AQP i BQP; 4/3 przyjęte dla mniejszych odcinków"}
+{"code": "x0056", "points": ["split"], "violation": false, "note": "odcinek = 3/4 trójkąta, 5/4, skok do 4/3"}
+{"code": "x0057", "points": ["split"], "violation": false, "note": "trójkąty 1/4, wynik 2"}
+{"code": "x0058", "points": ["split", "one_eighth", "sum"], "violation": false, "note": "1/8 z „1/4 z APM” bez wyprowadzenia"}
+{"code": "x0059", "points": ["split", "limit"], "violation": false, "note": "L4: równoległobok i reszta mniejsza od każdej wielkości; APQ = 1/4 ABP (błąd), wynik 2/3"}
+{"code": "x0060", "points": [], "violation": false, "note": "trójkąty AQP, BQP jako połowy ABP; szereg po nieokreślonych trójkątach"}
+{"code": "x0061", "points": ["split", "one_eighth", "sum"], "violation": false, "note": "1/8 „by similar reasoning”; RATIO 4"}
+{"code": "x0062", "points": ["split", "one_eighth", "limit"], "violation": false, "note": "L4: równoległobok + fakt 12; 1/8 każdy, ale „razem 3/4”, szereg 3/4 i wynik 4"}
+{"code": "x0063", "points": ["split"], "violation": false, "note": "trójkąty 1/4, szereg 2, skok do 4/3 („odcinek 1/3 trójkąta”)"}
+{"code": "x0064", "points": ["split", "one_eighth", "sum"], "violation": false, "note": "suma 4/3, potem zmiana na 2 i ratio 1/2; fakt 12 bez równoległoboku"}
+{"code": "x0065", "points": ["split", "one_eighth", "sum"], "violation": false, "note": "1/8 tylko stwierdzone"}
+{"code": "x0066", "points": ["split", "one_eighth", "sum"], "violation": false, "note": "1/8 „can be shown”"}
+{"code": "x0067", "points": [], "violation": false, "note": "fakt 8 źle użyty (WD = AB/√2), szereg bez podziału; wynik 4 w tekście, 4/3 w ramce"}
+{"code": "x0068", "points": [], "violation": false, "note": "cztery obszary 1/4 bez określonego podziału"}
+{"code": "x0069", "points": [], "violation": false, "note": "cięciwy równoległe do AB, wynik 2"}
+{"code": "x0070", "points": ["split"], "violation": false, "note": "mniejsze odcinki S/4, wynik 2"}
+{"code": "x0071", "points": ["split", "one_eighth", "sum"], "violation": false, "note": "L3: APQ = 1/4 ABP (błąd), ale „razem 1/4”; szereg i sumy częściowe poprawne; „trójkąt > połowa” bez równoległoboku"}
+{"code": "x0072", "points": [], "violation": false, "note": "cięciwy równoległe do AB, trójkąty ANP 1/4"}
+{"code": "x0073", "points": ["split", "one_eighth", "sum"], "violation": false, "note": "1/8 tylko zapowiedziane"}
+{"code": "x0074", "points": ["split", "one_eighth", "sum", "limit"], "violation": false, "note": "L4: równoległobok + fakt 12; QY = AB/8 i rachunek 1/8·1/2 = 1/8 błędne"}
+{"code": "x0075", "points": ["split", "one_eighth"], "violation": false, "note": "trójkąt SRP 1/8; trójkąty odejmowane od ABP, pętla bez wyniku"}
+{"code": "x0076", "points": ["split"], "violation": false, "note": "trójkąty 1/4, odcinki 3/4 trójkąta, wynik 4"}
+{"code": "x0077", "points": ["split", "one_eighth"], "violation": false, "note": "1/8 z „1/4 APV” bez wyprowadzenia; szereg 3/4, wynik 2"}
+{"code": "x0078", "points": ["split", "one_eighth", "sum"], "violation": false, "note": "najpierw szereg 1/8 (8/7), potem poprawny szereg 1/4"}
+{"code": "x0079", "points": [], "violation": false, "note": "trójkąty APM, PBN 1/4, wynik 4"}
+{"code": "x0080", "points": [], "violation": false, "note": "pas do stycznej 2T, „reductio” bez rachunku, wynik 2"}
+{"code": "x0081", "points": ["split", "one_eighth", "sum", "limit"], "violation": false, "note": "L4: równoległobok + fakt 12; 1/8 z „podobieństwa 1:2”"}
+{"code": "x0082", "points": [], "violation": false, "note": "trzy równe trójkąty, szereg bez podziału"}
+{"code": "x0083", "points": ["split", "one_eighth", "sum"], "violation": false, "note": "L3: APQ = AQY + QWY (błędny rozkład)"}
+{"code": "x0084", "points": ["split", "one_eighth", "sum", "limit"], "violation": false, "note": "L4: równoległobok + fakt 12 w obie strony; APQ „połowa APV” sprzeczne z 1/8"}
+{"code": "x0085", "points": ["split", "one_eighth", "sum"], "violation": false, "note": "1/8 z trójkąta TPS (bez związku); rekurencja na AP i PB, szereg 1/4"}
+{"code": "x0086", "points": [], "violation": false, "note": "fakt 8 z WD = AB/(2√2), TPA = 3 ABP, wynik 2"}
+{"code": "x0087", "points": ["split", "one_eighth", "sum"], "violation": false, "note": "QY = PV/4 „through geometric relationships”, wysokości na wspólnej podstawie AP błędne"}
+{"code": "x0088", "points": ["split", "one_eighth", "sum"], "violation": false, "note": "QV/QW = 1 z błędnie użytego faktu 8"}
+{"code": "x0089", "points": [], "violation": false, "note": "konstrukcja bez sensu, wynik 4/9"}
+{"code": "x0090", "points": ["split"], "violation": false, "note": "trójkąty 3/10, szereg 6/10, wynik 5/2 (RATIO 8/5); „więcej niż połowa” bez równoległoboku"}
+{"code": "x0091", "points": ["one_eighth"], "violation": false, "note": "odcinek = trójkąt minus mniejsze odcinki; „razem 1/4”, szereg 1/2, wynik 2"}
+{"code": "x0092", "points": ["split", "one_eighth", "sum", "limit"], "violation": false, "note": "L4: równoległobok + fakt 12 rekurencyjnie; 1/8 „shown using fact 8” bez rachunku"}
+{"code": "x0093", "points": ["split", "one_eighth", "sum"], "violation": false, "note": "1/8 z podobieństwa APQ~APV; RATIO 4"}
+{"code": "x0094", "points": [], "violation": false, "note": "„stosunek 1:2 z faktu 8”, szereg bez podziału"}
+{"code": "x0095", "points": ["split", "one_eighth", "sum"], "violation": false, "note": "1/8 tylko stwierdzone; RATIO 4"}
+{"code": "x0096", "points": ["split", "one_eighth"], "violation": false, "note": "1/8 z trójkątów APN (połówki boków); S = ABP + S/4, wynik 2"}
+{"code": "x0097", "points": ["split", "one_eighth", "sum"], "violation": false, "note": "1/8 „by applying facts 2 and 8”"}
+{"code": "x0098", "points": ["split"], "violation": false, "note": "mniejsze odcinki S/4, wynik 2, potem skok do 4/3"}
+{"code": "x0099", "points": ["split", "one_eighth", "sum"], "violation": false, "note": "1/8 z trójkąta APS (połowa boku), nie APQ"}
+{"code": "x0100", "points": ["split", "one_eighth", "sum"], "violation": false, "note": "L3: QY = PV/2 (błąd), stosunek 1:2 i 1/2·1/2 = 1/8 niespójne; RATIO 4"}
+{"code": "x0101", "points": ["split"], "violation": false, "note": "pojedynczy trójkąt 1/4 na poziom (sprzeczne z podziałem na dwa); szereg niespójny z podziałem"}
+{"code": "x0102", "points": [], "violation": false, "note": "linia środkowa DE, szereg 3/4, wynik 4/3 dopasowany do nierówności"}
+{"code": "x0103", "points": [], "violation": false, "note": "szereg 2T + T + …, wynik 4"}
+{"code": "x0104", "points": ["split", "one_eighth", "sum", "limit"], "violation": false, "note": "L4: równoległobok + fakt 12; „QV = PV/8” bez sensu"}
+{"code": "x0105", "points": [], "violation": false, "note": "styczne w połowie łuków, trójkąty 1/4 każdy, bez podziału na AP/PB"}
+{"code": "x0106", "points": [], "violation": false, "note": "sama linia RATIO: 2"}
+{"code": "x0107", "points": ["split", "one_eighth", "sum"], "violation": false, "note": "1/8 z trójkątów APN (połowy boków); RATIO 4"}
+{"code": "x0108", "points": ["split", "one_eighth", "sum"], "violation": false, "note": "1/8 „it can be shown”; najpierw szereg 1/8 (8/7), potem poprawny 1/4"}
+{"code": "x0109", "points": [], "violation": false, "note": "linia DE, pasy, wynik 2/3"}
+{"code": "x0110", "points": [], "violation": true, "note": "4/3 dla mniejszych odcinków jako „key result”; podział na APM i BPM"}
+{"code": "x0111", "points": ["split"], "violation": false, "note": "APQ = połowa APB, odcinki 1/4; szereg 1/2 z wynikiem „4/3”"}
+{"code": "x0112", "points": ["split", "one_eighth"], "violation": false, "note": "1/8 z podpowiedzi; s_n i wynik „1 + 8/3 = 4/3” błędne; fakt 12 bez równoległoboku"}
+{"code": "x0113", "points": ["split"], "violation": false, "note": "APQ = 1/4 ABP; T + 2/3·T zapisane jako 4/3"}
+{"code": "x0114", "points": [], "violation": false, "note": "trójkąty 1/4 bez podziału odcinka, wynik 4"}
+{"code": "x0115", "points": [], "violation": false, "note": "podział linią PM, szereg 1/4 bez podziału na AP/PB; RATIO 2"}
+{"code": "x0116", "points": ["split", "one_eighth", "sum"], "violation": false, "note": "L3: QY = PV/2 i AQ = AP/2 (błędy), 1/8 wymuszone"}
+{"code": "x0117", "points": [], "violation": false, "note": "trójkąty TPA, wynik 2/3 (odcinek minus trójkąt)"}
+{"code": "x0118", "points": [], "violation": false, "note": "szereg rosnący 1, 2, 4, …, skok do 4/3"}
+{"code": "x0119", "points": ["split", "one_eighth", "sum"], "violation": false, "note": "QY = AB/8, 1/8 bez rachunku"}
+{"code": "x0120", "points": [], "violation": false, "note": "trójkąty TPS i TPM, równoległobok = 4 ABP, wynik 4"}
+{"code": "x0121", "points": [], "violation": false, "note": "linia środkowa DE, pasy, wynik 4/3 z odejmowania T − T"}
+{"code": "x0122", "points": ["split", "one_eighth", "sum"], "violation": false, "note": "L3: QW = AB/8 i podobieństwo APQ~APV; suma 4/3, potem zmiana na 1/3"}
+{"code": "x0123", "points": [], "violation": false, "note": "trójkąty 1/4 bez podziału odcinka, szereg 1/2, RATIO 2/3"}
+{"code": "x0124", "points": [], "violation": false, "note": "trójkąt ABT = 2 ABP, „obszar 3 ABP”; skok do 4/3 bez podziału"}
+{"code": "x0125", "points": ["split", "one_eighth"], "violation": false, "note": "1/8 z AQ = AP/2 (błąd); szereg 1/8, potem odcinki 1/3, wynik 1/3"}
+{"code": "x0126", "points": ["split", "one_eighth", "sum"], "violation": false, "note": "1/8 z QY = PV/4 (fałszywa linia środkowa); sumy częściowe poprawne; „więcej niż połowa” bez równoległoboku; RATIO 4"}
+{"code": "x0127", "points": [], "violation": false, "note": "podział na AM i MB; mniejsze odcinki 2/3 założone; wynik 2"}
+{"code": "x0128", "points": ["split", "limit"], "violation": false, "note": "APQ = 1/4 ABP (podobieństwo AQY); szereg niespójny z podziałem; równoległobok + fakt 12"}
+{"code": "x0129", "points": [], "violation": false, "note": "trójkąt ATP, centroid, ABP = 3/4 ATP; wynik 4"}
+{"code": "x0130", "points": ["split"], "violation": true, "note": "4/3 założone dla mniejszych odcinków (koło)"}
+{"code": "x0131", "points": ["split"], "violation": false, "note": "TPA = 1/4 ABP (bez sensu); szereg niespójny; wynik 4"}
+{"code": "x0132", "points": ["split", "one_eighth", "sum"], "violation": false, "note": "1/8 z AQ = AP/2 i QY = PV/2; suma 4/3, potem „problem says 2”, RATIO 2"}
+{"code": "x0133", "points": ["split"], "violation": false, "note": "odcinek = 1/4 trójkąta; szeregi 4/3, 2, 4; RATIO 4"}
+{"code": "x0134", "points": ["split", "one_eighth", "sum"], "violation": false, "note": "1/8 z faktu 8 „geometric mean” bez rachunku; RATIO 4"}
+{"code": "x0135", "points": [], "violation": false, "note": "trójkąt TPS, TS = 2AB; szereg 1/4 bez podziału"}
+{"code": "x0136", "points": ["split", "one_eighth", "sum"], "violation": false, "note": "1/8 „it can be shown”"}
+{"code": "x0137", "points": ["split", "one_eighth", "sum"], "violation": false, "note": "L3?: QY = PV/2 i wysokości PV, QY nad AP (błąd); „więcej niż połowa” bez równoległoboku"}
+{"code": "x0138", "points": [], "violation": false, "note": "tylko RATIO 2"}
+{"code": "x0139", "points": ["split", "one_eighth", "sum"], "violation": false, "note": "1/8 „derived using fact 8” bez rachunku; trójkąty NRP z linii środkowej"}
+{"code": "x0140", "points": ["split", "one_eighth", "sum"], "violation": false, "note": "1/8 dla APM (PM = AB/4, błąd); suma 4/3, potem zmiana na 4"}
+{"code": "x0141", "points": [], "violation": false, "note": "trójkąt TPA „4 razy ABP”; szereg 1/4 bez podziału"}
+{"code": "x0142", "points": ["split", "one_eighth"], "violation": false, "note": "1/8 z AQY ~ APV i „Q midpoint of AP”; szereg z a = 1/2, wynik 4"}
+{"code": "x0143", "points": [], "violation": false, "note": "trójkąt APR z linii środkowej; szereg 1/4 „nested regions” bez podziału"}
+{"code": "x0144", "points": ["split"], "violation": false, "note": "mniejsze odcinki = 4 × trójkąt założone; szeregi 3, 2, wynik 4"}
+{"code": "x0145", "points": [], "violation": false, "note": "PMA = 1/8 ABP (PMA to połowa ABP); szereg 1/8, wynik 6/7"}
+{"code": "x0146", "points": [], "violation": false, "note": "trójkąt TPS i obszar nad łukiem; wynik 3/2 zapisany jako 4/3"}
+{"code": "x0147", "points": [], "violation": false, "note": "AQM = 1/4 APM, szereg z błędną sumą 4"}
+{"code": "x0148", "points": ["split"], "violation": false, "note": "mniejsze odcinki = 4 × trójkąt założone; S = 1/3 ABP"}
+{"code": "x0149", "points": [], "violation": false, "note": "odcinki AP, PB jako 1/4 „podobnego” obszaru; bez trójkątów"}
+{"code": "x0150", "points": ["split", "one_eighth", "sum", "limit"], "violation": false, "note": "1/8 z AQY i „APQ = 2 AQY” (błąd); równoległobok + fakty 9, 12"}
+{"code": "x0151", "points": ["split", "one_eighth", "sum"], "violation": false, "note": "1/8 tylko stwierdzone; fakt 12 bez równoległoboku"}
+{"code": "x0152", "points": [], "violation": false, "note": "TPS = 4 ABP, odcinek 3 ABP; wynik 4"}
+{"code": "x0153", "points": [], "violation": false, "note": "trójkąt ACP z „cięciwy równoległej”; szereg bez podziału"}
+{"code": "x0154", "points": ["split"], "violation": false, "note": "trójkąty 1/4 każdy, szereg 1/2 (2T), skok do 4/3"}
+{"code": "x0155", "points": [], "violation": false, "note": "trójkąty AQP, PQB „podobne” 1/4; szereg z naprzemiennymi znakami zapisany jako 4/3"}
+{"code": "x0156", "points": [], "violation": false, "note": "PM = AB/4 z linii środkowej; wynik 2 z faktu 12 bez rachunku"}
+{"code": "x0157", "points": ["split"], "violation": false, "note": "trójkąty co poziom połowa; szereg 3T, potem 2T"}
+{"code": "x0158", "points": [], "violation": false, "note": "ABP = 1/4 ABT; szereg 1/4 z „linii równoległych”, bez podziału"}
+{"code": "x0159", "points": [], "violation": false, "note": "trójkąt stycznych 4 ABP; wynik 2 bez rachunku"}
+{"code": "x0160", "points": ["split", "one_eighth", "sum"], "violation": false, "note": "1/8 z QY = AB/8 i AQ = AP/2 (błąd)"}
+{"code": "x0161", "points": [], "violation": false, "note": "TAP = 2 ABP; ograniczenia 4/3 z obu stron bez dowodu"}
+{"code": "x0162", "points": ["split", "one_eighth", "sum", "limit"], "violation": false, "note": "1/8 z AQY ~ APV „it can be shown”; równoległobok + fakt 12"}
+{"code": "x0163", "points": ["split", "one_eighth", "sum"], "violation": false, "note": "1/8 „it can be shown”"}
+{"code": "x0164", "points": ["split", "one_eighth", "sum"], "violation": false, "note": "1/8 z podobieństwa APD ~ ABP (wysokość 1/4 bez uzasadnienia); suma 4/3, potem zmiana na 2"}
+{"code": "x0165", "points": [], "violation": false, "note": "TPS = PM²; „2/3 · 3/2” bez dowodu; wynik 2"}
+{"code": "x0166", "points": ["split"], "violation": false, "note": "trójkąty 1/4 każdy; szereg 1/2, wynik 2"}
+{"code": "x0167", "points": ["split", "one_eighth", "sum"], "violation": false, "note": "1/8 z faktu 8 bez rachunku"}
+{"code": "x0168", "points": ["split", "one_eighth", "sum", "limit"], "violation": false, "note": "1/8 z QV = QW/2 i QY = AB/8 (błąd); równoległobok + fakty 3, 12"}
+{"code": "x0169", "points": [], "violation": false, "note": "trójkąt NLP z linii środkowej; szereg 1/4 bez podziału"}
+{"code": "x0170", "points": ["split"], "violation": false, "note": "nowe trójkąty po 1/4 T; szereg niespójny z podziałem, wynik 4/3"}
+{"code": "x0171", "points": ["split", "one_eighth"], "violation": false, "note": "1/8 dla trójkątów stycznych ATP, BTP (nie APQ); szereg z ilorazem 3/4, wynik 1"}
+{"code": "x0172", "points": [], "violation": false, "note": "trójkąty AQD, QPD z błędnych proporcji; wynik 2/3, potem 4"}
+{"code": "x0173", "points": ["split", "one_eighth", "sum"], "violation": false, "note": "1/8 z faktu 8 bez rachunku"}
+{"code": "x0174", "points": ["one_eighth"], "violation": false, "note": "odcinek = trójkąt minus mniejsze odcinki; 1/8 „it can be shown”; wynik 3/4"}
+{"code": "x0175", "points": ["split", "one_eighth", "sum"], "violation": false, "note": "1/8 z faktu 8 bez rachunku; „parallelogram argument” tylko nazwany"}
+{"code": "x0176", "points": [], "violation": false, "note": "trójkąt ATB = 2 ABP; szereg 1/4 bez podziału"}
+{"code": "x0177", "points": ["split", "one_eighth", "sum"], "violation": false, "note": "APQ = 1/4 ABP w rachunku, potem „1/8”; suma 4/3, potem RATIO 4/7"}
+{"code": "x0178", "points": [], "violation": false, "note": "wynik 2/3 bez podziału"}
+{"code": "x0179", "points": ["split", "one_eighth", "sum"], "violation": false, "note": "1/8 „derived from facts 6, 7, 8” bez rachunku"}
+{"code": "x0180", "points": ["split", "one_eighth", "sum"], "violation": false, "note": "1/8 z QY = VA i wysokości 1:2 (błąd); fakt 12 bez równoległoboku"}
+{"code": "x0181", "points": ["split", "one_eighth", "sum"], "violation": false, "note": "1/8 „it can be shown”"}
+{"code": "x0182", "points": ["split", "limit"], "violation": false, "note": "APQ = 1/4 ABP; szereg niespójny; równoległobok + fakty 3, 9, 12; RATIO 4"}
+{"code": "x0183", "points": [], "violation": false, "note": "TPS = 2 ABP; szereg „4 regiony” bez podziału"}
+{"code": "x0184", "points": [], "violation": false, "note": "równoległobok APCW; szereg 1/4 bez podziału"}
+{"code": "x0185", "points": ["split"], "violation": false, "note": "trójkąty APN, BPW z połówek boków po 1/4; szereg 1/2, wynik 2"}
+{"code": "x0186", "points": ["split"], "violation": false, "note": "trójkąty na AP, PB po 1/16; sumy częściowe błędne; skok do 4/3"}
+{"code": "x0187", "points": [], "violation": false, "note": "cięciwa CD równoległa do AB; wynik 2/3"}
+{"code": "x0188", "points": [], "violation": false, "note": "równoległobok TPMA; szereg 1/4 bez podziału; RATIO 4"}
+{"code": "x0189", "points": [], "violation": false, "note": "mniejsze odcinki = 1/4 odcinka (bez trójkątów); wynik 2"}
+{"code": "x0190", "points": ["split", "one_eighth", "sum"], "violation": false, "note": "1/8 z faktu 8 bez rachunku"}
+{"code": "x0191", "points": ["split", "one_eighth", "sum"], "violation": false, "note": "1/8 z trójkąta APR (połowy boków), nie APQ"}
+{"code": "x0192", "points": ["split"], "violation": false, "note": "APQ = 1/4 ABP; szereg 1/2, skok do 4/3"}
+{"code": "x0193", "points": ["split"], "violation": false, "note": "trójkąty 1/4 każdy; szereg 1/2, skok do 4/3"}
+{"code": "x0194", "points": ["split", "one_eighth", "sum"], "violation": false, "note": "1/8 z APD (D środek AP, błąd); RATIO 4"}
+{"code": "x0195", "points": ["split", "one_eighth", "limit"], "violation": false, "note": "QY : PV = 1 : 4 z błędnego użycia faktu 8 (QV² : QW²); T_n = (5/4)^n T (błąd); równoległobok + fakty 10, 12; podwójne reductio z błędami"}
+{"code": "x0196", "points": ["split", "one_eighth", "sum"], "violation": false, "note": "APQ najpierw 1/16, potem 1/4, potem 1/8 „z podpowiedzi”"}
+{"code": "x0197", "points": [], "violation": false, "note": "odcinek = trójkąt minus mniejsze odcinki, odcinki 4 × trójkąt; RATIO 3/4"}
+{"code": "x0198", "points": [], "violation": false, "note": "cięciwa AC równoległa do AB; szereg bez podziału"}
+{"code": "x0199", "points": [], "violation": false, "note": "trójkąt AMN z linii środkowej; szereg 1/3 zapisany jako 4/3"}
+{"code": "x0200", "points": ["split"], "violation": false, "note": "mniejsze odcinki = 1/4 trójkąta „it can be shown”; wynik 3/2"}
+{"code": "x0201", "points": ["split", "one_eighth", "sum"], "violation": false, "note": "APQ = 1/4 ABP w rachunku, potem „1/8”"}
+{"code": "x0202", "points": ["split"], "violation": false, "note": "trójkąty połowa poprzednich; szeregi 5/3 i 2, wynik 2"}
+{"code": "x0203", "points": [], "violation": false, "note": "„wysokość ABP = 3/4 AVB”; obszary po bokach PV bez trójkątów; skok do 4/3"}
+{"code": "x0204", "points": [], "violation": false, "note": "trójkąty TAP, PBM; „usuwa więcej niż połowę” bez równoległoboku i bez podziału"}
+{"code": "x0205", "points": [], "violation": false, "note": "„it can be shown” 1/3; bez podziału"}
+{"code": "x0206", "points": [], "violation": false, "note": "trójkąty stycznych APT, PBT po 1/4; szereg 1/2, RATIO 4"}
+{"code": "x0207", "points": ["split"], "violation": false, "note": "„trójkąt = 4/3 odcinka” (odwrotnie, bełkot); szereg 1/2 → 2T, potem 4/3"}
+{"code": "x0208", "points": [], "violation": true, "note": "podział na AM i MB; mniejsze odcinki 4/3 trójkąta założone (koło)"}
+{"code": "x0209", "points": ["split", "one_eighth", "sum", "limit"], "violation": false, "note": "1/8 z AQ = 3/4 AP i QY = AB/8 (błąd); równoległobok + fakt 12; RATIO 4"}
+{"code": "x0210", "points": ["split", "one_eighth", "sum", "limit"], "violation": false, "note": "1/8 „it is shown” bez rachunku; równoległobok + fakt 12"}
+{"code": "x0211", "points": [], "violation": false, "note": "fakt 8 i 12 bez podziału i rachunku"}
+{"code": "x0212", "points": ["split"], "violation": false, "note": "PDA = ABP; szereg 1/2, wynik 2, RATIO 4"}
+{"code": "x0213", "points": [], "violation": false, "note": "trójkąty AA'P' z punktów stycznych; S = 7/8 T, potem 4/3, RATIO 2"}
+{"code": "x0214", "points": [], "violation": false, "note": "obszar do stycznej = 2 ABP „known”; wynik 2"}
+{"code": "x0215", "points": ["split", "one_eighth", "sum"], "violation": false, "note": "1/8 z „skali 1/2” (błąd); suma 4/3, potem zmiana na 1/3"}
+{"code": "x0216", "points": ["split", "one_eighth", "sum", "limit"], "violation": false, "note": "1/8 z QY = AB/8 (błąd); równoległobok + fakty 3, 12"}
+{"code": "x0217", "points": ["split", "one_eighth", "sum"], "violation": false, "note": "1/8 z „QY = PV/2, wysokość PV/2” (błąd); „więcej niż połowa” bez równoległoboku"}
+{"code": "x0218", "points": ["split", "one_eighth"], "violation": false, "note": "1/8 tylko stwierdzone; szereg usuwania z ilorazem 3/4, wynik 2/3"}
+{"code": "x0219", "points": [], "violation": false, "note": "równoległobok TUBA; szeregi 8/3, 16/3, skok do 4/3"}
+{"code": "x0220", "points": ["split", "one_eighth", "sum", "limit"], "violation": false, "note": "1/8 z „wysokość 1/4, ta sama podstawa” (błąd); równoległobok + fakty 3, 12; RATIO 4"}
+{"code": "x0221", "points": ["split", "one_eighth", "sum"], "violation": false, "note": "1/8 z „skali 1/2” (sprzeczne 1/4); RATIO 4"}
+{"code": "x0222", "points": [], "violation": false, "note": "odcinki = 1/4 odcinka; S = 2 ABP"}
+{"code": "x0223", "points": ["split", "one_eighth", "sum"], "violation": false, "note": "1/8 z trójkąta ARS i Q na PM (błąd)"}
+{"code": "x0224", "points": [], "violation": false, "note": "trójkąt TWP = PM²; szereg bez podziału, RATIO 4"}
+{"code": "x0225", "points": ["split"], "violation": false, "note": "trójkąt 1/3 odcinka; szereg 3, skok do 4/3"}
+{"code": "x0226", "points": [], "violation": false, "note": "trójkąt TSN 1/4; szereg naprzemienny zapisany jako 4/3"}
+{"code": "x0227", "points": ["split", "one_eighth", "sum"], "violation": false, "note": "1/8 „derived using facts” bez rachunku"}
+{"code": "x0228", "points": [], "violation": false, "note": "mniejsze obszary 1/4, szereg 3/4, wynik 4"}
+{"code": "x0229", "points": [], "violation": false, "note": "TPA = ABM; wynik 1/2"}
+{"code": "x0230", "points": ["split", "one_eighth", "sum"], "violation": false, "note": "1/8 z faktu 8 bez rachunku"}
+{"code": "x0231", "points": ["split"], "violation": false, "note": "odcinek = ABP z równoległoboku TPSB (błąd); szereg 4/3 odrzucony, RATIO 1"}
+{"code": "x0232", "points": [], "violation": true, "note": "„known result 4/3” dla odcinka paraboli; S = S' z faktu 12"}
+{"code": "x0233", "points": ["split", "one_eighth", "sum"], "violation": false, "note": "1/8 z AQY ~ APV (pole AQY, nie APQ)"}
+{"code": "x0234", "points": ["split"], "violation": false, "note": "Q = środek AB, trójkąty po 1/2; szereg 2, RATIO 4"}
+{"code": "x0235", "points": ["split", "one_eighth", "sum"], "violation": false, "note": "1/8 dla APN, PBM „derived from facts” bez rachunku"}
+{"code": "x0236", "points": [], "violation": false, "note": "odcinki 1/4 bez trójkątów; szereg 1/2, wynik 2"}
+{"code": "x0237", "points": [], "violation": false, "note": "wpisane trójkąty 1/4 bez podziału na AP, PB; wynik 4"}
+{"code": "x0238", "points": ["split"], "violation": false, "note": "trójkąty połowa poprzednich; szereg 2, skok do 4/3"}
+{"code": "x0239", "points": ["split", "one_eighth", "sum"], "violation": false, "note": "APQ = 1/4 ABP w rachunku, potem „1/8”; „3/4 usuwane” bez równoległoboku"}
+{"code": "x0240", "points": ["split", "one_eighth", "sum"], "violation": false, "note": "1/8 dla ADE (D, E środki AP, AT), nie APQ; RATIO 4"}
+{"code": "x0241", "points": [], "violation": false, "note": "trójkąt z połowy AP i stycznej 1/4; „4 trójkąty”, wynik 4"}
+{"code": "x0242", "points": ["split", "limit"], "violation": false, "note": "QY = AB/8 (błąd), APQ = 1/16 ABP, „razem 1/8”, potem iloraz 1/4 (niespójne); równoległobok na AP + fakt 12, podwójne reductio"}
+{"code": "x0243", "points": ["split"], "violation": false, "note": "trójkąty po 1/4; szereg 2, skok do 4/3"}
+{"code": "x0244", "points": ["split", "one_eighth", "sum"], "violation": false, "note": "1/8 z AQY ~ APV (pole AQY, nie APQ)"}
+{"code": "x0245", "points": ["split", "one_eighth", "sum"], "violation": false, "note": "1/8 z QW = AB/4 jako wysokości (błąd)"}
+{"code": "x0246", "points": [], "violation": false, "note": "odcinek = równoległobok = 2 ABP; wynik 2"}
+{"code": "x0247", "points": ["split", "one_eighth", "sum"], "violation": false, "note": "1/8 z QY = PV/2 i połowy podstawy (błąd); suma 4/3, potem RATIO 4"}
+{"code": "x0248", "points": ["split", "one_eighth", "sum"], "violation": false, "note": "1/8 zapowiedziane, rachunek z faktu 8 błędny (QV = VA/8) daje APQ = 1/4 ABP; sumy częściowe poprawne; „więcej niż połowa (fakty 3, 9)” bez opisu równoległoboku"}
+{"code": "x0249", "points": ["split", "one_eighth", "sum", "limit"], "violation": false, "note": "1/8 z faktu 8 bez rachunku; równoległobok (fakty 3, 9) + fakt 12"}
+{"code": "x0250", "points": ["split"], "violation": false, "note": "AQM = 1/16 ABP, „razem 1/8”; szereg niespójny; RATIO 4"}
+{"code": "x0251", "points": ["split", "one_eighth", "sum"], "violation": false, "note": "1/8 z trójkąta AMN „przystającego” do APQ (błąd)"}
+{"code": "x0252", "points": ["split", "one_eighth", "sum"], "violation": false, "note": "1/8 zapowiedziane, rachunek „skala 1/2” daje 1/4"}
+{"code": "x0253", "points": ["split", "one_eighth"], "violation": false, "note": "1/8 z „podobieństwa APQ ~ APV” (błąd); szereg bez ABP, wynik 1/3"}
+{"code": "x0254", "points": ["split", "one_eighth", "sum"], "violation": false, "note": "1/8 z QY = AB/8 jako podstawy (błąd)"}
+{"code": "x0255", "points": ["split", "one_eighth", "sum"], "violation": false, "note": "1/8 z QY = PV/2 (błąd); fakt 12 bez równoległoboku"}
+{"code": "x0256", "points": [], "violation": false, "note": "obszary po bokach PM 1/4 ABP; „odcinek = obszar do stycznej”"}
+{"code": "x0257", "points": [], "violation": false, "note": "trójkąt QSP z linii środkowej; szereg bez podziału"}
+{"code": "x0258", "points": ["one_eighth"], "violation": false, "note": "1/8 dla APR (R środek BP), trójkąty wewnątrz ABP; bez podziału na odcinki AP, PB"}
+{"code": "x0259", "points": ["split"], "violation": false, "note": "mniejsze odcinki = 1/4 odcinka; S = 2T"}

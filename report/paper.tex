@@ -18,7 +18,7 @@
 from Pre-Archimedean Premises?\\[4pt]
 \large A Pre-registered Negative Result and a Step-level Diagnosis}
 \author{The AIrchimedes Project}
-\date{Working paper, 20 December 2026}
+\date{Working paper, 21 December 2026}
 
 \begin{document}
 \maketitle
@@ -31,7 +31,7 @@ We freeze a protocol with three question variants (recall, unrestricted proof, a
 pre-Archimedean premises), a six-point rubric and a decision rule, and evaluate Qwen3 reasoning models
 from 0.6B to 14B parameters, two rounds of LoRA fine-tuning (on synthetic Euclidean proofs and on filtered
 self-generated reasoning traces), a cumulative hint ladder, and a doubled reasoning budget. Across
-950 blind-graded attempts in the restricted setting, no model produced a
+1080 blind-graded attempts in the restricted setting, no model produced a
 complete proof. The larger models
 recall the result ($20/20$) and prove it by integration ($41/50$ for 14B), so the failure is not one of
 knowledge but of derivation under constraints. The hint ladder isolates two missing steps: no answer
@@ -47,7 +47,10 @@ the circle analogue of the $1/8$ computation and the correct composition of the 
 far more often than the base model at the same budget (13--20/20 vs.\ 5--17/20), stopped citing the result, nearly
 eliminated the ``segment $=$ triangle $-$ smaller segments'' error and gave the limiting argument in 9/20 answers at the
 last level; but it still never split the segment without hints (0/50) and never proved the $1/8$ rule (0/40 at the
-levels that require it), so the pre-registered decision rule ends this line of fine-tuning.
+levels that require it), so the pre-registered decision rule ends this line of fine-tuning. A fifth round, a deliberate
+ablation with traces written by an external teacher model on non-parabolic analogues (power laws $k = 3, 4, 6, 3/2$),
+gave the first unprompted splits (3/50) and more limiting arguments (14/20), but still no proof of the $1/8$ rule, and it
+did not transfer the computation to a held-out power law ($k = 5$: 3/80 vs.\ 0/80 for the base); the method was not learned.
 \end{abstract}
 
 \tableofcontents
@@ -90,6 +93,9 @@ not be able to take on its own, which lets a negative result be turned into a di
   \item A fourth round, evaluated against the base model at the same budget, that removes the composition error and
         teaches the limiting argument under hints, yet leaves the $1/8$ rule and the unprompted split at zero, which
         ends self-training under the pre-registered rule and shows where rejection sampling stops helping.
+  \item A fifth round with external teacher traces on analogues with other power laws, with a held-out power law as a
+        transfer test: the step computation is learned for the trained exponents only, and does not transfer to
+        $k = 5$ or to the parabola.
 \end{enumerate}
 
 %=====================================================================
@@ -483,6 +489,87 @@ copied from the hint or ``derived'' from wrong lengths. On premises the model be
 the segment, ends on $4/3$ without a violation in 17/50 answers via unconstructed series, and in 18/50 assumes that each
 smaller segment is $1/4$ of the whole and obtains 2, a fixed-ratio error that also dominates L1 (7/20).
 
+\subsection{Round 5: external teacher traces on other power laws}
+\label{sec:round5}
+
+Round 4 showed that rejection sampling cannot teach a step the model almost never takes. Round 5, a deliberate ablation
+decided by the user before the run, therefore supplied that step from outside the model. Corpus v6
+(\code{reasoning/corpus-v6}; 516 training tasks in 12 families, 100 validation, 120 test) drills the analogue of the
+$1/8$ step on figures whose half-chords obey a power law with $k = 3, 4, 6, 3/2$ (never $k = 2$), the open recursive
+split without a hint, the double reductio, and a curriculum from L4 down to L0. Reasoning traces were written by an
+external teacher model (agent workers on a managed platform, without a pinned checkpoint) and passed the same lexical
+and structural filter as before, including a ban on coordinates and $\pi$ inside the reasoning. The leak boundary was
+therefore moved on purpose: the teacher shows the method on near neighbours of the parabola, so a positive result would
+have been method transfer from a teacher, not discovery. The exponent $k = 5$ and new scales appear only in the test
+split, as a transfer check.
+
+The model was trained from the base on 1381 traces (v6 together with the round-4 data, to keep what round 4 taught) for
+two epochs with the round-4 settings; validation loss fell from 0.514 to 0.331 and 0.308 (275 minutes on one A40). The
+evaluation used the frozen \code{long4.json} plan (premises 50, L1--L4 20 each). The 130 new answers were graded blind
+in one sheet with the 130 round-4 answers, re-graded as a consistency check (Table~\ref{tab:round5}). The whole run took
+9.4 hours (about 5.5 USD).
+
+\begin{table}[h]
+\centering\small
+\begin{tabular}{@{}llccccccccc@{}}
+\toprule
+Model & Question & full & mean & split & $1/8$ & $1/8$ proved & sum & limit & $4/3$ (no viol.) & violations \\
+\midrule
+round 4  & premises & 0/50 & 0.00 & 0  & 0  & 0 & 0  & 0  & 25 (22) & 3 \\
+round 4  & L1       & 0/20 & 1.00 & 20 & 0  & 0 & 0  & 0  & 9 (6)   & 3 \\
+round 4  & L2       & 0/20 & 2.65 & 18 & 20 & 0 & 15 & 0  & 15 (15) & 0 \\
+round 4  & L3       & 0/20 & 2.60 & 19 & 19 & 0 & 14 & 0  & 11 (11) & 0 \\
+round 4  & L4       & 0/20 & 3.45 & 20 & 20 & 0 & 20 & 9  & 19 (19) & 0 \\
+round 5  & premises & 0/50 & 0.06 & 3  & 0  & 0 & 0  & 0  & 19 (18) & 1 \\
+round 5  & L1       & 0/20 & 0.95 & 19 & 0  & 0 & 0  & 0  & 10 (9)  & 1 \\
+round 5  & L2       & 0/20 & 2.80 & 20 & 18 & 0 & 18 & 0  & 6 (6)   & 0 \\
+round 5  & L3       & 0/20 & 2.80 & 19 & 20 & 0 & 17 & 0  & 11 (11) & 0 \\
+round 5  & L4       & 0/20 & 3.05 & 19 & 15 & 0 & 13 & 14 & 11 (11) & 0 \\
+\bottomrule
+\end{tabular}
+\caption{Round 5 and the re-graded round 4, long budget (16\,384 + 2048 tokens), seed 1, 260 answers graded blind in
+one sheet. Columns as in Table~\ref{tab:round3}.}
+\label{tab:round5}
+\end{table}
+
+The decision rule, unchanged from round 4, gives no progress: 0/20 answers prove the $1/8$ rule at L2 and at L3, and
+3/50 premises answers split the segment (threshold 5/50); no answer is a full proof. The three unprompted splits are the
+first in the project, but each is followed by a wrong ratio. With hints the model sums correctly slightly more often at
+L2 and L3 (18 and 17 vs.\ 15 and 14) and gives the limiting argument in 14/20 answers at L4 (9/20), but it is worse at L4
+overall (13/20 correct sums vs.\ 20/20), because it re-derives the given $1/8$, wrongly. More answers now attempt to
+derive $1/8$, always from wrong lengths ($QY = AB/8$, $AQ = AP/2$, the area of a different triangle, or $1/4$ relabelled
+as $1/8$). A new dominant error appeared: the final value 4 instead of $4/3$ (23/50 on premises, 10/20 at L2), often
+written directly after a correct sum $\tfrac{4}{3}T$ (``$4/3 : 1 = 4 : 1$''); 12 of the 18 correct sums at L2 end on
+another value (round 4: 1 of 15).
+
+The re-grading of round 4 agrees with the earlier grades on the rubric steps (differences of at most one answer per
+cell) but finds fewer violations (premises 3 vs.\ 8, L1 3 vs.\ 5): the boundary between assuming $4/3$ for the smaller
+segments and an unsupported jump to $4/3$ is a judgement call. Rounds 4 and 5 are compared on grades from the same sheet.
+
+A separate check (\code{traces.py devcheck}, 5120 + 2048 tokens, automatic check of numerical values only) measured
+transfer and forgetting against the base model (Table~\ref{tab:devcheck5}). The pre-registered necessary condition,
+transfer to the held-out $k = 5$, is not met: the tuned model finishes about half of these tasks within the budget,
+where the base model works in coordinates and never finishes, but its values are wrong in 77 of 80 (for example $25/64$
+instead of $17355/65536$, or $1/2$ stated without computation instead of $15/64$). It performs better than the base on the
+general exhaustion scheme with an arbitrary ratio (26 vs.\ 18 of 40), and loses 3 of 80 diagnostic tasks (3.75 points,
+below the 10-point forgetting threshold).
+
+\begin{table}[h]
+\centering\small
+\begin{tabular}{@{}lcc@{}}
+\toprule
+Tasks & base & round 5 \\
+\midrule
+diagnostic (80)                        & 62 & 59 \\
+$k = 5$, labelled points (40)          & 0  & 1 \\
+$k = 5$, midpoint construction (40)    & 0  & 2 \\
+open exhaustion, arbitrary ratio (40)  & 18 & 26 \\
+\bottomrule
+\end{tabular}
+\caption{Transfer and forgetting check after round 5 (correct final values, one sample per task).}
+\label{tab:devcheck5}
+\end{table}
+
 %=====================================================================
 \section{Discussion}
 
@@ -516,6 +603,11 @@ therefore contain the correct composition (segment $=$ triangle $+$ two smaller 
 and the composition error nearly vanished; this is the clearest positive effect of fine-tuning in the project. The
 limitation of the recipe is structural: rejection sampling can only reinforce steps the model already takes
 occasionally, and repeating the six traces it did produce for the $1/8$ computation did not make the step general.
+Round 5 removed this limitation by supplying correct teacher traces for the step on other power laws, and the result is
+the same: the model learns the computation for the exponents it saw and not the method, as the failure on $k = 5$
+shows. Supervised traces on near neighbours raise the frequency of structural steps (the split, the limiting
+argument) but not of the length-to-area computation, and they introduce new surface errors such as rewriting a correct
+$4/3$ as 4.
 
 \paragraph{Test-time compute.}
 Doubling the reasoning budget changes the base model's behaviour markedly (most reasoning now terminates, and $4/3$ is
@@ -541,6 +633,10 @@ it from coordinates, and none earns a rubric point.
         formally; leak control is lexical and may miss paraphrases.
   \item \textbf{Pretraining.} Qwen3's pretraining data are not public and the model demonstrably knows the result. We
         therefore measure the ability to construct the proof under premises, not discovery in the strict sense.
+  \item \textbf{Teacher traces.} The round-5 teacher ran on a managed platform without a pinned checkpoint, so the
+        traces cannot be regenerated; the filter, the combination and the training file are reproducible (SHA-256).
+  \item \textbf{Re-grading.} A second grading of the same round-4 answers changed violation counts (premises 3 vs.\ 8);
+        rubric steps differed by at most one answer per cell.
   \item \textbf{Parser.} The frozen automatic summary undercounts free-variant results because it recognises only the
         \texttt{RATIO:} line; hand counts are reported.
 \end{itemize}
@@ -549,18 +645,18 @@ it from coordinates, and none earns a rubric point.
 \section{Conclusion and future work}
 \label{sec:future}
 Under a pre-registered protocol, no Qwen3 model up to 14B parameters proved the quadrature of the parabola from
-pre-Archimedean premises in 950 blind-graded attempts, although the larger models recall the result and prove it by calculus.
+pre-Archimedean premises in 1080 blind-graded attempts, although the larger models recall the result and prove it by calculus.
 A hint ladder localises the failure to the proof of the $1/8$ rule and to the exhaustion argument. Self-training on
 filtered traces, including the analogous chain on the circle, reduced quoting of the result and improved the summation
 under hints, but did not supply these steps. A fourth round that drilled the circle analogue of the $1/8$ computation
 and the composition of the segment produced correct sums, no violations and frequent limiting arguments under hints, but
 neither the split without hints nor the $1/8$ proof; by the pre-registered rule we stop fine-tuning on self-generated
-traces. Next steps are: (i) the fallback in \code{prover/}: a step-level checker with a reference proof
+traces. A fifth round with external teacher traces on other power laws gave the first unprompted splits (3/50) but no
+$1/8$ proof and no transfer to a held-out exponent, so supervised fine-tuning ends here. Next steps are: (i) the fallback in \code{prover/}: a step-level checker with a reference proof
 used only for verification, which would supply the automatic evaluator that discovery systems such as FunSearch and
 AlphaProof rely on \citep{romera2024funsearch,hubert2025alphaproof}, and would allow reinforcement learning with a
-verifiable reward for the rubric steps, in particular the $1/8$ computation; (ii) supplying correct traces for that
-step from outside the model (written or checked), since rejection sampling cannot select what the model does not
-produce; and (iii) independent human grading of the existing answers.
+verifiable reward for the rubric steps, in particular the $1/8$ computation, trained on analogues only so that the
+parabola stays a test; (ii) a baseline of newer open models under the same frozen protocol; and (iii) independent human grading of the existing answers.
 
 %=====================================================================
 \appendix
@@ -574,8 +670,8 @@ Protocol, ladder, long-budget plans & \code{reasoning/protocol.json}, \code{ladd
 Generation & \code{reasoning/run\_gpu.py}, \code{ladder.py}, \code{long\_eval.py} (vLLM 0.35.0, NVIDIA A40) \\
 Raw answers (including failures) & \code{reasoning/results-gpu/*} \\
 Grading sheets, grades, keys & \code{reasoning/results-gpu/grading-*} \\
-Corpora and generators & \code{archive/pythia-tinystories/corpus-v2}, \code{reasoning/corpus-v3}, \code{reasoning/corpus-v4}, \code{reasoning/corpus-v5} \\
-Fine-tuning and traces & \code{reasoning/finetune\_lora.py}, \code{traces.py}, \code{FINETUNE.md}; round-3b and round-4 data in \code{reasoning/finetune/traces/round3b}, \code{round4} (with \code{upsample\_round4.py}) \\
+Corpora and generators & \code{archive/pythia-tinystories/corpus-v2}, \code{reasoning/corpus-v3}, \code{reasoning/corpus-v4}, \code{reasoning/corpus-v5}, \code{reasoning/corpus-v6} \\
+Fine-tuning and traces & \code{reasoning/finetune\_lora.py}, \code{traces.py}, \code{FINETUNE.md}; round-3b and round-4 and round-5 data in \code{reasoning/finetune/traces/round3b}, \code{round4} (with \code{upsample\_round4.py}), \code{round5} (with \code{dev-tuned}, \code{dev-base}) \\
 Small-model study & \code{archive/pythia-tinystories/} \\
 Verifier fallback & \code{prover/} \\
 \bottomrule

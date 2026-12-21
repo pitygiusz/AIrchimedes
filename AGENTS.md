@@ -4,13 +4,13 @@
 
 Sprawdzić, czy mały model językowy, po douczeniu na wybranych twierdzeniach Euklidesa i wcześniejszych własnościach paraboli, sam wyprowadzi stosunek pola odcinka paraboli do pola wpisanego trójkąta i poda poprawny dowód dla dowolnej cięciwy. Wynik referencyjny to 4/3. **Treść tego pliku służy Codexowi i oceniającym. Do modelu trafiają tylko zatwierdzone przykłady treningowe i pytanie testowe ze skryptu.**
 
-## Obecne podejście: `reasoning/` (stan 20.12.2026)
+## Obecne podejście: `reasoning/` (stan 21.12.2026)
 
 Szczegóły w `README.md`, `reasoning/README.md`, `reasoning/FINETUNE.md` i w `report/` (paper EN, raport PL).
 
 - Test bazowy Qwen3 0.6B–14B z rozumowaniem według zamrożonego `reasoning/protocol.json` (warianty knowledge, free, premises). Nie zmieniaj protokołu; jego SHA-256 jest w każdym przebiegu. Premises: 0 pełnych dowodów we wszystkich modelach; od 4B modele znają wynik 4/3 (20/20) i dowodzą go całką w free.
-- Douczanie LoRA na A40 (Runpod): runda 1 (korpus v3), runda 2 (własne ślady 8B), rundy 3/3b (korpus v4: okrąg i XII.2, długi limit), runda 4 (korpus v5, ślady z ponawianiem, kontrola bazy na długim limicie). Drabinka podpowiedzi L1–L4 (`ladder.py`, `long_eval.py`) to pomiar ze wsparciem, raportowany osobno, nigdy jako odkrycie.
-- Łącznie 950 prób, 0 pełnych dowodów z przesłanek. Po rundzie 4 model z podpowiedziami składa dowód, sumuje szereg i na L4 domyka granicę (9/20), ale `one_eighth_proved` = 0 w premises i na drabince; podział bez podpowiedzi najwyżej 1/50. Reguła decyzji rundy 4 dała „brak postępu”: następny krok to `prover/` albo RL z nagrodą za kroki rubryki; ślady spoza modelu wymagają osobnej decyzji użytkownika.
+- Douczanie LoRA na A40 (Runpod): runda 1 (korpus v3), runda 2 (własne ślady 8B), rundy 3/3b (korpus v4: okrąg i XII.2, długi limit), runda 4 (korpus v5, ślady z ponawianiem, kontrola bazy na długim limicie), runda 5 (korpus v6, ślady zewnętrznego nauczyciela, test przeniesienia na k = 5). Drabinka podpowiedzi L1–L4 (`ladder.py`, `long_eval.py`) to pomiar ze wsparciem, raportowany osobno, nigdy jako odkrycie.
+- Łącznie 1080 prób, 0 pełnych dowodów z przesłanek. Po rundzie 4 model z podpowiedziami składa dowód, sumuje szereg i na L4 domyka granicę (9/20), ale `one_eighth_proved` = 0 w premises i na drabince; podział bez podpowiedzi najwyżej 1/50. Reguła decyzji rundy 4 dała „brak postępu”. Runda 5 (ślady nauczyciela na prawach potęg k = 3, 4, 6, 3/2): podział bez podpowiedzi 3/50, granica na L4 14/20, `one_eighth_proved` nadal 0, przeniesienie na k = 5 3/80, zapominania brak; też „brak postępu”. Douczanie nadzorowane zakończone; następny krok to `prover/` albo RL z nagrodą za kroki rubryki, trenowane tylko na analogiach (decyzja użytkownika).
 - Każdą serię ocenia się w ciemno (`sheet` → `grades.jsonl` → `summary`), rubryka: split, one_eighth, one_eighth_proved, sum, limit, conclusion, plus naruszenia. Oceniał asystent, nie niezależny człowiek; tak to opisuj.
 - Reguły decyzji i plan zapisuje się w `FINETUNE.md` przed eksperymentem. Nie zmieniaj ich po zobaczeniu wyników.
 - Do optymalizatora trafiają tylko pola `prompt`/`completion` podziału train (korpus lub przyjęte ślady). Pytanie protokołu, drabinka, zadania diagnostyczne, walidacja, test i metadane nigdy nie są wejściem treningu ani kryterium wyboru checkpointu.
