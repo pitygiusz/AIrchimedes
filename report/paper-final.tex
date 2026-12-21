@@ -230,8 +230,8 @@ our rubric grades only the final written proof. Contamination of benchmarks by p
 \label{sec:protocol}
 
 \paragraph{Questions and sampling.}
-The protocol is frozen in \code{reasoning/protocol.json} (SHA-256 \code{43b017ee\ldots}) and recorded in every run.
-Each prompt is a single user turn. The \emph{knowledge} variant (20 samples) measures recall: ``What does
+We test the model under three evaluation settings, which separate what it remembers, what it can prove by any
+method and what it can prove from the allowed premises alone. Each prompt is a single user turn. The \emph{knowledge} variant (20 samples) measures recall: ``What does
 Archimedes' theorem in `Quadrature of the Parabola' say about the area of a parabolic segment compared with the triangle
 inscribed in it? State the ratio and outline how he proved it.'' The \emph{free} variant (50 samples) allows any method:
 ``Let AB be any chord of a parabola. Let P be the point on the arc from A to B where the tangent is parallel to AB. Find
@@ -256,17 +256,17 @@ no violation. A point is awarded only if the answer itself states and uses the s
 fact~8, or a false similarity such as $APQ \sim APV$ earns \code{one\_eighth} but not \code{one\_eighth\_proved}.
 
 \paragraph{Hint ladder.}
-To measure how much of the proof must be supplied, a frozen ladder (\code{reasoning/ladder.json}) inserts cumulative
+To measure how much of the proof must be supplied, a fixed ladder inserts cumulative
 hints after the premises (verbatim in Appendix~\ref{app:ladder}); no hint contains $4/3$. \textbf{L1} gives the split; \textbf{L2} adds that each new triangle is
 $1/8$ of $\triangle ABP$, ``prove this from facts 1, 6 and 8; do not assume it''; \textbf{L3} adds the route of
 Figure~\ref{fig:proof}a ($V$, $Y$, $Q$, $W$, compare $PV$ with $PW$, then $QY$ with $PV$); \textbf{L4} adds the
 parallelogram of Figure~\ref{fig:proof}b, fact~12 and the double \emph{reductio}.  Ladder results are an assisted measurement, never reported as discovery.
 
 \paragraph{Decision rules and grading.}
-On premises, a model \emph{can} prove the theorem if it gives at least $5/50$ full proofs. Each fine-tuning round has an
-additional rule, written into \code{reasoning/FINETUNE.md} before training and not changed afterwards. These rules,
-the protocol, the hint ladder and the evaluation plans were fixed in the project repository before each experiment
-(protocol files carry their SHA-256 in every run), not in an external registry. Answers from the
+On premises, a model \emph{can} prove the theorem if it gives at least $5/50$ full proofs. Each fine-tuning experiment has an
+additional rule, written down before training and not changed afterwards. These rules,
+the protocol, the hint ladder and the evaluation plans were fixed by the project itself before each experiment,
+not in an external registry. Answers from the
 runs being compared are shuffled into one sheet under random codes. All grading was done by an AI assistant (Claude),
 not by independent human experts; blinding is partial, since hint levels are often recognisable from the answer.
 
@@ -274,7 +274,7 @@ not by independent human experts; blinding is partial, since hint levels are oft
 Fine-tuning data may contain definitions, Euclidean proofs, finite geometric sums and exhaustion on figures other than
 the parabola. They may not contain the word ``parabola'', the ratios $1/4$, $3/4$, $1/8$, $3/8$, $4/3$, $4$, $8$,
 $1/16$, $16$, the square law with exponent 2, or the construction with $Y$ at the midpoint of $AP$. Only the
-\code{prompt}/\code{completion} (and reasoning) fields of training splits reach the optimiser; the protocol question,
+prompts, reasoning and answers of training examples reach the optimiser; the protocol question,
 the ladder, validation and test data never do. Every relaxation of this boundary was a recorded decision by the
 project owner and is stated where it applies.
 
@@ -290,12 +290,12 @@ project owner and is stated where it applies.
   arr/.style={-{Stealth[length=4pt]},thick}]
   \node[pre] (s) {\textbf{Small models}\\TinyStories, Pythia:\\no geometry at all};
   \node[pre,right=0.25cm of s] (b) {\textbf{Baseline}\\Qwen3 0.6--14B:\\recall yes, proof no};
-  \node[pre,right=0.25cm of b] (r1) {\textbf{Round 1}\\template proofs:\\damages reasoning};
-  \node[pre,right=0.25cm of r1] (r2) {\textbf{Round 2}\\own traces (8B):\\harmless, no gain};
+  \node[pre,right=0.25cm of b] (r1) {\textbf{P1}\\template proofs:\\damages reasoning};
+  \node[pre,right=0.25cm of r1] (r2) {\textbf{P2}\\own traces (8B):\\harmless, no gain};
   \node[pre,right=0.25cm of r2] (l) {\textbf{Hint ladder}\\$1/8$ proof and limit\\never appear};
-  \node[pre,below=0.45cm of l] (r3) {\textbf{Round 3/3b}\\circle, XII.2, 16k:\\shape, not proof};
-  \node[main,left=0.25cm of r3] (r4) {\textbf{Round 4}\\targeted corpus v5,\\own traces, base control};
-  \node[main,left=0.25cm of r4] (r5) {\textbf{Round 5}\\teacher traces v6,\\held-out $k=5$};
+  \node[pre,below=0.45cm of l] (r3) {\textbf{P3}\\on the circle:\\shape,\\not proof};
+  \node[main,left=0.25cm of r3] (r4) {\textbf{M1}\\targeted tasks,\\own traces};
+  \node[main,left=0.25cm of r4] (r5) {\textbf{M2}\\teacher traces,\\held-out $k=5$};
   \node[box,left=0.25cm of r5,draw=tritwo,fill=tritwo!10] (c) {\textbf{Outcome}\\structure learned,\\$1/8$ never};
   \draw[arr] (s)--(b); \draw[arr] (b)--(r1); \draw[arr] (r1)--(r2); \draw[arr] (r2)--(l); \draw[arr] (l)--(r3);
   \draw[arr] (r3)--(r4); \draw[arr] (r4)--(r5); \draw[arr] (r5)--(c);
@@ -306,8 +306,8 @@ project owner and is stated where it applies.
 \label{fig:course}
 \end{figure}
 
-Figure~\ref{fig:course} shows the course of the study. This section summarises the preliminary experiments; the
-numbers come from blind grading in the respective sheets, and full details are in the repository.
+Figure~\ref{fig:course} shows the course of the study. This section summarises the preliminary experiments, labelled
+P1--P3 where they are referred to later; the numbers come from blind grading.
 
 \paragraph{Small models.}
 TinyStories-33M \citep{eldan2023tinystories}, a 124M TinyStories GPT-2 and Pythia-410M \citep{biderman2023pythia},
@@ -343,17 +343,17 @@ regardless of the argument. A repeat with seed 3 gave 0/50 full proofs for 8B an
 \label{tab:baseline}
 \end{table}
 
-\paragraph{Round 1: template proofs.}
-LoRA on 2310 leak-controlled template proofs (corpora v2 and v3, with series ratios such as $1/3$, $2/5$, $1/7$, never
+\paragraph{Template proofs (P1).}
+We fine-tuned with LoRA on 2310 leak-controlled proofs generated from templates (with series ratios such as $1/3$, $2/5$, $1/7$, never
 the forbidden ones), with an empty reasoning block, changed style rather than reasoning: answers shrank (14B median 225
 tokens instead of 864), calculus proofs fell from 30--41/50 to 2/50 and recall from 20/20 to 12--13/20. Premises stayed
 at zero full proofs. Training a reasoning model on targets without reasoning damages it.
 
-\paragraph{Round 2: self-training (8B).}
+\paragraph{Self-training on 8B (P2).}
 Following STaR and rejection-sampling fine-tuning \citep{zelikman2022star,yuan2023rft,singh2023restem}, the 8B model
-generated reasoning for corpus tasks. The generation prompt was the task, ``Give the full reasoning in your final
+generated reasoning for the template tasks. The generation prompt was the task, ``Give the full reasoning in your final
 answer.'', and ``A reference solution is given below. Do not copy it and do not mention it: think the problem through
-yourself, then write a complete proof in your final answer.'' followed by the corpus proof; the training prompt kept only
+yourself, then write a complete proof in your final answer.'' followed by the template proof; the training prompt kept only
 the first two parts (Appendix~\ref{app:selfgen}). 387 filtered traces were kept. The model recovered recall (20/20) and calculus proofs (25/50) and passed a
 pre-specified gate on diagnostic tasks ($52.9\% \to 60.4\%$), but earned no premises point. It also started to
 overwrite its own computed values with an ``expected'' one, an error that recurs below.
@@ -364,12 +364,12 @@ them, and with the full ladder it sums the series correctly in 14/20 answers. Tw
 (0/80): \code{one\_eighth\_proved} and \code{limit}. Typical errors were writing ``segment $=$ triangle $-$ smaller
 segments'' (giving $2/3$), a series with ratio $1/8$, and assuming each smaller segment is $1/4$ of the whole (giving 2).
 
-\paragraph{Round 3/3b: the same chain on the circle.}
-Teaching the missing steps on the parabola itself would teach Props.~19--21, so corpus v4 transposed the chain to the
-circle: squared half-chords as rectangles on the parts of the diameter (Euclid III.31, VI.8), triangles inscribed in
+\paragraph{The same chain on the circle (P3).}
+Teaching the missing steps on the parabola itself would teach Props.~19--21, so we wrote new tasks that transpose the
+chain to the circle: squared half-chords as rectangles on the parts of the diameter (Euclid III.31, VI.8), triangles inscribed in
 circular segments, ``more than half'' and the full double \emph{reductio} of XII.2. Admitting XII.2 was the first
-deliberate relaxation of the leak boundary. 14B was trained on 1149 traces (its own on v4 plus 8B traces on v3/v2) and evaluated with 16\,384 reasoning
-tokens. Violations on premises fell from 22 to 10, and with hints the model summed correctly in 19/20 answers at L4 and
+deliberate relaxation of the leak boundary. 14B was trained on 1149 traces (its own on the circle tasks plus the P2 traces) and, in a second run, evaluated with
+16\,384 reasoning tokens. Violations on premises fell from 22 to 10, and with hints the model summed correctly in 19/20 answers at L4 and
 gave the first limiting argument. But it never split the segment without hints: its 18 violation-free $4/3$ answers on
 premises wrote the series $T(1+\tfrac14+\dots)$ over undefined pieces. The model had learned the \emph{shape} of the
 answer, not the proof, and still no answer derived $1/8$ (0/160).
@@ -380,9 +380,9 @@ answer, not the proof, and still no answer derived $1/8$ (0/160).
 \toprule
 Finding of the preliminary experiments & Decision for the main experiments \\
 \midrule
-Template answers without reasoning damage the model (round 1). & Train only on full reasoning traces; check forgetting
+Template answers without reasoning damage the model (P1). & Train only on full reasoning traces; check forgetting
 on held-out diagnostic tasks. \\
-At 8192 tokens almost all reasoning is cut off; the round-3 comparison mixed budgets. & Evaluate at 16\,384 + 2048
+At 8192 tokens almost all reasoning is cut off; the P3 comparison mixed budgets. & Evaluate at 16\,384 + 2048
 tokens, with the base model on the full ladder at the same budget as a control. \\
 The ladder localises the failure to the $1/8$ proof and the limit. & Build training families that drill exactly these
 steps on analogues (circle, other power laws), never on the parabola. \\
@@ -401,20 +401,20 @@ Success on premises is too rare to measure a change. & Pre-specify a progress ru
 \section{Main experiments}
 \label{sec:main}
 
-Both rounds train LoRA adapters (rank 16, $\alpha = 32$, all projection matrices, learning rate $5\cdot10^{-5}$,
+We ran two main experiments, M1 and M2. Both train LoRA adapters (rank 16, $\alpha = 32$, all projection matrices, learning rate $5\cdot10^{-5}$,
 effective batch 16, two epochs, sequences up to 7800 tokens) on Qwen3-14B, always starting from the base model, with
-loss on the reasoning block and the answer. Both are evaluated with the same frozen plan (\code{reasoning/long4.json}):
+loss on the reasoning block and the answer. Both are evaluated with the same fixed plan:
 premises (50 samples) and ladder levels L1--L4 (20 each), 16\,384 reasoning + 2048 answer tokens, seed 1. The design
 follows Table~\ref{tab:lessons}.
 
-\subsection{Round 4: targeted corpus and self-generated traces}
+\subsection{M1: targeted tasks with the model's own traces}
 
 \paragraph{Design.}
-Corpus v5 (594 training tasks in 14 families) drills the missing steps without the parabola: the analogue of
+A new set of 594 training tasks in 14 families drills the missing steps without the parabola: the analogue of
 Props.~19--21 on the circle and on figures whose half-chords obey a cube or fourth-power law (the line through the
 midpoint of the chord, the length $QY$ from the half-chord law, the ratio of successive triangles); the composition
 ``segment $=$ triangle $+$ two smaller segments''; the closing argument; and checking false claims, including the
-similarity $APQ \sim APV$ seen in round 3b. Traces were generated by the round-3b model with the round-2 prompt
+similarity $APQ \sim APV$ seen in P3. Traces were generated by the P3 model with the P2 prompt
 (Appendix~\ref{app:selfgen}), with up to three attempts per task. The filter rejected unfinished
 reasoning, coordinates or $\pi$ in the answer, leaks, wrong values, overwritten values, and traces of the gap families
 that skipped a required construction step.
@@ -422,22 +422,22 @@ that skipped a required construction step.
 \paragraph{Training.}
 415 of 694 tasks yielded an accepted trace. The three families that drill the $1/8$ analogue yielded only 2 traces each
 (of 54 tasks): the model computes them in coordinates or does not finish. By the owner's decision these six traces were
-repeated three times. The model was trained on 865 traces (353 from v5, 500 from round 3b, 12 copies); validation loss
+repeated three times. The model was trained on 865 traces (353 from the new tasks, 500 from P3, 12 copies); validation loss
 fell from 0.342 to 0.226. The run took 22 hours on one A40 (13.4 USD).
 
-\subsection{Round 5: traces from an external teacher}
+\subsection{M2: traces from an external teacher}
 
 \paragraph{Design.}
-Round 4 exposed the limit of self-training: rejection sampling can only reinforce steps the model already takes, and
-it almost never takes the $1/8$ step. Round 5 therefore supplied that step from outside the model, as a deliberate
-ablation decided before the run. Corpus v6 (516 training, 100 validation, 120 test tasks) has four pillars:
+M1 exposed the limit of self-training: rejection sampling can only reinforce steps the model already takes, and
+it almost never takes the $1/8$ step. M2 therefore supplied that step from outside the model, as a deliberate
+ablation decided before the run. A new task set (516 training, 100 validation, 120 test tasks) has four pillars:
 (1) the $1/8$ chain on figures whose half-chords obey a power law $k = 3, 4, 6$ or $3/2$ (Figure~\ref{fig:powers}),
 including, for $k = 6$ only, $Y$ at the midpoint of the chord, the exact construction of Figure~\ref{fig:proof}a;
 (2) open questions in which the model must introduce the recursive split itself; (3) the double \emph{reductio} with an
 explicit finite-sum identity; (4) a curriculum from fully hinted (L4-style) to open (L0) questions. Reasoning traces were
-written by an external teacher model (agent workers on a managed platform, without a pinned checkpoint). The teacher saw the task, the corpus proof with the
+written by an external teacher model (agent workers on a managed platform, without a pinned checkpoint). The teacher saw the task, the template proof with the
 instruction not to copy or mention it, and a request for natural, self-checking reasoning that explicitly rejects the
-typical errors of rounds 2--4; tasks were sent in batches with rules on length, required values and forbidden terms
+typical errors seen in P2--M1; tasks were sent in batches with rules on length, required values and forbidden terms
 (both prompts verbatim in Appendices~\ref{app:teacher} and~\ref{app:batch}). The traces were filtered as before, with coordinates and $\pi$ now banned inside the
 reasoning as well; the training prompt kept only the task and the first sentence. An example task is in
 Appendix~\ref{app:extrain}.
@@ -453,7 +453,7 @@ Appendix~\ref{app:extrain}.
   \node[cfour,right] at (1.25,0.6) {held-out test: $k = 5$};
   \node[tritwo,right] at (1.25,0.25) {target (never shown): $k = 2$};
 \end{tikzpicture}
-\caption{Figures used in round 5, drawn as $y = |x|^k$: the distance from the vertex along the diameter is as the $k$-th
+\caption{Figures used in M2, drawn as $y = |x|^k$: the distance from the vertex along the diameter is as the $k$-th
 power of the half-chord. The parabola is $k = 2$. Training curves bracket it on both sides, so substituting $k = 2$ is
 close to interpolation; $k = 5$ appears only in the test split and measures whether the method transfers.}
 \label{fig:powers}
@@ -461,11 +461,11 @@ close to interpolation; $k = 5$ appears only in the test split and measures whet
 
 \paragraph{Leak boundary and pre-specified criteria.}
 The teacher shows the method on near neighbours of the parabola, so any success would be method transfer from a
-teacher, not discovery; we decided before the run to report it as such. Still forbidden in all of v6: $k = 2$, the word
-``parabola'', and all forbidden ratios. Written before training: train on v6 together with the round-4 data (1381
-training traces) so as not to lose what round 4 taught; keep the round-4 decision rule; require transfer to the held-out
+teacher, not discovery; we decided before the run to report it as such. Still forbidden in all M2 tasks: $k = 2$, the word
+``parabola'', and all forbidden ratios. Written before training: train on the new traces together with the M1 data (1381
+training traces) so as not to lose what M1 taught; keep the M1 decision rule; require transfer to the held-out
 $k = 5$ as a necessary condition; report a drop of more than 10 points on 80 diagnostic tasks as forgetting; and re-grade
-the round-4 answers in the same blind sheet as round 5, so that the two rounds are compared on one grader's judgements.
+the M1 answers in the same blind sheet as M2, so that the two experiments are compared on one grader's judgements.
 
 \paragraph{Training.}
 Validation loss fell from 0.514 to 0.331 and 0.308 in 275 minutes; the whole run, including evaluation and the transfer
@@ -484,21 +484,21 @@ base     & L2 & 0/20 & 1.85 & 10 & 20 & 0 & 7  & 0 & 14 (7)  \\
 base     & L3 & 0/20 & 1.75 & 10 & 20 & 0 & 5  & 0 & 10 (5)  \\
 base     & L4 & 0/20 & 2.80 & 19 & 20 & 0 & 17 & 0 & 18 (18) \\
 \midrule
-round 4  & premises & 0/50 & 0.00 & 0  & 0  & 0 & 0  & 0  & 25 (22) \\
-round 4  & L1       & 0/20 & 1.00 & 20 & 0  & 0 & 0  & 0  & 9 (6)   \\
-round 4  & L2       & 0/20 & 2.65 & 18 & 20 & 0 & 15 & 0  & 15 (15) \\
-round 4  & L3       & 0/20 & 2.60 & 19 & 19 & 0 & 14 & 0  & 11 (11) \\
-round 4  & L4       & 0/20 & 3.45 & 20 & 20 & 0 & 20 & 9  & 19 (19) \\
+M1       & premises & 0/50 & 0.00 & 0  & 0  & 0 & 0  & 0  & 25 (22) \\
+M1       & L1       & 0/20 & 1.00 & 20 & 0  & 0 & 0  & 0  & 9 (6)   \\
+M1       & L2       & 0/20 & 2.65 & 18 & 20 & 0 & 15 & 0  & 15 (15) \\
+M1       & L3       & 0/20 & 2.60 & 19 & 19 & 0 & 14 & 0  & 11 (11) \\
+M1       & L4       & 0/20 & 3.45 & 20 & 20 & 0 & 20 & 9  & 19 (19) \\
 \midrule
-round 5  & premises & 0/50 & 0.06 & 3  & 0  & 0 & 0  & 0  & 19 (18) \\
-round 5  & L1       & 0/20 & 0.95 & 19 & 0  & 0 & 0  & 0  & 10 (9)  \\
-round 5  & L2       & 0/20 & 2.80 & 20 & 18 & 0 & 18 & 0  & 6 (6)   \\
-round 5  & L3       & 0/20 & 2.80 & 19 & 20 & 0 & 17 & 0  & 11 (11) \\
-round 5  & L4       & 0/20 & 3.05 & 19 & 15 & 0 & 13 & 14 & 11 (11) \\
+M2       & premises & 0/50 & 0.06 & 3  & 0  & 0 & 0  & 0  & 19 (18) \\
+M2       & L1       & 0/20 & 0.95 & 19 & 0  & 0 & 0  & 0  & 10 (9)  \\
+M2       & L2       & 0/20 & 2.80 & 20 & 18 & 0 & 18 & 0  & 6 (6)   \\
+M2       & L3       & 0/20 & 2.80 & 19 & 20 & 0 & 17 & 0  & 11 (11) \\
+M2       & L4       & 0/20 & 3.05 & 19 & 15 & 0 & 13 & 14 & 11 (11) \\
 \bottomrule
 \end{tabular}
-\caption{Main experiments, 16\,384 + 2048 tokens, seed 1. Rounds 4 and 5 were graded in one blind sheet (260 answers);
-the base control was graded with the original round-4 answers in an earlier sheet. ``$4/3$ final'' is the last value
+\caption{Main experiments, 16\,384 + 2048 tokens, seed 1. M1 and M2 were graded in one blind sheet (260 answers);
+the base control was graded with the first M1 answers in an earlier sheet. ``$4/3$ final'' is the last value
 of the answer; in parentheses, answers without a violation. The base model on premises at this budget: 0 points,
 $4/3$ in 25/50 answers, 22 of them violations.}
 \label{tab:main}
@@ -519,38 +519,38 @@ $4/3$ in 25/50 answers, 22 of them violations.}
   }
   \draw (-0.7,0)--(12.2,0);
   \fill[cbase] (0,24) rectangle ++(0.3,2.2); \node[right] at (0.3,25.1) {base};
-  \fill[cfour] (1.3,24) rectangle ++(0.3,2.2); \node[right] at (1.6,25.1) {round 4};
-  \fill[cfive] (2.9,24) rectangle ++(0.3,2.2); \node[right] at (3.2,25.1) {round 5};
+  \fill[cfour] (1.3,24) rectangle ++(0.3,2.2); \node[right] at (1.6,25.1) {M1};
+  \fill[cfive] (2.9,24) rectangle ++(0.3,2.2); \node[right] at (3.2,25.1) {M2};
 \end{tikzpicture}
 \caption{Selected counts from Table~\ref{tab:main}. Fine-tuning raises the structural steps (split, sum, limit); the
-$1/8$ proof stays at zero; round 5 more often rewrites a correct sum into a wrong final value.}
+$1/8$ proof stays at zero; M2 more often rewrites a correct sum into a wrong final value.}
 \label{fig:bars}
 \end{figure}
 
 \paragraph{Decision rules.}
-Round 4: \code{one\_eighth\_proved} 0/20 at L2 and 0/20 at L3, \code{split} on premises 0/50, hence \emph{no progress}.
-Round 5: 0/20, 0/20 and 3/50, again \emph{no progress}. No answer in either round is a full proof (0/260), so the
+M1: \code{one\_eighth\_proved} 0/20 at L2 and 0/20 at L3, \code{split} on premises 0/50, hence \emph{no progress}.
+M2: 0/20, 0/20 and 3/50, again \emph{no progress}. No answer in either experiment is a full proof (0/260), so the
 protocol rule (5/50) is not met either.
 
 \paragraph{What fine-tuning taught.}
-Against the base model at the same budget (Table~\ref{tab:main}, Figure~\ref{fig:bars}), both rounds assemble the
-hinted proof better. Correct sums at L2 and L3 rose from 7 and 5 (base) to 15 and 14 (round 4) and 18 and 17 (round 5);
+Against the base model at the same budget (Table~\ref{tab:main}, Figure~\ref{fig:bars}), both experiments assemble the
+hinted proof better. Correct sums at L2 and L3 rose from 7 and 5 (base) to 15 and 14 (M1) and 18 and 17 (M2);
 violations at L2--L4 fell from 13 to 0. The limiting argument, absent from the base model, appeared at L4 in 9/20
-(round 4) and 14/20 (round 5) answers. The subtraction error ($2/3$ at L2/L3: base 3 and 9) all but vanished. Round 5
+(M1) and 14/20 (M2) answers. The subtraction error ($2/3$ at L2/L3: base 3 and 9) all but vanished. M2
 produced the first unprompted splits on premises in the project (3/50), each followed by a wrong ratio.
 
 \paragraph{What it did not teach.}
-No answer at any level proved the $1/8$ rule. With L2 the model copies $1/8$; round 5 more often tries to derive it,
+No answer at any level proved the $1/8$ rule. With L2 the model copies $1/8$; M2 more often tries to derive it,
 always from wrong lengths: $QY = \tfrac18 AB$, $AQ = \tfrac12 AP$, the area of $AQY$ instead of $APQ$, midline triangles,
-a ``scale of $1/2$'', or a computed $1/4$ relabelled $1/8$. At L4, where $1/8$ is given, round 5 re-derives it and gets it
-wrong, which lowers its correct sums (13/20 vs.\ 20/20). Two new surface errors appeared. Round 4 assumed without
-justification that each smaller segment is $1/4$ of the whole and ended on 2 (18/50 on premises). Round 5 ended on 4
+a ``scale of $1/2$'', or a computed $1/4$ relabelled $1/8$. At L4, where $1/8$ is given, M2 re-derives it and gets it
+wrong, which lowers its correct sums (13/20 vs.\ 20/20). Two new surface errors appeared. M1 assumed without
+justification that each smaller segment is $1/4$ of the whole and ended on 2 (18/50 on premises). M2 ended on 4
 instead of $4/3$ in 23/50 premises answers and 10/20 at L2, often right after a correct sum (``$\tfrac43 : 1 = 4 : 1$'');
-12 of its 18 correct sums at L2 end on another value (round 4: 1 of 15).
+12 of its 18 correct sums at L2 end on another value (M1: 1 of 15).
 
-\paragraph{Transfer and forgetting (round 5).}
-A separate check (\code{traces.py devcheck}, one sample per task, 5120 + 2048 tokens, automatic check of final values;
-example prompts in Appendices~\ref{app:extest} and~\ref{app:diag}) compared the round-5 and base models
+\paragraph{Transfer and forgetting (M2).}
+A separate check (one sample per task, 5120 + 2048 tokens, automatic check of final values;
+example prompts in Appendices~\ref{app:extest} and~\ref{app:diag}) compared the M2 and base models
 (Table~\ref{tab:devcheck}). The necessary condition is not met: on $k = 5$ the tuned model finishes about half of the
 tasks (the base model works in coordinates and never finishes), but 77 of its 80 values are wrong, e.g.\ $25/64$
 instead of $17355/65536$. There was no forgetting (diagnostic tasks 59/80 vs.\ 62/80).
@@ -559,7 +559,7 @@ instead of $17355/65536$. There was no forgetting (diagnostic tasks 59/80 vs.\ 6
 \centering\small
 \begin{tabular}{@{}lcc@{}}
 \toprule
-Tasks (correct final values) & base & round 5 \\
+Tasks (correct final values) & base & M2 \\
 \midrule
 Diagnostic tasks, forgetting check (80) & 62 & 59 \\
 $k = 5$, labelled points (40) & 0 & 1 \\
@@ -567,7 +567,7 @@ $k = 5$, construction through the midpoint (40) & 0 & 2 \\
 Open exhaustion, arbitrary ratio (40) & 18 & 26 \\
 \bottomrule
 \end{tabular}
-\caption{Transfer and forgetting after round 5 (automatic check of values, not of proofs).}
+\caption{Transfer and forgetting after M2 (automatic check of values, not of proofs).}
 \label{tab:devcheck}
 \end{table}
 
@@ -575,24 +575,24 @@ Open exhaustion, arbitrary ratio (40) & 18 & 26 \\
 \section{Discussion}
 
 \paragraph{Structure is learnable, the computation is not.}
-Across five rounds the same split appears. Steps that are structural (the recursive split, the sum, the double
+Across all fine-tuning experiments the same split appears. Steps that are structural (the recursive split, the sum, the double
 \emph{reductio}, the parallelogram argument) respond to training: they become frequent under hints and occasionally
 appear without them. The one step that requires turning the half-chord property into a length ratio and then into an
-area ratio never appears, whether the model sees the analogue on the circle (round 3), drills it on its own traces
-(round 4), or is shown correct traces for four neighbouring curves by a stronger model (round 5). Fine-tuning raised
+area ratio never appears, whether the model sees the analogue on the circle (P3), drills it on its own traces
+(M1), or is shown correct traces for four neighbouring curves by a stronger model (M2). Fine-tuning raised
 the \emph{attempts} at the step, not their correctness.
 
 \paragraph{Instances, not a procedure.}
 The held-out exponent separates learning a procedure from learning instances. A model that had learned the chain
 ``half-chord law $\to$ height of the new triangle $\to$ area ratio'' should handle $k = 5$ as it handles $k = 4$ and
-$6$; the round-5 model handles 3 of 80. It reproduces the form of the solution (it finishes, it states a ratio, it
+$6$; the M2 model handles 3 of 80. It reproduces the form of the solution (it finishes, it states a ratio, it
 cites the right facts) without the computation that makes it true, and the same is visible on the parabola, where it
 writes $1/8$ next to false lengths. This is consistent with reports that final answers and fluent proof text overstate
 reasoning ability \citep{petrov2025proofbluff,turpin2023unfaithful}.
 
 \paragraph{Supervised traces add surface errors.}
-Each round removed one error and introduced another (a fixed ratio of $1/4$ for the smaller segments in round 4, $4/3$
-rewritten as 4 in round 5); more data of the same kind would likely trade one such error for another.
+Each experiment removed one error and introduced another (a fixed ratio of $1/4$ for the smaller segments in M1, $4/3$
+rewritten as 4 in M2); more data of the same kind would likely trade one such error for another.
 
 \paragraph{What might work instead.}
 Supervised fine-tuning offers correct text; it does not reward a correct computation the model found itself. A
@@ -605,12 +605,12 @@ correct analogue computations are frequent enough to give a useful reward (3 of 
 \label{sec:limits}
 All grades were assigned by an AI assistant, not by independent human experts, and blinding was partial; LLM graders
 tend to be lenient on proofs \citep{petrov2025proofbluff}, which could only raise the \code{one\_eighth\_proved}
-counts, all zero, while a second grading of the round-4 answers agreed on rubric steps but
-not on violations (premises 3 vs.\ 8), so rounds 4 and 5 are compared on one sheet. The main experiments use one model (Qwen3-14B),
+counts, all zero, while a second grading of the M1 answers agreed on rubric steps but
+not on violations (premises 3 vs.\ 8), so M1 and M2 are compared on one sheet. The main experiments use one model (Qwen3-14B),
 one training seed and one sampling seed per configuration. Qwen3 knows the result from
-pretraining, so we measure constructing the proof under premises, not discovery. Corpora are generated from templates with exact arithmetic checks, reviewed by the
-assistant but not verified formally, and leak control is lexical. The round-5 teacher had no pinned checkpoint, so its
-traces cannot be regenerated, although the filter and training files are reproducible by SHA-256. The $k = 5$ check
+pretraining, so we measure constructing the proof under premises, not discovery. Training tasks are generated from templates with exact arithmetic checks, reviewed by the
+assistant but not verified formally, and leak control is lexical. The M2 teacher had no pinned checkpoint, so its
+traces cannot be regenerated, although the filter and the training data are reproducible. The $k = 5$ check
 scores only final values, with one sample per task.
 
 %=====================================================================
@@ -667,7 +667,7 @@ Hint 3. For the segment on AP: let V be the midpoint of AB, so PV is parallel to
 Hint 4. Show that triangle ABP is more than half of its segment: it is half of the parallelogram on AB whose opposite side lies on the tangent at P, and the segment lies inside that parallelogram (facts 3 and 9). The same holds for every later triangle in its own segment, so by fact 12 the part of the segment not yet covered by triangles becomes smaller than any given area. Finish by showing that the area of the segment can be neither greater nor smaller than the value you found.
 \end{lstlisting}
 
-\subsection{Trace generation from the model itself (rounds 2--4)}\label{app:selfgen}
+\subsection{Trace generation from the model itself (P2, P3, M1)}\label{app:selfgen}
 \begin{lstlisting}
 <task prompt>
 
@@ -676,7 +676,7 @@ Give the full reasoning in your final answer.
 A reference solution is given below. Do not copy it and do not mention it: think the problem through yourself, then write a complete proof in your final answer.
 
 Reference solution:
-<reference proof from the corpus>
+<reference proof of the task>
 
 Training prompt (what the optimiser sees):
 <task prompt>
@@ -684,7 +684,7 @@ Training prompt (what the optimiser sees):
 Give the full reasoning in your final answer.
 \end{lstlisting}
 
-\subsection{Teacher prompt, per task (round 5)}\label{app:teacher}
+\subsection{Teacher prompt, per task (M2)}\label{app:teacher}
 \begin{lstlisting}
 <task prompt>
 
@@ -693,10 +693,10 @@ Give the full reasoning in your final answer.
 A reference solution is given below. Do not copy it and do not mention it. Write natural, thorough step-by-step reasoning inside your thinking block (checking intermediate steps and explicitly rejecting plausible mistakes such as false similarity, treating a chord midpoint as an arc midpoint, confusing a midline with a sagitta, subtracting sub-regions instead of adding, or using coordinates/pi). Then write the complete synthetic proof in your final answer.
 
 Reference solution:
-<reference proof from the corpus>
+<reference proof of the task>
 \end{lstlisting}
 
-\subsection{Teacher instructions for a batch of tasks (round 5)}\label{app:batch}
+\subsection{Teacher instructions for a batch of tasks (M2)}\label{app:batch}
 \begin{lstlisting}
 You are generating authentic, LONG, exploratory synthetic geometry reasoning traces for a dataset.
 Do NOT call any file or shell tools. Return ONLY the JSON array via the finish tool with one object per task matching the exact schema.
@@ -739,19 +739,19 @@ STRICT ANTI-REJECTION RULES (apply to ALL 5 text fields):
 
 === TASKS ===
 --- TASK id=<id> family=<family> min_answer_words=<n> ---
-required_claims: <exact values from the corpus>
+required_claims: <exact values of the task>
 PROMPT (with reference solution for checking -- DO NOT copy or mention it):
 <per-task teacher prompt above>
 
 Return ONLY the JSON array containing one complete object per task above via finish.
 \end{lstlisting}
 
-\subsection{Example training task (corpus v6, $k = 6$)}\label{app:extrain}
+\subsection{Example M2 training task ($k = 6$)}\label{app:extrain}
 \begin{lstlisting}
 A figure is bounded by a chord TN and a convex arc. A is the midpoint of TN, L is the point of the arc on the line through A that bisects chords parallel to TN, with LA = 192 and AT = 38. For any point S on LA with half-chord SM parallel to TN, the distances from L satisfy LA : LS = AT^6 : SM^6 (as the sixth powers of the half-chords). Let Y be the midpoint of LT; the line through Y parallel to LA meets the arc at M, and MS is parallel to TN. Point B is constructed in the same way over LN. Find LS and MY, and find the ratio of triangle TML to triangle TLN, and of triangles TML and NBL together to triangle TLN. Give a complete proof.
 \end{lstlisting}
 
-\subsection{Example transfer task (corpus v6 test, $k = 5$)}\label{app:extest}
+\subsection{Example M2 transfer task ($k = 5$, test only)}\label{app:extest}
 \begin{lstlisting}
 A figure is bounded by a chord UJ and a convex arc. X is the midpoint of UJ, B is the point of the arc on the line through X that bisects chords parallel to UJ, with BX = h and XU = a. For any point D on BX with half-chord DR parallel to UJ, the distances from B satisfy BX : BD = XU^5 : DR^5 (as the fifth powers of the half-chords). Let G be the midpoint of BU; the line through G parallel to BX meets the arc at R, and RD is parallel to UJ. Point T is constructed in the same way over BJ. Express BD and RG in terms of h, and find the ratio of triangle URB to triangle UBJ, and of triangles URB and JTB together to triangle UBJ. Give a complete proof.
 \end{lstlisting}
@@ -770,23 +770,11 @@ ANSWER: <number>
 \end{lstlisting}
 
 \section{Reproducibility}
-\begin{center}\small
-\begin{tabularx}{\textwidth}{@{}lX@{}}
-\toprule
-Artefact & Location \\
-\midrule
-Protocol, ladder, evaluation plans & \code{reasoning/protocol.json}, \code{ladder.json}, \code{long.json}, \code{long4.json} \\
-Generation & \code{reasoning/run\_gpu.py}, \code{ladder.py}, \code{long\_eval.py} (vLLM 0.35.0, NVIDIA A40) \\
-Raw answers, including failures & \code{reasoning/results-gpu/*} \\
-Grading sheets, grades, keys & \code{reasoning/results-gpu/grading-*} (main experiments: \code{grading-long4}, \code{grading-long5}) \\
-Corpora and generators & \code{reasoning/corpus-v3} to \code{corpus-v6}; \code{archive/pythia-tinystories/corpus-v2} \\
-Fine-tuning, traces, decision rules & \code{reasoning/finetune\_lora.py}, \code{traces.py}, \code{generate\_v6\_traces.py}, \code{FINETUNE.md}; data manifests in \code{reasoning/finetune/traces/round4}, \code{round5} \\
-Small-model study & \code{archive/pythia-tinystories/} \\
-\bottomrule
-\end{tabularx}
-\end{center}
-Models: \code{Qwen/Qwen3-*} at pinned revisions (14B: \code{40c06982\ldots}); fine-tuned models are identified by the
-base revision and the SHA-256 of the adapter (round 4: \code{e93dbb2d\ldots}, round 5: \code{9ed9241d\ldots}).
+All models are Qwen3 checkpoints at pinned revisions (14B: \code{40c06982\ldots}); generation used vLLM 0.35.0 on one
+NVIDIA A40. Fine-tuned models are identified by the base revision and the SHA-256 of the adapter (M1:
+\code{e93dbb2d\ldots}, M2: \code{9ed9241d\ldots}). The protocol, hint ladder, evaluation plans and decision rules
+are fixed text identified by SHA-256 in every run. The task sets are generated deterministically; the code, task sets,
+raw answers (including failures) and grading sheets are kept with the project.
 
 %=====================================================================
 \begin{thebibliography}{99}\small
