@@ -1,0 +1,129 @@
+{
+  "version": "6.0",
+  "seed": 42,
+  "generator": "build_v6.py",
+  "generator_sha256": "0c75f05b6a28f09013c29edb69e089a63f8a083d649d509bc8259d2d1accdc85",
+  "files": {
+    "train.jsonl": {
+      "records": 516,
+      "sha256": "118bf501f7c96cf7398ac842a4d3f0740bfe43b156fa9dc0d8a941aebce9c12a",
+      "bytes": 1720516,
+      "families": [
+        "g_curr_guided",
+        "g_curr_open",
+        "g_curr_partial",
+        "g_double_reductio",
+        "g_open_circle_exhaust",
+        "g_open_koch",
+        "g_open_selfsimilar",
+        "g_power_fractional",
+        "g_power_midpoint",
+        "g_power_pitfall_check",
+        "g_power_step_letters",
+        "restricted_g_power_step"
+      ]
+    },
+    "validation.jsonl": {
+      "records": 100,
+      "sha256": "72ed03973535baa59a26736b0fc4ab06d77778e6903bc834521c37936b50249c",
+      "bytes": 295934,
+      "families": [
+        "v_curr_three_way",
+        "v_power_numeric"
+      ]
+    },
+    "test.jsonl": {
+      "records": 120,
+      "sha256": "7401b73b04313b600477df0fea683cac08905fe78d7591a84acb8d8d7aa128dc",
+      "bytes": 426100,
+      "families": [
+        "t_transfer_k5_letters",
+        "t_transfer_k5_midpoint",
+        "t_transfer_open_exhaust"
+      ]
+    }
+  },
+  "model_input_fields": [
+    "prompt",
+    "completion"
+  ],
+  "metadata_not_for_model_prompt": [
+    "category",
+    "family_id",
+    "wording_style",
+    "generation_seed",
+    "theorems",
+    "parameters",
+    "numeric_claims",
+    "split"
+  ],
+  "forbidden_terms": [
+    "4/3",
+    "four thirds",
+    "four-thirds",
+    "1/4",
+    "one quarter",
+    "one fourth",
+    "a quarter of",
+    "1/8",
+    "one eighth",
+    "one-eighth",
+    "parabolic segment",
+    "segment of a parabola",
+    "segment of the parabola",
+    "quadrature",
+    "archimedes",
+    "3/4",
+    "three quarters",
+    "quarter",
+    "eighth",
+    "pyramid",
+    "xii.3",
+    "xii.4",
+    "xii.5",
+    "parabola",
+    "parabolic",
+    "koch",
+    "fractal"
+  ],
+  "forbidden_patterns": [
+    "proposition\\s+(1[7-9]|2[0-4])\\b"
+  ],
+  "banned_values": [
+    "1/16",
+    "1/4",
+    "1/8",
+    "16",
+    "3/4",
+    "3/8",
+    "4",
+    "4/3",
+    "8"
+  ],
+  "held_out_power": 5,
+  "quotas": {
+    "train": {
+      "g_power_step_letters": 54,
+      "g_power_midpoint": 54,
+      "g_power_fractional": 42,
+      "restricted_g_power_step": 42,
+      "g_power_pitfall_check": 36,
+      "g_open_koch": 42,
+      "g_open_selfsimilar": 42,
+      "g_open_circle_exhaust": 36,
+      "g_double_reductio": 42,
+      "g_curr_guided": 36,
+      "g_curr_partial": 36,
+      "g_curr_open": 54
+    },
+    "validation": {
+      "v_power_numeric": 50,
+      "v_curr_three_way": 50
+    },
+    "test": {
+      "t_transfer_k5_letters": 40,
+      "t_transfer_k5_midpoint": 40,
+      "t_transfer_open_exhaust": 40
+    }
+  }
+}

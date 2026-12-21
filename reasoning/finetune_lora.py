@@ -37,12 +37,14 @@ CORPUS = ROOT / "archive" / "pythia-tinystories" / "corpus-v2"
 CORPUS_V3 = HERE / "corpus-v3"
 CORPUS_V4 = HERE / "corpus-v4"
 CORPUS_V5 = HERE / "corpus-v5"
+CORPUS_V6 = HERE / "corpus-v6"
 DATA = HERE / "finetune" / "data"
 RUNS = HERE / "finetune"
 RESULTS = HERE / "results-gpu"
 MODELS = Path(os.environ.get("AIRCHIMEDES_MODELS", "/workspace/models"))
 COUNTS = {"v2": {"train": 5000, "validation": 500}, "v3": {"train": 810, "validation": 100},
-          "v4": {"train": 540, "validation": 100}, "v5": {"train": 594, "validation": 100}}
+          "v4": {"train": 540, "validation": 100}, "v5": {"train": 594, "validation": 100},
+          "v6": {"train": 516, "validation": 100}}
 V2_SAMPLE = 1500
 # Test material (AGENTS.md): result, 1/4 rule, 1/8 step, segment area. Case-insensitive.
 FORBIDDEN = ["4/3", "four thirds", "four-thirds", "1/4", "one quarter", "one fourth", "a quarter of",

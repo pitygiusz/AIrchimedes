@@ -207,6 +207,24 @@ class Pipeline(unittest.TestCase):
         self.assertEqual(len({t["id"].split("-")[2] for t in pilot}), 14)   # every training family
         self.assertEqual(tr.verdict(task(source="v5"), sample(GOOD.replace("Let me", "On a parabola let me"))), "leak")
 
+    def test_round5_tasks_are_v6_with_teacher_style_and_structure(self):
+        out = self.tmp / "tasks5.jsonl"
+        tr.tasks(argparse.Namespace(v2=fl.CORPUS, v3=fl.CORPUS_V3, v4=fl.CORPUS_V4, v5=fl.CORPUS_V5,
+                                    v6=fl.CORPUS_V6, recipe="round5", seed=42, out=out, teacher_style=True))
+        rows = fl.read_jsonl(out)
+        self.assertEqual([sum(t["split"] == s for t in rows) for s in ("train", "validation")], [516, 100])
+        self.assertTrue(all(t["source"] == "v6" and t["mode"] == "hint" and t["claims"] for t in rows))
+        self.assertTrue(all("explicitly rejecting plausible mistakes" in t["gen_prompt"] for t in rows))
+        self.assertEqual(tr.verdict(task(source="v6"), sample(GOOD.replace("Let me", "A Koch curve"))), "leak")
+        self.assertEqual(tr.verdict(task(source="v6"), sample(GOOD.replace("Let me", "On a parabola"))), "leak")
+        # Every v6 reference proof passes its own STRUCTURE check
+        v6_train = fl.read_jsonl(fl.CORPUS_V6 / "train.jsonl")
+        for r in v6_train:
+            self.assertIsNone(tr.missing_step({"id": r["id"], "source": "v6"}, r["completion"]), r["id"])
+        # Pitfall check is exempt from phrase-based overwrite rejection
+        t_pit = task(id="v6-train-g_power_pitfall_check-1", source="v6")
+        self.assertFalse(tr.overwrites(t_pit, "The claim says 1/2, wait, the correct ratio is 6/7."))
+
     def test_too_long_samples_are_dropped_only_when_asked(self):
         long = dict(sample(), tokens=9000)
         self.assertEqual(tr.verdict(task(), long), "ok")

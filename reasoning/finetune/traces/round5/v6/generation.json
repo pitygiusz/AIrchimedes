@@ -1,0 +1,28 @@
+{
+  "model": "Antigravity workflow agents (model tiers: flash primary, pro retry; platform-managed, unpinned revision)",
+  "teacher_workflow": "reasoning/generate_v6_traces.py",
+  "note": "External teacher traces; verify provider Terms of Service before public model/data distribution.",
+  "pass1_archive": "raw-pass1.jsonl",
+  "pre_k32_fix_archive": "raw-pre-k32-fix.jsonl",
+  "all_attempts_log": "raw-all-attempts.jsonl",
+  "seeded_long_before_run": 594,
+  "min_reasoning_words": 300,
+  "tasks_sha256": "d7a0cdf6b13f93c66c781c74625b43189dbe88174165736a946a6b13aa121863",
+  "raw_sha256": "7fb0e1c059032465761be9aa8f1cb803e7a3a823bdc3199081bc179e4843beef",
+  "total_tasks": 616,
+  "accepted_tasks": 616,
+  "total_samples_in_raw": 678,
+  "minutes": 2.4,
+  "judge": {
+    "max_tokens": 7000,
+    "scrub": true,
+    "euclid": "all",
+    "overwrite": true,
+    "structure": true
+  },
+  "verdict_counts": {
+    "ok": 616,
+    "pi or coordinates": 9,
+    "leak": 53
+  }
+}

@@ -1,0 +1,122 @@
+{
+  "tasks_sha256": "d7a0cdf6b13f93c66c781c74625b43189dbe88174165736a946a6b13aa121863",
+  "raw_sha256": "7fb0e1c059032465761be9aa8f1cb803e7a3a823bdc3199081bc179e4843beef",
+  "verdicts": {
+    "ok": 616,
+    "leak": 53,
+    "pi or coordinates": 9
+  },
+  "by_family": {
+    "g_curr_guided": {
+      "samples": 45,
+      "accepted": 36,
+      "yield": 0.8
+    },
+    "g_curr_open": {
+      "samples": 62,
+      "accepted": 54,
+      "yield": 0.871
+    },
+    "g_curr_partial": {
+      "samples": 45,
+      "accepted": 36,
+      "yield": 0.8
+    },
+    "g_double_reductio": {
+      "samples": 54,
+      "accepted": 42,
+      "yield": 0.778
+    },
+    "g_open_circle_exhaust": {
+      "samples": 37,
+      "accepted": 36,
+      "yield": 0.973
+    },
+    "g_open_koch": {
+      "samples": 46,
+      "accepted": 42,
+      "yield": 0.913
+    },
+    "g_open_selfsimilar": {
+      "samples": 51,
+      "accepted": 42,
+      "yield": 0.824
+    },
+    "g_power_fractional": {
+      "samples": 44,
+      "accepted": 42,
+      "yield": 0.955
+    },
+    "g_power_midpoint": {
+      "samples": 55,
+      "accepted": 54,
+      "yield": 0.982
+    },
+    "g_power_pitfall_check": {
+      "samples": 36,
+      "accepted": 36,
+      "yield": 1.0
+    },
+    "g_power_step_letters": {
+      "samples": 55,
+      "accepted": 54,
+      "yield": 0.982
+    },
+    "restricted_g_power_step": {
+      "samples": 45,
+      "accepted": 42,
+      "yield": 0.933
+    },
+    "v_curr_three_way": {
+      "samples": 53,
+      "accepted": 50,
+      "yield": 0.943
+    },
+    "v_power_numeric": {
+      "samples": 50,
+      "accepted": 50,
+      "yield": 1.0
+    }
+  },
+  "weak_families": [],
+  "max_tokens": null,
+  "scrub": true,
+  "euclid": "all",
+  "overwrite": true,
+  "structure": true,
+  "rules": 2,
+  "fields": [
+    "id",
+    "prompt",
+    "reasoning",
+    "completion"
+  ],
+  "files": {
+    "train.jsonl": {
+      "records": 516,
+      "sha256": "c8091798289499f22d9a996db9ec8cd5418e65c4f5c1091fc091ecb77c38bc76",
+      "checked": 516,
+      "tasks": 516,
+      "by_source": {
+        "v2": 0,
+        "v3": 0,
+        "v4": 0,
+        "v5": 0,
+        "v6": 516
+      }
+    },
+    "validation.jsonl": {
+      "records": 100,
+      "sha256": "4fbb919f8a8ef4255d9c4f4b126045c780150c01d3db280525492ea74a48d50e",
+      "checked": 100,
+      "tasks": 100,
+      "by_source": {
+        "v2": 0,
+        "v3": 0,
+        "v4": 0,
+        "v5": 0,
+        "v6": 100
+      }
+    }
+  }
+}

@@ -40,9 +40,11 @@ sys.path.insert(0, str(HERE))
 sys.path.insert(0, str(HERE / "corpus-v3"))
 sys.path.insert(0, str(HERE / "corpus-v4"))
 sys.path.insert(0, str(HERE / "corpus-v5"))
+sys.path.insert(0, str(HERE / "corpus-v6"))
 import build_v3 as v3  # noqa: E402
 import build_v4 as v4  # noqa: E402
 import build_v5 as v5  # noqa: E402
+import build_v6 as v6  # noqa: E402
 import finetune_lora as fl  # noqa: E402
 
 TRACES = HERE / "finetune" / "traces"
@@ -51,12 +53,19 @@ RECIPES = {   # per split, per source: number of records (None: all); hint mode 
     "round2": {"train": {"v3": None, "v2": 500}, "validation": {"v3": None, "v2": 100}},
     "round3": {"train": {"v4": None}, "validation": {"v4": None}},
     "round4": {"train": {"v5": None}, "validation": {"v5": None}},
+    "round5": {"train": {"v6": None}, "validation": {"v6": None}},
     "pilot4": {"train": {"v5": 70}},
 }
 SPLITS = ("train", "validation")
-SOURCES = ("v2", "v3", "v4", "v5")
+SOURCES = ("v2", "v3", "v4", "v5", "v6")
 HINT = ("\n\nA reference solution is given below. Do not copy it and do not mention it: think the problem through "
         "yourself, then write a complete proof in your final answer.\n\nReference solution:\n{reference}")
+HINT_TEACHER = ("\n\nA reference solution is given below. Do not copy it and do not mention it. Write natural, "
+                "thorough step-by-step reasoning inside your thinking block (checking intermediate steps and "
+                "explicitly rejecting plausible mistakes such as false similarity, treating a chord midpoint as "
+                "an arc midpoint, confusing a midline with a sagitta, subtracting sub-regions instead of adding, "
+                "or using coordinates/pi). Then write the complete synthetic proof in your final answer."
+                "\n\nReference solution:\n{reference}")
 FINAL = "\n\nGive the full reasoning in your final answer."
 MENTIONS = ["reference", "hint", "given solution", "provided solution", "solution above", "solution below"]
 LIMITS = {"reasoning": 4096, "answer": 1024}   # defaults (round 2); --reasoning and --answer change them
@@ -92,13 +101,33 @@ STRUCTURE = {
                         r"cancel|does not depend|independent of|neither h nor a|for every"],
     "f_open_split": [r"rectangle|parallelogram", r"more than (?:one )?half|greater than (?:one )?half",
                      r"less than any|smaller than any|below any|as close|as small as"],
+    "g_power_step_letters": [r"parallelogram", r"equiangular|proportional|intercept",
+                             r"cancel|neither h nor a|does not appear|independent of|for every"],
+    "g_power_midpoint": [r"parallelogram", r"midline|midpoint",
+                         r"not (?:be )?similar|not similar|do not match|without assuming similarity"],
+    "g_power_fractional": [r"parallelogram", r"equiangular|proportional|intercept",
+                           r"cancel|both h and a|for every"],
+    "g_open_koch": [r"the plan\.", r"contradict[\s\S]*contradict|neither[\s\S]*greater[\s\S]*nor[\s\S]*less"
+                    r"|cannot be greater[\s\S]*cannot be less"],
+    "g_open_selfsimilar": [r"the plan\.", r"similar",
+                           r"contradict[\s\S]*contradict|cannot be greater[\s\S]*cannot be less"],
+    "g_open_circle_exhaust": [r"the plan\.", r"rectangle|parallelogram",
+                              r"more than (?:one )?half|greater than (?:one )?half",
+                              r"smaller than any|below any|less than any"],
+    "g_double_reductio": [r"parallelogram", r"more than (?:one )?half|greater than (?:one )?half",
+                          r"contradict[\s\S]*contradict|neither[\s\S]*greater[\s\S]*nor[\s\S]*less"],
+    "g_curr_guided": [r"similar", r"contradict[\s\S]*contradict|cannot be greater[\s\S]*cannot be less"],
+    "g_curr_partial": [r"similar", r"contradict[\s\S]*contradict|cannot be greater[\s\S]*cannot be less"],
+    "g_curr_open": [r"the plan\.", r"similar",
+                    r"contradict[\s\S]*contradict|cannot be greater[\s\S]*cannot be less"],
 }
 STRUCTURE["restricted_f_route"] = STRUCTURE["f_route"]
+STRUCTURE["restricted_g_power_step"] = STRUCTURE["g_power_step_letters"]
 
 
 def missing_step(task, answer):
     """The first required step (pattern list) that the answer lacks, or None."""
-    family = task["id"].split("-")[2] if task.get("source") == "v5" else None
+    family = task["id"].split("-")[2] if task.get("source") in ("v5", "v6") else None
     for options in STRUCTURE.get(family, []):
         if not re.search(options, answer.lower()):
             return options
@@ -128,7 +157,8 @@ def claim_values(row):
 def tasks(args):
     held_out = fl.held_out_texts(fl.ROOT)
     corpora = {"v2": args.v2, "v3": args.v3, "v4": getattr(args, "v4", fl.CORPUS_V4),
-               "v5": getattr(args, "v5", fl.CORPUS_V5)}
+               "v5": getattr(args, "v5", fl.CORPUS_V5), "v6": getattr(args, "v6", fl.CORPUS_V6)}
+    hint_tpl = HINT_TEACHER if getattr(args, "teacher_style", False) else HINT
     out = []
     for split, counts in RECIPES[getattr(args, "recipe", "round2")].items():
         for source, n in counts.items():
@@ -143,7 +173,7 @@ def tasks(args):
                 rows, _ = fl.stratified(rows, n, args.seed)
             out += [{"id": r["id"], "split": split, "source": source, "mode": "hint",
                      "prompt": r["prompt"] + FINAL,
-                     "gen_prompt": r["prompt"] + FINAL + HINT.format(reference=r["completion"]),
+                     "gen_prompt": r["prompt"] + FINAL + hint_tpl.format(reference=r["completion"]),
                      "claims": claim_values(r), "values": all_values(r),
                      "reference_words": len(r["completion"].split())} for r in rows]
     families = getattr(args, "families", None)
@@ -169,7 +199,9 @@ WEAK = 0.15   # round 4: a family below this share of accepted samples in the yi
 
 
 def leak_terms(text, source="v3"):
-    """v4 and v5 have their own list (XII.2 allowed, no parabola); v2 and v3 traces use the v3 list."""
+    """v4 and v5 have their own list (XII.2 allowed, no parabola); v6 adds koch/fractal; v2 and v3 use v3."""
+    if source == "v6":
+        return v6.leak_terms(text)
     return v4.leak_terms(text) if source in ("v4", "v5") else v3.leak_terms(text)
 
 
@@ -298,7 +330,7 @@ def overwrites(task, answer):
     """True if the answer switches away from its own result (phrases), or boxes a value the task does not have.
     In f_check_claim the answer has to name the claimed and the correct value ("the claim states that the ratio
     is", "the correct ratio is"), so only the boxed value is checked there (round-4 yield trial)."""
-    if family_of(task) != "f_check_claim" and OVERWRITE.search(answer):
+    if family_of(task) not in ("f_check_claim", "g_power_pitfall_check") and OVERWRITE.search(answer):
         return True
     value = boxed_value(answer)
     values = task.get("values") or task["claims"]
@@ -459,7 +491,7 @@ def dev_tasks(test="v3"):
     """Diagnostic tasks (final number checked) and the test split of corpus v3 or v4 (values checked where claimed)."""
     diag = [{"id": t["id"], "prompt": t["question"], "answer": t["answer"], "kind": "diagnostic"}
             for t in fl.read_jsonl(HERE / "diagnostic" / "tasks.jsonl")]
-    corpus = {"v3": fl.CORPUS_V3, "v4": fl.CORPUS_V4, "v5": fl.CORPUS_V5}[test]
+    corpus = {"v3": fl.CORPUS_V3, "v4": fl.CORPUS_V4, "v5": fl.CORPUS_V5, "v6": fl.CORPUS_V6}[test]
     rows = [{"id": r["id"], "prompt": r["prompt"] + FINAL, "claims": claim_values(r), "kind": f"{test}-test",
              "family": r["family_id"]} for r in fl.read_jsonl(corpus / "test.jsonl")]
     return diag + rows
@@ -535,7 +567,10 @@ def main():
     q.add_argument("--v3", type=Path, default=fl.CORPUS_V3)
     q.add_argument("--v4", type=Path, default=fl.CORPUS_V4)
     q.add_argument("--v5", type=Path, default=fl.CORPUS_V5)
+    q.add_argument("--v6", type=Path, default=fl.CORPUS_V6)
     q.add_argument("--recipe", choices=sorted(RECIPES), default="round2")
+    q.add_argument("--teacher-style", action="store_true",
+                   help="use HINT_TEACHER prompt asking for natural self-checking reasoning without coordinates/pi")
     q.add_argument("--families", nargs="+", help="keep only these families (round 4: extra samples for weak ones)")
     q.add_argument("--seed", type=int, default=42)
     q.add_argument("--out", type=Path, default=TASKS)
@@ -586,7 +621,7 @@ def main():
     q.add_argument("model")
     q.add_argument("--k", type=int, default=3)
     q.add_argument("--seed", type=int, default=7)
-    q.add_argument("--test", choices=["v3", "v4", "v5"], default="v3", help="test split of this corpus")
+    q.add_argument("--test", choices=["v3", "v4", "v5", "v6"], default="v3", help="test split of this corpus")
     q.add_argument("--reasoning", type=int, default=LIMITS["reasoning"])
     q.add_argument("--answer", type=int, default=LIMITS["answer"])
     q.add_argument("--out", type=Path, required=True)

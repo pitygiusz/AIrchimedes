@@ -485,3 +485,94 @@ Szczegóły i tabela: `results-gpu/grading-long4/README.md` (210 odpowiedzi, oce
   (L1 7/20, premises 18/50).
 - **Decyzja:** zgodnie z regułą kończymy douczanie na własnych śladach modelu. Dalej podejście
   z weryfikatorem (`prover/`) albo uczenie przez wzmacnianie z nagrodą za kroki rubryki.
+
+## Runda 5: korpus v6, ślady nauczyciela (plan z 2026-12-20)
+
+Decyzja użytkownika z 2026-12-20: przed przejściem do `prover/` lub RL sprawdzić kontrolowaną
+ablację ze **śladami spoza modelu** na korpusie v6 (`corpus-v6/DESIGN.md`). To świadome odejście od
+samouczenia (STaR/RFT) na rzecz testu transferu z analogii pozaparabolicznych.
+
+### Założenia
+
+1. **Dane:** pełny `corpus-v6` (`train`: 516 rekordów w 12 rodzinach i 4 filarach — krok „1/8” dla
+   `k = 3, 4, 6, 3/2` po usunięciu błędnego geometrycznie `k = 1/2`, otwarty podział rekurencyjny bez
+   podpowiedzi, podwójna sprzeczność, program nauczania L4 → L0; `validation`: 100 rekordów). Potęga
+   `k = 5` i skale testowe są wyłącznie w `corpus-v6/test.jsonl` (120 rekordów) i nigdy nie trafiają
+   do treningu ani walidacji.
+2. **Źródło śladów:** skrypt `reasoning/generate_v6_traces.py` (równoległe agenty robocze Antigravity:
+   warstwa `flash` w rundzie 1 i pierwszej powtórce, `pro` w drugiej powtórce; modele zarządzane przez
+   platformę, bez przypiętej rewizji checkpointu — przed publikacją danych/wag trzeba sprawdzić warunki
+   korzystania dostawcy) z szablonem `--teacher-style` (`HINT_TEACHER` usuwany z pola `prompt` przed
+   treningiem). Ślady mają 4-częściowe naturalne rozumowanie `<think>` (`>= 300` słów, mediana ok.
+   740 słów) z samosprawdzaniem i odrzucaniem typowych błędów z rund 2–4.
+3. **Rygorystyczny filtr:** `traces.py filter --scrub --euclid all --overwrite --structure` —
+   zakaz współrzędnych i `π` również wewnątrz `<think>`, brak przecieków i zakazanych podciągów
+   (`parabola`, `archimedes`, `koch`, `fractal`, `1/4`, `3/4`, `1/8`, `4/3` itd.), brak fraz
+   nadpisywania w odpowiedzi końcowej oraz wymóg wymaganych kroków w rodzinach `STRUCTURE`.
+4. **Reguła decyzji (bez zmian względem rundy 4):**
+   - **Postęp:** co najmniej `2/20` odpowiedzi na L2 lub L3 z `one_eighth_proved` albo co najmniej
+     `5/50` odpowiedzi `premises` z punktem `split` bez podpowiedzi (dodatkowo raportujemy transfer
+     na odłożone `k = 5` w `corpus-v6/test.jsonl`).
+   - **Brak postępu:** `0` punktów `one_eighth_proved` i `< 5/50` `split` — kończymy SFT i
+     przechodzimy do weryfikatora (`prover/`) albo RL z nagrodą za kroki rubryki.
+5. **Uczciwość raportowania:** ze względu na świadome przesunięcie granicy (`Y` w połowie `PA` dla
+   `e = 6` oraz inne prawa potęgowe `k = 3, 4, 6, 3/2`), ewentualny sukces należy opisywać jako
+   transfer metody ze śladów nauczyciela blisko interpolacji, nie jako samodzielne odkrycie.
+
+### Plan wykonania na GPU (zapisany 2026-12-21, przed treningiem)
+
+Dane, kod i kryteria ustalone przed uruchomieniem; po zobaczeniu wyników nie zmieniamy reguły decyzji.
+
+**Dane treningowe.** Ślady v6 (516 train, 100 validation) razem z danymi rundy 4 (865 train z potrojonymi
+`f_route`, `f_route_letters`, `f_apex_line`; 164 validation), żeby model nie stracił tego, czego nauczył się
+w rundzie 4 (składanie dowodu, suma, granica). Trening zawsze od bazowego Qwen3-14B (`finetune_lora.py`
+nie wznawia z nakładki).
+
+```bash
+python3 reasoning/traces.py combine --data reasoning/finetune/traces/round5/v6/data \
+    reasoning/finetune/traces/round4/data --take 0 0 --out reasoning/finetune/traces/round5/data
+```
+
+Sprawdzone na Macu 2026-12-21: train 1381, validation 264, SHA-256 train `1826a470…`; `finetune_lora.load_data`
+przyjmuje oba pliki. Objętość ok. 2,81 mln słów (runda 4: 2,17 mln).
+
+**Kroki na A40** (czas warszawski w raporcie; szacunek z rundy 4: 2,17 mln słów → 206 min treningu):
+
+| Krok | Komenda (na maszynie, `P` = venv vLLM, `T` = venv treningu) | Czas |
+|---|---|---|
+| 0. przygotowanie | maszyna, środowiska jak w rundzie 4, pobranie Qwen3-14B, wysłanie kodu i danych (`round5/data`) | ok. 0,5 h |
+| 1. trening | `$T reasoning/finetune_lora.py train Qwen/Qwen3-14B --tag round5 --data reasoning/finetune/traces/round5/data --epochs 2 --lr 5e-5 --micro-batch 1 --accumulation 16 --max-tokens 7800` | ok. 4,5 h |
+| 2. scalenie | `$T reasoning/finetune_lora.py merge Qwen/Qwen3-14B --tag round5` | ok. 0,3 h |
+| 3. długi test | `$P reasoning/long_eval.py --plan long4.json run Qwen3-14B-lora-round5-seed42 --seed 1` (premises 50 + L1–L4 × 20, 16384 + 2048) | ok. 3 h |
+| 4. przeniesienie, model po rundzie 5 | `$P reasoning/traces.py devcheck Qwen3-14B-lora-round5-seed42 --test v6 --k 1 --reasoning 5120 --answer 2048 --out reasoning/finetune/traces/round5/dev-tuned` | ok. 1–1,5 h |
+| 5. przeniesienie, baza | to samo dla `Qwen/Qwen3-14B`, `--out reasoning/finetune/traces/round5/dev-base` | ok. 1–1,5 h |
+| 6. sprzątanie | pobranie wyników i nakładki (ok. 250 MiB) na Maca, usunięcie maszyny | ok. 0,3 h |
+| **razem** | | **ok. 10–11 h, ok. 6–6,5 USD (A40 0,59 USD/h); zapas do 9 USD** |
+
+Długi test używa zamrożonego `long4.json` bez zmian (te same pytania, limity, losowanie), więc wyniki trafią
+do `results-gpu/long4-Qwen3-14B-lora-round5-seed42-seed1/`. Kontroli bazy na drabince nie powtarzamy: jest
+w `results-gpu/long4-Qwen3-14B-seed1/` (runda 4, ten sam plan). `devcheck` obejmuje 80 zadań diagnostycznych
+(kontrola zapominania) i 120 zadań testu v6 (`k = 5` i nowe skale, nigdy w treningu); ocenia automatycznie
+wartości liczbowe, nie dowód.
+
+**Ocena w ciemno** (Mac): jeden arkusz z dwoma przebiegami: model po rundzie 5 i model po rundzie 4
+(`long4-Qwen3-14B-lora-round4-seed42-seed1`), razem 260 odpowiedzi z losowymi kodami, rubryka jak w
+`grading-long4`. Ponowna ocena odpowiedzi rundy 4 służy jako kontrola zgodności z poprzednią oceną
+(raportujemy zgodność punktów); do porównania rund liczą się oceny z tego samego arkusza.
+
+**Odczyt wyniku** (uzupełnia regułę z punktu 4):
+- Reguła decyzji bez zmian: postęp to ≥ 2/20 `one_eighth_proved` na L2 lub L3 albo ≥ 5/50 `split` w premises.
+- Test przeniesienia (`k = 5`) to warunek konieczny, nie wystarczający: raportujemy odsetek poprawnych
+  wartości w `t_transfer_k5_letters`, `t_transfer_k5_midpoint` i `t_transfer_open_exhaust` dla bazy i modelu po
+  rundzie 5. Postęp na paraboli bez poprawy na `k = 5` sprawdzamy ręcznie pod kątem zapamiętania lub
+  przecieku przed opisaniem go jako wyniku.
+- Spadek na zadaniach diagnostycznych o więcej niż 10 punktów procentowych względem bazy raportujemy jako
+  zapominanie.
+- Każdy pozytywny wynik opisujemy jako przeniesienie metody ze śladów zewnętrznego nauczyciela przy
+  świadomie przesuniętej granicy przecieku (punkt 5), nie jako samodzielne odkrycie.
+
+**Ryzyka.** Ślady nauczyciela pochodzą z modeli bez przypiętej wersji (`generate_v6_traces.py` działa tylko
+na platformie Antigravity), więc samo generowanie nie jest powtarzalne; powtarzalne są filtr, `combine` i
+plik treningowy (SHA-256). Ślady v6 są ok. 2 razy krótsze niż własne ślady modelu, co może skracać
+rozumowanie przy długim limicie; raportujemy długość odpowiedzi. Przed publikacją danych lub wag trzeba
+sprawdzić warunki korzystania dostawcy nauczyciela.
