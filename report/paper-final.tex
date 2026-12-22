@@ -32,9 +32,8 @@
 \definecolor{cfour}{RGB}{70,110,170}
 \definecolor{cfive}{RGB}{205,110,60}
 
-\title{Can a Reasoning Language Model Re-derive Archimedes' Quadrature of the Parabola\\
-from Pre-Archimedean Premises?\\[4pt]
-\large A Pre-specified Negative Result and a Step-level Diagnosis}
+\title{Can a Reasoning Language Model Re-derive Archimedes' Quadrature of the Parabola from Pre-Archimedean Premises?\\[4pt]
+\large A Negative Result with a Detailed Diagnosis}
 \author{The AIrchimedes Project}
 \date{Working paper, 21 December 2026}
 
@@ -63,11 +62,18 @@ from the premises.
 \section{Introduction}
 
 Large language models (LLMs) increasingly contribute to mathematical research, mostly as generators inside a search
-loop with an automatic evaluator \citep{romera2024funsearch,novikov2025alphaevolve}, as policies for formal provers
-\citep{trinh2024alphageometry,hubert2025alphaproof}, or as general reasoners trained with reinforcement learning
-\citep{guo2025deepseekr1}. A recurring difficulty in interpreting such successes is separating \emph{derivation} from
+loop with an automatic evaluator, as policies for formal provers, or as general reasoners trained with reinforcement
+learning (\S\ref{sec:related}). A recurring difficulty in interpreting such successes is separating \emph{derivation} from
 \emph{recall}: a model trained on most of the written record may reproduce a known argument rather than construct one
 \citep{zhang2024gsm1k,xu2024contamination}.
+
+This work was inspired by two recent announcements of AI agent systems working on open problems. OpenAI reported
+that an internal system of coordinating agents produced a proof, formalised in Lean, that the forced three-dimensional
+Navier--Stokes equations can develop a singularity in finite time \citep{openai2026navierstokes}, and an Anthropic
+researcher, working with Claude, reported a Lean proof of the Riemann hypothesis for Dirichlet $L$-functions
+\citep{alpoge2026announcement,banks2026alpogeclaude}. At the time of writing neither claim has passed peer review, but
+together they raise the question in its sharpest form: can a model reach a result that is not already in its training
+data, and how would we tell?
 
 Historical rediscovery offers a controlled setting. If the target result and its proof are kept out of the prompt and
 the fine-tuning data, and the premises are restricted to what was known before the discovery, a correct proof cannot be
@@ -82,13 +88,16 @@ the missing steps.
 
 \paragraph{Contributions.}
 \begin{enumerate}
-  \item A frozen protocol (three question variants, twelve premises, a six-step rubric, pre-specified decision rules)
-        and a blind grading procedure for natural-language proofs of the quadrature.
-  \item A step-level diagnosis: Qwen3 models up to 14B recall the result and prove it by calculus, and with hints they
-        execute the construction and sum the series, but never prove the $1/8$ rule from the half-chord property.
-  \item Two targeted interventions with pre-specified success criteria. Both teach the structure of the proof and
-        neither teaches the $1/8$ computation, even when correct traces for the analogous step are
-        supplied by a stronger model for four other curves; the step does not transfer to a held-out curve either.
+  \item \textbf{A test of rediscovery.} We give the model only twelve facts known before Archimedes, forbid calculus and
+        coordinates, and grade each answer blind against the steps of Archimedes' proof, with success criteria
+        fixed before each experiment.
+  \item \textbf{A diagnosis of where the model stops.} Qwen3 models up to 14B know the result and prove it by
+        integration, and when given hints they follow the construction and sum the series. The single step they never
+        prove is that each new triangle is $1/8$ of the previous one, the only step that uses a property of the parabola.
+  \item \textbf{A test of whether fine-tuning can supply that step.} We fine-tune Qwen3-14B on tasks that practise
+        exactly this step on other curves, first with the model's own solutions and then with solutions written by a
+        stronger model. The model learns the outline of the proof but not the $1/8$ step, neither on the parabola nor on
+        a curve held out from training.
 \end{enumerate}
 
 %=====================================================================
@@ -225,6 +234,15 @@ outcomes. Chain-of-thought can be unfaithful to the actual basis of an answer \c
 our rubric grades only the final written proof. Contamination of benchmarks by pretraining data is well documented
 \citep{zhang2024gsm1k,xu2024contamination}; our recall variant quantifies it for this theorem.
 
+\paragraph{Research gap.}
+Discovery systems succeed where an automatic scorer or a formal checker can judge every candidate; rediscovery studies
+mostly target laws recovered from data, and they note but rarely measure recall. Work on distillation and self-training
+reports gains in final-answer accuracy, not whether a specific missing proof step is learned. We are not aware of a
+study that (i) restricts a reasoning model to the premises historically available before a classical theorem, (ii)
+measures separately what the model recalls, what it proves by any method and what it proves from those premises, (iii)
+grades the proof step by step rather than by its final answer, and (iv) fine-tunes on exactly the missing step taught on
+analogues, with a held-out analogue and success criteria fixed in advance.
+
 %=====================================================================
 \section{Protocol}
 \label{sec:protocol}
@@ -344,8 +362,8 @@ regardless of the argument. A repeat with seed 3 gave 0/50 full proofs for 8B an
 \end{table}
 
 \paragraph{Template proofs (P1).}
-We fine-tuned with LoRA on 2310 leak-controlled proofs generated from templates (with series ratios such as $1/3$, $2/5$, $1/7$, never
-the forbidden ones), with an empty reasoning block, changed style rather than reasoning: answers shrank (14B median 225
+Fine-tuning with LoRA on about 2300 leak-controlled proofs generated from templates (with series ratios such as $1/3$,
+$2/5$, $1/7$, never the forbidden ones), with an empty reasoning block, changed style rather than reasoning: answers shrank (14B median 225
 tokens instead of 864), calculus proofs fell from 30--41/50 to 2/50 and recall from 20/20 to 12--13/20. Premises stayed
 at zero full proofs. Training a reasoning model on targets without reasoning damages it.
 
@@ -354,8 +372,9 @@ Following STaR and rejection-sampling fine-tuning \citep{zelikman2022star,yuan20
 generated reasoning for the template tasks. The generation prompt was the task, ``Give the full reasoning in your final
 answer.'', and ``A reference solution is given below. Do not copy it and do not mention it: think the problem through
 yourself, then write a complete proof in your final answer.'' followed by the template proof; the training prompt kept only
-the first two parts (Appendix~\ref{app:selfgen}). 387 filtered traces were kept. The model recovered recall (20/20) and calculus proofs (25/50) and passed a
-pre-specified gate on diagnostic tasks ($52.9\% \to 60.4\%$), but earned no premises point. It also started to
+the first two parts (Appendix~\ref{app:selfgen}). Only 387 of 3020 generated traces passed the filter (finished,
+correct values, no leak). Trained on them, the model recovered recall (20/20) and calculus proofs (25/50) and solved
+more held-out diagnostic tasks ($52.9\% \to 60.4\%$ correct), but earned no premises point. It also started to
 overwrite its own computed values with an ``expected'' one, an error that recurs below.
 
 \paragraph{Hint ladder.}
@@ -368,11 +387,11 @@ segments'' (giving $2/3$), a series with ratio $1/8$, and assuming each smaller 
 Teaching the missing steps on the parabola itself would teach Props.~19--21, so we wrote new tasks that transpose the
 chain to the circle: squared half-chords as rectangles on the parts of the diameter (Euclid III.31, VI.8), triangles inscribed in
 circular segments, ``more than half'' and the full double \emph{reductio} of XII.2. Admitting XII.2 was the first
-deliberate relaxation of the leak boundary. 14B was trained on 1149 traces (its own on the circle tasks plus the P2 traces) and, in a second run, evaluated with
+deliberate relaxation of the leak boundary. 14B was trained on its own traces for the circle tasks together with the P2 traces, and evaluated with
 16\,384 reasoning tokens. Violations on premises fell from 22 to 10, and with hints the model summed correctly in 19/20 answers at L4 and
 gave the first limiting argument. But it never split the segment without hints: its 18 violation-free $4/3$ answers on
 premises wrote the series $T(1+\tfrac14+\dots)$ over undefined pieces. The model had learned the \emph{shape} of the
-answer, not the proof, and still no answer derived $1/8$ (0/160).
+answer, not the proof, and still no answer derived $1/8$.
 
 \begin{table}[H]
 \centering\small
@@ -384,9 +403,9 @@ Template answers without reasoning damage the model (P1). & Train only on full r
 on held-out diagnostic tasks. \\
 At 8192 tokens almost all reasoning is cut off; the P3 comparison mixed budgets. & Evaluate at 16\,384 + 2048
 tokens, with the base model on the full ladder at the same budget as a control. \\
-The ladder localises the failure to the $1/8$ proof and the limit. & Build training families that drill exactly these
+The ladder localises the failure to the $1/8$ proof and the limit. & Build training tasks that drill exactly these
 steps on analogues (circle, other power laws), never on the parabola. \\
-Answers subtract the smaller segments or assume a fixed ratio. & Add families on the correct composition and on
+Answers subtract the smaller segments or assume a fixed ratio. & Add tasks on the correct composition and on
 checking false claims. \\
 Correct sums are overwritten with an ``expected'' value. & Reject traces whose answer overwrites its own value. \\
 Success on premises is too rare to measure a change. & Pre-specify a progress rule on steps: at least 2/20
@@ -410,27 +429,29 @@ follows Table~\ref{tab:lessons}.
 \subsection{M1: targeted tasks with the model's own traces}
 
 \paragraph{Design.}
-A new set of 594 training tasks in 14 families drills the missing steps without the parabola: the analogue of
+We wrote 594 new training tasks that drill the missing steps without the parabola: the analogue of
 Props.~19--21 on the circle and on figures whose half-chords obey a cube or fourth-power law (the line through the
 midpoint of the chord, the length $QY$ from the half-chord law, the ratio of successive triangles); the composition
 ``segment $=$ triangle $+$ two smaller segments''; the closing argument; and checking false claims, including the
 similarity $APQ \sim APV$ seen in P3. Traces were generated by the P3 model with the P2 prompt
 (Appendix~\ref{app:selfgen}), with up to three attempts per task. The filter rejected unfinished
-reasoning, coordinates or $\pi$ in the answer, leaks, wrong values, overwritten values, and traces of the gap families
+reasoning, coordinates or $\pi$ in the answer, leaks, wrong values, overwritten values, and traces
 that skipped a required construction step.
 
 \paragraph{Training.}
-415 of 694 tasks yielded an accepted trace. The three families that drill the $1/8$ analogue yielded only 2 traces each
-(of 54 tasks): the model computes them in coordinates or does not finish. By the owner's decision these six traces were
-repeated three times. The model was trained on 865 traces (353 from the new tasks, 500 from P3, 12 copies); validation loss
-fell from 0.342 to 0.226. The run took 22 hours on one A40 (13.4 USD).
+The model produced an accepted trace for 353 of the 594 tasks. It failed almost completely where it mattered most: for
+the 162 tasks that drill the $1/8$ analogue it produced only six accepted traces, because it computed them in
+coordinates or did not finish. We kept these six traces in three copies each, so that they are not lost among the
+others, and added 500 traces from P3 so that the model keeps what it learned there, 865 traces in total. Generating the
+traces and training took 22 hours on one A40.
 
 \subsection{M2: traces from an external teacher}
 
 \paragraph{Design.}
 M1 exposed the limit of self-training: rejection sampling can only reinforce steps the model already takes, and
 it almost never takes the $1/8$ step. M2 therefore supplied that step from outside the model, as a deliberate
-ablation decided before the run. A new task set (516 training, 100 validation, 120 test tasks) has four pillars:
+ablation decided before the run. We wrote 516 new training tasks, plus 120 test tasks that are never trained on (80 with the held-out exponent $k = 5$
+and 40 open exhaustion problems, Table~\ref{tab:devcheck}). The training tasks have four pillars:
 (1) the $1/8$ chain on figures whose half-chords obey a power law $k = 3, 4, 6$ or $3/2$ (Figure~\ref{fig:powers}),
 including, for $k = 6$ only, $Y$ at the midpoint of the chord, the exact construction of Figure~\ref{fig:proof}a;
 (2) open questions in which the model must introduce the recursive split itself; (3) the double \emph{reductio} with an
@@ -462,16 +483,35 @@ close to interpolation; $k = 5$ appears only in the test split and measures whet
 \paragraph{Leak boundary and pre-specified criteria.}
 The teacher shows the method on near neighbours of the parabola, so any success would be method transfer from a
 teacher, not discovery; we decided before the run to report it as such. Still forbidden in all M2 tasks: $k = 2$, the word
-``parabola'', and all forbidden ratios. Written before training: train on the new traces together with the M1 data (1381
-training traces) so as not to lose what M1 taught; keep the M1 decision rule; require transfer to the held-out
+``parabola'', and all forbidden ratios. Written before training: train on the new traces together with the 865 M1 traces (1381 in
+total) so as not to lose what M1 taught; keep the M1 decision rule; require transfer to the held-out
 $k = 5$ as a necessary condition; report a drop of more than 10 points on 80 diagnostic tasks as forgetting; and re-grade
 the M1 answers in the same blind sheet as M2, so that the two experiments are compared on one grader's judgements.
 
 \paragraph{Training.}
-Validation loss fell from 0.514 to 0.331 and 0.308 in 275 minutes; the whole run, including evaluation and the transfer
-check, took 9.4 hours on one A40 (about 5.5 USD).
+The teacher's traces passed the filter for all 516 training tasks. Training, evaluation and the transfer check took
+9.4 hours on one A40.
 
 \subsection{Results}
+
+\paragraph{Decision rules.}
+M1: \code{one\_eighth\_proved} 0/20 at L2 and 0/20 at L3, \code{split} on premises 0/50, hence \emph{no progress}.
+M2: 0/20, 0/20 and 3/50, again \emph{no progress}. None of the 260 answers (130 per model) is a full proof, so the
+protocol rule (5/50) is not met either.
+
+\paragraph{What fine-tuning taught.}
+Against the base model at the same budget (Table~\ref{tab:main}, Figure~\ref{fig:bars}), both experiments assemble the
+hinted proof better. Correct sums at L2 and L3 rose from 7 and 5 (base) to 15 and 14 (M1) and 18 and 17 (M2);
+violations at L2--L4 fell from 13 to 0. The limiting argument, absent from the base model, appeared at L4 in 9/20
+(M1) and 14/20 (M2) answers. The subtraction error ($2/3$ at L2/L3: base 3 and 9) all but vanished. M2
+produced the first unprompted splits on premises in the project (3/50), each followed by a wrong ratio.
+
+\paragraph{What it did not teach.}
+No answer at any level proved the $1/8$ rule. With L2 the model copies $1/8$; M2 more often tries to derive it,
+always from wrong lengths (e.g.\ $QY = \tfrac18 AB$, $AQ = \tfrac12 AP$) or by relabelling a computed $1/4$ as $1/8$. At L4, where $1/8$ is given, M2 re-derives it and gets it
+wrong, which lowers its correct sums (13/20 vs.\ 20/20). Two new surface errors appeared. M1 assumed without
+justification that each smaller segment is $1/4$ of the whole and ended on 2 (18/50 on premises). M2 ended on 4
+instead of $4/3$ in 23/50 premises answers and 10/20 at L2, often right after a correct sum (``$\tfrac43 : 1 = 4 : 1$'').
 
 \begin{table}[H]
 \centering\small
@@ -527,27 +567,6 @@ $1/8$ proof stays at zero; M2 more often rewrites a correct sum into a wrong fin
 \label{fig:bars}
 \end{figure}
 
-\paragraph{Decision rules.}
-M1: \code{one\_eighth\_proved} 0/20 at L2 and 0/20 at L3, \code{split} on premises 0/50, hence \emph{no progress}.
-M2: 0/20, 0/20 and 3/50, again \emph{no progress}. No answer in either experiment is a full proof (0/260), so the
-protocol rule (5/50) is not met either.
-
-\paragraph{What fine-tuning taught.}
-Against the base model at the same budget (Table~\ref{tab:main}, Figure~\ref{fig:bars}), both experiments assemble the
-hinted proof better. Correct sums at L2 and L3 rose from 7 and 5 (base) to 15 and 14 (M1) and 18 and 17 (M2);
-violations at L2--L4 fell from 13 to 0. The limiting argument, absent from the base model, appeared at L4 in 9/20
-(M1) and 14/20 (M2) answers. The subtraction error ($2/3$ at L2/L3: base 3 and 9) all but vanished. M2
-produced the first unprompted splits on premises in the project (3/50), each followed by a wrong ratio.
-
-\paragraph{What it did not teach.}
-No answer at any level proved the $1/8$ rule. With L2 the model copies $1/8$; M2 more often tries to derive it,
-always from wrong lengths: $QY = \tfrac18 AB$, $AQ = \tfrac12 AP$, the area of $AQY$ instead of $APQ$, midline triangles,
-a ``scale of $1/2$'', or a computed $1/4$ relabelled $1/8$. At L4, where $1/8$ is given, M2 re-derives it and gets it
-wrong, which lowers its correct sums (13/20 vs.\ 20/20). Two new surface errors appeared. M1 assumed without
-justification that each smaller segment is $1/4$ of the whole and ended on 2 (18/50 on premises). M2 ended on 4
-instead of $4/3$ in 23/50 premises answers and 10/20 at L2, often right after a correct sum (``$\tfrac43 : 1 = 4 : 1$'');
-12 of its 18 correct sums at L2 end on another value (M1: 1 of 15).
-
 \paragraph{Transfer and forgetting (M2).}
 A separate check (one sample per task, 5120 + 2048 tokens, automatic check of final values;
 example prompts in Appendices~\ref{app:extest} and~\ref{app:diag}) compared the M2 and base models
@@ -589,10 +608,6 @@ $6$; the M2 model handles 3 of 80. It reproduces the form of the solution (it fi
 cites the right facts) without the computation that makes it true, and the same is visible on the parabola, where it
 writes $1/8$ next to false lengths. This is consistent with reports that final answers and fluent proof text overstate
 reasoning ability \citep{petrov2025proofbluff,turpin2023unfaithful}.
-
-\paragraph{Supervised traces add surface errors.}
-Each experiment removed one error and introduced another (a fixed ratio of $1/4$ for the smaller segments in M1, $4/3$
-rewritten as 4 in M2); more data of the same kind would likely trade one such error for another.
 
 \paragraph{What might work instead.}
 Supervised fine-tuning offers correct text; it does not reward a correct computation the model found itself. A
@@ -779,6 +794,16 @@ raw answers (including failures) and grading sheets are kept with the project.
 %=====================================================================
 \begin{thebibliography}{99}\small
 
+\bibitem[Alp\"oge(2026)]{alpoge2026announcement}
+L.~Alp\"oge.
+\newblock Announcement of a Lean-formalised proof, found with Claude, of the Riemann hypothesis for Dirichlet
+$L$-functions. 20 November 2026. Reported in \emph{SiliconANGLE}, 20 November 2026.
+
+\bibitem[Banks(2026)]{banks2026alpogeclaude}
+W.~D.~Banks.
+\newblock The Alp\"oge--Claude proof of the Riemann hypothesis.
+\newblock arXiv:2612.09198, 2026.
+
 \bibitem[Biderman et al.(2023)]{biderman2023pythia}
 S.~Biderman et al.
 \newblock Pythia: A suite for analyzing large language models across training and scaling.
@@ -853,6 +878,10 @@ L.~Murphy, K.~Yang, et al.
 A.~Novikov et al.
 \newblock AlphaEvolve: A coding agent for scientific and algorithmic discovery.
 \newblock arXiv:2506.13131, 2025.
+
+\bibitem[OpenAI(2026)]{openai2026navierstokes}
+OpenAI.
+\newblock On the Navier--Stokes Millennium Prize Problem. Announcement with Lean formalisation, 8 September 2026.
 
 \bibitem[Petrov et al.(2025)]{petrov2025proofbluff}
 I.~Petrov, J.~Dekoninck, et al.
